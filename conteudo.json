@@ -1,0 +1,769 @@
+{
+ "caminho": [
+  [
+   0,
+   "Antes da primeira aula",
+   "Leitura",
+   "#4A3F37",
+   "O caso Rota Azul e o caderno",
+   "Antes"
+  ],
+  [
+   1,
+   "Do PMO ao VMO",
+   "Aula 1",
+   "#2F6B6F",
+   "O primeiro serviço do seu VMO",
+   ""
+  ],
+  [
+   2,
+   "Governança da realização de valor",
+   "Aula 2",
+   "#7A4E6D",
+   "As 12 lacunas e a regra de cada erro",
+   ""
+  ],
+  [
+   3,
+   "A estrutura de medição",
+   "Aula 3",
+   "#B5781E",
+   "Uma ficha de medição completa",
+   ""
+  ],
+  [
+   4,
+   "Portfólio orientado a valor",
+   "Aula 4",
+   "#35608F",
+   "O portfólio do ciclo e a frase de justificativa",
+   ""
+  ],
+  [
+   5,
+   "Cultura de medição e contribuição do escritório",
+   "Aula 5",
+   "#5E7D52",
+   "A defesa do escritório diante do diretor financeiro",
+   ""
+  ],
+  [
+   6,
+   "Implantação gradual do VMO",
+   "Aula 6",
+   "#8E3B50",
+   "O post de reflexão na Pionira",
+   ""
+  ],
+  [
+   7,
+   "Trabalho final",
+   "Estudo de caso",
+   "#B04A1C",
+   "O valor realizado da carteira",
+   "Depois"
+  ]
+ ],
+ "estacoes": [
+  {
+   "n": 1,
+   "tom": "#2F6B6F",
+   "titulo": "Do PMO <em>ao VMO</em>",
+   "pergunta": "Se o escritório de projetos da sua organização fechasse amanhã, quem sentiria falta, e de quê?",
+   "capaz": [
+    "Diferenciar o PMO de entrega e o VMO pela pergunta que cada um responde.",
+    "Relacionar cada serviço do escritório ao cliente que o recebe e ao valor que ele produz.",
+    "Selecionar o primeiro serviço de valor para o escritório da sua organização."
+   ],
+   "unidade": 0,
+   "miro": "https://miro.com/app/board/uXjVELNM7Tw=/",
+   "atividade": {
+    "id": "a1-ativ",
+    "titulo": "Atividade: o mapa da turma no Miro",
+    "tempo": "20 MIN",
+    "perg": "Pense no que o escritório de projetos da sua organização já pratica com regularidade e no serviço que geraria o valor mais visível se fosse implantado primeiro.",
+    "passos": [
+     "Abra a estação <b>Aula 1</b> no workbook e clique em <b>Abrir o quadro do Miro</b>; vá para a <b>Área 1</b>.",
+     "Escreva num post-it o seu primeiro nome e o setor da sua organização.",
+     "Cole o post-it na estação que o seu escritório já pratica com regularidade; sem escritório formal, use a estação 0.",
+     "Na <b>Área 2</b>, cole um post-it no serviço que você implantaria primeiro, com o porquê em uma linha.",
+     "Leia o mapa da turma e registre no workbook a estação, o serviço e o que o mapa mostrou."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual, no quadro da turma"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 1, e quadro do Miro"
+     ],
+     [
+      "Entrega",
+      "Dois post-its e o registro no workbook"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>Carla · energia, na estação Portfólio; Revisão de benefícios: entregamos três sistemas no ano e ninguém sabe o que mudou.</p>",
+    "aviso": "Setor reservado? Use uma descrição genérica, como serviços financeiros.",
+    "campos": [
+     {
+      "k": "a1.estacao",
+      "rotulo": "A Estação do Seu Escritório",
+      "tipo": "escolha",
+      "opcoes": [
+       "Estação 0 · Sem escritório",
+       "Estação 1 · Entrega",
+       "Estação 2 · Portfólio",
+       "Estação 3 · Investimento",
+       "Estação 4 · Benefício"
+      ]
+     },
+     {
+      "k": "a1.servico",
+      "rotulo": "O Primeiro Serviço",
+      "tipo": "escolha",
+      "opcoes": [
+       "Alinhamento estratégico",
+       "Decisão de investimento",
+       "Priorização e balanceamento",
+       "Plano de benefícios",
+       "Medição e painel de valor",
+       "Revisão de benefícios",
+       "Metodologia e apoio à entrega",
+       "Capacitação e cultura de medição"
+      ]
+     },
+     {
+      "k": "a1.porque",
+      "rotulo": "O Porquê",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "A dor que esse serviço responde, em uma linha."
+     },
+     {
+      "k": "a1.mapa",
+      "rotulo": "O Que o Mapa da Turma Mostrou",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "A estação com mais post-its e o serviço mais escolhido."
+     }
+    ],
+    "pontos": [
+     "<b>Responde a uma dor reconhecida</b>: A diretoria pergunta o que mudou depois da entrega, e ninguém sabe responder.",
+     "<b>Produz evidência em até 90 dias</b>: Um primeiro resultado visível antes da próxima revisão do orçamento.",
+     "<b>Usa dados que já existem</b>: Bilhetagem, sistema de chamados, relatórios financeiros.",
+     "<b>Tem quem decida com o resultado</b>: Sem um patrocinador que use a informação, o serviço se torna relatório."
+    ],
+    "area": "Áreas 1 e 2"
+   }
+  },
+  {
+   "n": 2,
+   "tom": "#7A4E6D",
+   "titulo": "Governança da <em>realização de valor</em>",
+   "pergunta": "Quando o projeto termina, quem responde pelo benefício que ele prometeu?",
+   "capaz": [
+    "Distinguir estimativa, validação e realização do valor no ciclo de vida de uma iniciativa.",
+    "Atribuir a patrocinadores, áreas de negócio, finanças e VMO a responsabilidade de cada etapa.",
+    "Construir a rede de dependência que liga habilitadores, mudanças, benefícios e objetivos."
+   ],
+   "unidade": 1,
+   "miro": "",
+   "atividade": {
+    "id": "a2-ativ",
+    "titulo": "Atividade: as lacunas no workbook",
+    "tempo": "20 MIN",
+    "perg": "Pense numa iniciativa que você acompanhou do início ao fim: quem decidia em cada momento e quem respondia pelo benefício depois da entrega?",
+    "passos": [
+     "Abra a estação <b>Aula 2</b> no workbook e leia o texto inteiro uma vez, sem preencher.",
+     "Complete as 12 lacunas com os termos do banco de palavras; três termos sobram.",
+     "Clique em <b>Conferir as respostas</b> e veja as lacunas que você errou.",
+     "Para cada erro, volte ao slide do conceito e escreva a regra com as suas palavras."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 2: o texto com as lacunas"
+     ],
+     [
+      "Entrega",
+      "As 12 lacunas conferidas e a regra de cada erro"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>Quem decide se a iniciativa continua, muda ou é encerrada é o comitê de portfólio.</p>",
+    "aviso": "Prefere imprimir? As folhas em PDF estão na estação da aula.",
+    "campos": [
+     {
+      "k": "a2.lac",
+      "rotulo": "O Texto com as Lacunas",
+      "tipo": "autocompletar",
+      "paragrafos": [
+       "A Rota Azul aprovou o Redesenho de Linhas com Base em Dados (P5). Na proposta, a área de operações fez a {1} do benefício: 4% a mais de viagens pagas nas 12 linhas redesenhadas, com as premissas à vista. Antes da aprovação, finanças e o VMO fizeram a {2} dessas premissas e registraram a {3}: 41.300 viagens por dia útil, média de janeiro a junho. O gerente de operações das linhas foi nomeado {4}, porque é quem opera a mudança no dia a dia. O diretor de operações, como {5}, presta contas pela decisão de investir.",
+       "Para enxergar o caminho do valor, a equipe desenhou a rede de dependência de benefícios a partir do {6}: recuperar passageiros pagantes. O Painel Integrado de Indicadores é um {7}: sozinho, não muda nada nas ruas. Treinar a equipe de planejamento para ler os dados de bilhetagem é uma {8}, que acontece uma vez. Rever os horários a cada trimestre com dados de demanda é uma {9}, o novo modo permanente de trabalhar. A equipe também registrou um {10}: o bairro que perde uma linha pode perder passageiros.",
+       "A {11} do benefício só começa depois da entrega, quando os novos horários entram em operação. Aos 90 e aos 180 dias, a {12} confronta o resultado com a faixa prometida, e o comitê de portfólio decide se a iniciativa continua, muda ou é encerrada."
+      ],
+      "resp": [
+       "estimativa",
+       "validação",
+       "linha de base",
+       "responsável pelo benefício",
+       "patrocinador",
+       "objetivo de investimento",
+       "habilitador",
+       "mudança habilitadora",
+       "mudança de negócio",
+       "desbenefício",
+       "realização",
+       "revisão de benefícios"
+      ],
+      "banco": [
+       "desbenefício",
+       "entrega",
+       "escopo",
+       "estimativa",
+       "gerente do projeto",
+       "habilitador",
+       "linha de base",
+       "mudança de negócio",
+       "mudança habilitadora",
+       "objetivo de investimento",
+       "patrocinador",
+       "realização",
+       "responsável pelo benefício",
+       "revisão de benefícios",
+       "validação"
+      ]
+     },
+     {
+      "k": "a2.regras",
+      "rotulo": "As Regras dos Meus Erros",
+      "tipo": "area",
+      "linhas": 4,
+      "ph": "Lacuna 3: a linha de base é de onde se parte; a meta é aonde se quer chegar."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "tom": "#B5781E",
+   "titulo": "A estrutura <em>de medição</em>",
+   "pergunta": "Se o benefício acontecesse, o que você veria de diferente, e como contaria?",
+   "capaz": [
+    "Classificar um benefício pelo grau de explicitação: observável, mensurável, quantificável ou financeiro.",
+    "Escolher indicador ou proxy, com linha de base, meta, fonte, responsável e frequência.",
+    "Expressar uma estimativa incerta como faixa, com 90% de confiança."
+   ],
+   "unidade": 1,
+   "miro": "",
+   "atividade": {
+    "id": "a3-ativ",
+    "titulo": "Atividade: a ficha de medição no workbook",
+    "tempo": "20 MIN",
+    "perg": "Pense numa iniciativa da sua organização e no benefício que ela promete: como você saberia, com evidência, que ele aconteceu?",
+    "passos": [
+     "Abra a estação <b>Aula 3</b> no workbook e escolha uma iniciativa da sua organização.",
+     "Escreva um benefício como efeito e marque o <b>Grau de Explicitação</b>.",
+     "Preencha <b>Indicador</b> ou <b>Proxy</b>, <b>Linha de Base</b>, <b>Meta</b> e <b>Faixa de 90%</b>.",
+     "Complete <b>Fonte</b>, <b>Responsável</b>, <b>Frequência</b> e <b>Decisão que Informa</b>.",
+     "Revise a ficha com a lista de qualidade, logo abaixo dela."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 3: a ficha de medição"
+     ],
+     [
+      "Entrega",
+      "Uma ficha de medição completa"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>Central de Atendimento: tempo médio de resolução de 3,2 dias para 1,5 dia em nove meses, faixa de 1,2 a 2,0 dias.</p>",
+    "aviso": "Sem dados da sua organização? Use uma iniciativa da Rota Azul, como o Wi-Fi Gratuito na Frota. Dado reservado: valores aproximados.",
+    "campos": [
+     {
+      "k": "a3.iniciativa",
+      "rotulo": "Iniciativa",
+      "tipo": "texto",
+      "ph": "Nome e área que a conduz."
+     },
+     {
+      "k": "a3.beneficio",
+      "rotulo": "Benefício",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "Efeito para alguém: o que muda, para quem."
+     },
+     {
+      "k": "a3.grau",
+      "rotulo": "Grau de Explicitação",
+      "tipo": "escolha",
+      "opcoes": [
+       "Observável",
+       "Mensurável",
+       "Quantificável",
+       "Financeiro"
+      ]
+     },
+     {
+      "k": "a3.indicador",
+      "rotulo": "Indicador",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "O que se mede, com unidade."
+     },
+     {
+      "k": "a3.proxy",
+      "rotulo": "Proxy",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "Medida equivalente e a conta, se houver."
+     },
+     {
+      "k": "a3.linha_de_base",
+      "rotulo": "Linha de Base",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Valor antes da mudança, com período."
+     },
+     {
+      "k": "a3.meta",
+      "rotulo": "Meta",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Valor esperado e prazo."
+     },
+     {
+      "k": "a3.faixa_de_90",
+      "rotulo": "Faixa de 90%",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Mínimo e máximo, com a premissa."
+     },
+     {
+      "k": "a3.fonte",
+      "rotulo": "Fonte",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Sistema ou registro que já existe."
+     },
+     {
+      "k": "a3.responsavel",
+      "rotulo": "Responsável",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Pessoa ou função na área de negócio."
+     },
+     {
+      "k": "a3.frequencia",
+      "rotulo": "Frequência",
+      "tipo": "texto",
+      "linhas": 2,
+      "ph": "Quando se mede e quando se revisa."
+     },
+     {
+      "k": "a3.decisao_que_informa",
+      "rotulo": "Decisão que Informa",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "Que decisão depende desta medida."
+     },
+     {
+      "k": "a3.q",
+      "rotulo": "A Lista de Qualidade",
+      "tipo": "checklist",
+      "itens": [
+       [
+        "O benefício é efeito",
+        "Descreve o que muda para alguém, e não o que o projeto entrega."
+       ],
+       [
+        "A linha de base vem antes",
+        "Foi medida antes de o projeto alterar a operação."
+       ],
+       [
+        "A meta tem prazo",
+        "Diz quanto e até quando."
+       ],
+       [
+        "A fonte já existe",
+        "Sai de um sistema ou registro que a organização já mantém."
+       ],
+       [
+        "O responsável está no negócio",
+        "Quem opera a mudança responde pelo resultado."
+       ],
+       [
+        "A faixa substitui o ponto",
+        "Mínimo e máximo, com a premissa à vista."
+       ],
+       [
+        "A medida informa uma decisão",
+        "Há uma decisão com data marcada que depende dela."
+       ]
+      ]
+     },
+     {
+      "k": "a3.ajustes",
+      "rotulo": "O Que Ajustei Depois da Revisão",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": ""
+     }
+    ],
+    "pontos": [
+     "<b>O benefício é efeito</b>: O painel instalado é entrega; a viagem paga a mais é benefício.",
+     "<b>A linha de base vem antes</b>: Medida antes de o projeto alterar a operação.",
+     "<b>A meta tem prazo</b>: Mais 4% em 12 meses, e não apenas mais 4%.",
+     "<b>A fonte já existe</b>: Bilhetagem, sistema de chamados, relatórios financeiros.",
+     "<b>O responsável está no negócio</b>: Quem opera a mudança responde pelo resultado.",
+     "<b>A faixa substitui o ponto</b>: Mínimo e máximo, com a premissa à vista."
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "tom": "#35608F",
+   "titulo": "Portfólio <em>orientado a valor</em>",
+   "pergunta": "Com dinheiro para menos de um quinto dos pedidos, quais iniciativas você deixaria de fora, e como explicaria?",
+   "capaz": [
+    "Organizar critérios de priorização com nome, pergunta, peso e régua.",
+    "Aplicar evidências de valor, risco, capacidade e dependências à composição do portfólio.",
+    "Estruturar a rotina de revisão que decide continuar, ajustar ou encerrar."
+   ],
+   "unidade": 2,
+   "miro": "",
+   "atividade": {
+    "id": "a4-ativ",
+    "titulo": "Atividade: o simulador de priorização",
+    "tempo": "20 MIN",
+    "perg": "Pense nas iniciativas da Rota Azul que você aprovaria com R$ 25 milhões e no critério que pesaria mais na sua escolha.",
+    "passos": [
+     "Abra a estação <b>Aula 4</b> no workbook, clique em <b>Abrir o simulador</b> e marque, por intuição, até 5 iniciativas.",
+     "Distribua 100 pontos de peso entre os quatro critérios, pensando na estratégia da Rota Azul.",
+     "Leia o portfólio que cabe nos R$ 25 milhões e a lista do que ficou de fora.",
+     "Compare com a sua intuição e teste uma mudança: um peso ou uma iniciativa obrigatória.",
+     "Registre no workbook o portfólio, os pesos e a frase que justificaria um corte à diretoria."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 4: o simulador de priorização"
+     ],
+     [
+      "Entrega",
+      "O portfólio, os pesos e a frase de justificativa, no workbook"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>Com pesos 25/25/25/25, entram P15, P13, P14, P2 e P10: R$ 24,7 milhões.</p>",
+    "aviso": "A estratégia da Rota Azul: recuperar passageiros pagantes e renovar a concessão em 2028.",
+    "campos": [
+     {
+      "k": "a4.intuicao",
+      "rotulo": "A Minha Intuição",
+      "tipo": "texto",
+      "ph": "As até 5 iniciativas que você marcou antes de dar pesos: P15, P13..."
+     },
+     {
+      "k": "a4.pesos",
+      "rotulo": "Os Pesos",
+      "tipo": "pesos",
+      "dims": [
+       [
+        "cliente",
+        "Valor do cliente"
+       ],
+       [
+        "financeiro",
+        "Valor financeiro"
+       ],
+       [
+        "capital",
+        "Eficiência do capital"
+       ],
+       [
+        "risco",
+        "Exposição a risco"
+       ]
+      ]
+     },
+     {
+      "k": "a4.portfolio",
+      "rotulo": "O Portfólio do Ciclo",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "As iniciativas que entraram e o total, em R$ milhões."
+     },
+     {
+      "k": "a4.fora",
+      "rotulo": "O Que Ficou de Fora e Por Quê",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": ""
+     },
+     {
+      "k": "a4.teste",
+      "rotulo": "A Mudança que Testei",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "Um peso ou uma iniciativa obrigatória, e o que mudou no portfólio."
+     },
+     {
+      "k": "a4.frase",
+      "rotulo": "A Frase para a Diretoria",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": "A frase que justificaria um corte."
+     }
+    ],
+    "pontos": [
+     "<b>O peso é a estratégia</b>: Discutir 40 ou 20 pontos é discutir, em voz alta, o que a organização valoriza.",
+     "<b>Dependência muda a ordem</b>: Com peso alto no valor do cliente, as mais bem pontuadas dependem da telemetria, que sozinha pontua pouco.",
+     "<b>A obrigatória abre caminho</b>: Com pesos 40/20/20/20, tornar a telemetria obrigatória quase dobra o VPL do ciclo: de R$ 5,7 mi para R$ 11,1 mi.",
+     "<b>A capacidade corta</b>: Uma boa iniciativa fica fora porque não cabe: isso é decisão, e não fracasso."
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "tom": "#5E7D52",
+   "titulo": "Cultura de medição e <em>contribuição do escritório</em>",
+   "pergunta": "Se o diretor financeiro perguntasse hoje quanto valor o seu escritório gerou no último ano, o que você responderia?",
+   "capaz": [
+    "Identificar os desvios da medição e a regra que os evita.",
+    "Demonstrar a contribuição do escritório com evidências em quatro perspectivas.",
+    "Defender essa contribuição diante de um diretor financeiro, com atribuição honesta."
+   ],
+   "unidade": 3,
+   "miro": "",
+   "atividade": {
+    "id": "a5-ativ",
+    "titulo": "Atividade: a simulação com IA",
+    "tempo": "20 MIN",
+    "perg": "Pense em como você defenderia o valor do escritório diante de um diretor financeiro cético: que evidência mostraria primeiro?",
+    "passos": [
+     "Abra a estação <b>Aula 5</b> no workbook e leia o dossiê do primeiro ano do VMO.",
+     "Clique em <b>Conversar com o diretor financeiro</b> e apresente-se como líder do VMO.",
+     "Responda às três perguntas do diretor financeiro, uma de cada vez, com evidência do dossiê.",
+     "Escreva DEVOLUTIVA e leia a avaliação em cada uma das quatro perspectivas.",
+     "Registre no workbook o seu argumento mais forte e o ponto que pede mais evidência."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual, com o diretor financeiro simulado"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 5: o dossiê e a conversa"
+     ],
+     [
+      "Entrega",
+      "Três respostas, a devolutiva e o registro no workbook"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>Liberamos R$ 4,1 milhões ao reprogramar a segurança viária, contra R$ 1,6 milhão de custo anual do escritório.</p>",
+    "aviso": "Não traga para a conversa dados reais e reservados da sua organização.",
+    "campos": [
+     {
+      "k": "a5.forte",
+      "rotulo": "O Meu Argumento Mais Forte",
+      "tipo": "area",
+      "linhas": 3,
+      "ph": ""
+     },
+     {
+      "k": "a5.falta",
+      "rotulo": "O Ponto que Pede Mais Evidência",
+      "tipo": "area",
+      "linhas": 2,
+      "ph": ""
+     },
+     {
+      "k": "a5.notas",
+      "rotulo": "As Notas da Devolutiva",
+      "tipo": "notas",
+      "dims": [
+       [
+        "pessoas",
+        "Pessoas"
+       ],
+       [
+        "adaptacao",
+        "Adaptação"
+       ],
+       [
+        "processos",
+        "Processos internos"
+       ],
+       [
+        "metas",
+        "Metas"
+       ]
+      ]
+     }
+    ],
+    "pontos": [
+     "<b>Evidência em mais de uma perspectiva</b>: Benefício realizado, informação melhor, pessoas preparadas e decisões de ajuste.",
+     "<b>Atribuição honesta</b>: Separar o que o escritório influenciou do que veio de fora, como a frota nova.",
+     "<b>Faixa no lugar do ponto</b>: Quebras de 15% a 28% menores convencem mais do que 22% sem premissa.",
+     "<b>Valor comparado ao custo</b>: R$ 4,1 mi liberados por uma decisão, contra R$ 1,6 mi de custo anual.",
+     "<b>Uma decisão que mudou por causa do dado</b>: A prova mais forte de que existe cultura de medição."
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "tom": "#8E3B50",
+   "titulo": "Implantação gradual <em>do VMO</em>",
+   "pergunta": "Por onde começa um VMO que a organização ainda não pediu?",
+   "capaz": [
+    "Sequenciar a implantação do VMO em ondas, do primeiro serviço ao modelo completo.",
+    "Estruturar uma proposta enxuta de VMO para o contexto da sua organização.",
+    "Definir, para cada onda, como avaliar a contribuição do escritório."
+   ],
+   "unidade": 3,
+   "miro": "",
+   "atividade": {
+    "id": "a6-ativ",
+    "titulo": "Atividade: o post de reflexão na Pionira",
+    "tempo": "20 MIN",
+    "perg": "Pense em como você via o escritório de projetos antes desta disciplina e no primeiro passo de VMO que daria agora, na sua organização.",
+    "passos": [
+     "Abra a estação <b>Aula 6</b> no workbook e escreva um título que diga o seu primeiro passo de VMO.",
+     "No primeiro parágrafo, conte como você via o escritório de projetos, com um fato.",
+     "No segundo, diga o conceito que mudou o seu olhar e por quê.",
+     "No terceiro, descreva o primeiro serviço que você implantaria e a evidência que buscaria.",
+     "Feche com uma pergunta, publique na Pionira e comente o post de dois colegas."
+    ],
+    "meta": [
+     [
+      "Com quem",
+      "Individual, com a turma nos comentários"
+     ],
+     [
+      "Recurso",
+      "Workbook, estação Aula 6, e o espaço de discussão na Pionira"
+     ],
+     [
+      "Entrega",
+      "Um post de 150 a 250 palavras e dois comentários"
+     ],
+     [
+      "Tempo",
+      "20 minutos"
+     ]
+    ],
+    "exemplo": "<p>O primeiro serviço do VMO na logística em que trabalho: a revisão de benefícios das três maiores entregas do ano.</p>",
+    "aviso": "Nos comentários: um ponto forte do post e uma pergunta que comece com “E se…” ou “Por que não…”.",
+    "campos": [
+     {
+      "k": "a6.titulo",
+      "rotulo": "O Título",
+      "tipo": "texto",
+      "ph": "O primeiro passo de VMO, dito em uma linha."
+     },
+     {
+      "k": "a6.p1",
+      "rotulo": "Como Eu Via o Escritório",
+      "tipo": "area",
+      "linhas": 3,
+      "ph": "Um fato do seu dia a dia."
+     },
+     {
+      "k": "a6.p2",
+      "rotulo": "O Conceito que Mudou o Meu Olhar",
+      "tipo": "area",
+      "linhas": 3,
+      "ph": ""
+     },
+     {
+      "k": "a6.p3",
+      "rotulo": "O Primeiro Serviço e a Evidência",
+      "tipo": "area",
+      "linhas": 3,
+      "ph": ""
+     },
+     {
+      "k": "a6.pergunta",
+      "rotulo": "A Pergunta para a Turma",
+      "tipo": "texto",
+      "ph": ""
+     }
+    ],
+    "pontos": [
+     "<b>Título que diz a decisão</b>: O primeiro serviço do VMO na logística em que trabalho.",
+     "<b>Antes e depois, com fato</b>: 90% dos projetos verdes, e ninguém sabe o efeito do rastreamento.",
+     "<b>Um conceito nomeado</b>: Rede de dependência, linha de base, faixa, critério, perspectiva.",
+     "<b>Um primeiro passo possível</b>: Revisão de benefícios das três maiores entregas, em 90 dias.",
+     "<b>Uma pergunta que abre conversa</b>: Algo que os colegas respondem com a experiência deles."
+    ]
+   }
+  }
+ ],
+ "dossie": [
+  [
+   "R$ 1,6 mi",
+   "Custo do escritório no primeiro ano.",
+   ""
+  ],
+  [
+   "−22%",
+   "Quebras em operação com a Manutenção Preditiva (P6).",
+   "Faixa de 90%: de −15% a −28%. Parte da frota foi renovada no período."
+  ],
+  [
+   "R$ 4,1 mi",
+   "Liberados ao reprogramar a Segurança Viária com IA (P11).",
+   "A revisão de 90 dias mostrou −4% de acidentes, contra −20% prometidos."
+  ],
+  [
+   "100%",
+   "Das iniciativas acima de R$ 2 milhões com linha de base antes do início.",
+   ""
+  ],
+  [
+   "12",
+   "Responsáveis por benefício preparados nas áreas de negócio.",
+   ""
+  ],
+  [
+   "32 → 41",
+   "NPS das linhas redesenhadas em 12 meses.",
+   "Tarifa congelada e ônibus novos em parte das linhas. A concessão exige 55 em 2028."
+  ]
+ ]
+}

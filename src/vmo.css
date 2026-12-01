@@ -1,0 +1,37 @@
+/* workbook do VMO: oito paradas, lacunas com banco de palavras, lista de qualidade, dossiê e como a aula funciona */
+.rota--oito,.rota--oito .rota__fases{grid-template-columns:repeat(8,1fr)}
+.rota--oito .parada__foto{width:84px;height:84px}
+.rota--oito.rota--grande .parada__foto{width:108px;height:108px}
+.rota--oito .parada b{font-size:14.5px}
+.rota--oito .parada em{font-size:12.5px}
+.mat--info{cursor:default}
+.mat--info:hover{transform:none}
+.como{list-style:none;margin:10px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.como li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--filete,#E2D9CD);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
+.como li b{display:block;color:var(--tinta);font-size:15px;margin-bottom:2px}
+.como .disco{flex:none;width:40px;height:40px}
+.aviso-at{background:#FBF1E8;border-left:4px solid var(--lar);padding:10px 14px;border-radius:6px;font-size:14.5px;margin:10px 0}
+.banco-p{background:#fff;border:1px solid #E2D9CD;border-radius:10px;padding:12px 14px;margin:8px 0 12px}
+.banco-p__k{display:block;font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--tom);margin-bottom:8px}
+.chip-b{display:inline-block;background:#F3ECE3;border-radius:999px;padding:4px 12px;margin:0 6px 6px 0;font-size:14px}
+.autocompletar p{font-size:16px;line-height:2.2;margin:0 0 10px}
+.lac{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lac__n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--lar);color:#fff;font-size:12px}
+.lac select{font-size:15px;padding:4px 6px;border-radius:6px;max-width:250px}
+.lac select.certo{border-color:#5E7D52;background:#EEF3EB}
+.lac select.errado{border-color:#B04A1C;background:#FBEAE2}
+.checklist{list-style:none;margin:6px 0 0;padding:0}
+.checklist li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #EEE7DD;padding:9px 0}
+.checklist li b{display:block;color:var(--tinta);font-size:15px}
+.checklist li i{font-style:normal;font-size:14px;color:var(--corpo)}
+.checklist select{flex:none;width:130px}
+.pesos .nota input{width:100%}
+.dossie{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.dos{background:#fff;border:1px solid #E2D9CD;border-top:4px solid var(--tom);border-radius:8px;padding:12px 14px}
+.dos b{display:block;font-size:24px;color:var(--tom);line-height:1.1}
+.dos span{display:block;font-size:14.5px;color:var(--tinta);margin-top:4px;line-height:1.35}
+.dos i{display:block;font-style:normal;font-size:13.5px;color:var(--corpo);margin-top:6px;line-height:1.35}
+.dossie--lado{grid-template-columns:1fr 1fr}
+.dossie--lado .dos b{font-size:18px}
+@media(max-width:860px){.como,.dossie{grid-template-columns:1fr 1fr}.rota--oito .rota__fases{display:none}}
+@media(max-width:560px){.como,.dossie{grid-template-columns:1fr}}
