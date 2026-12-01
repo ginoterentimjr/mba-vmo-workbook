@@ -456,7 +456,7 @@ function mentorConversa(req) {
   if (!chave) return {ok: false, erro: 'mentor_config'};
   var modelo = pr.getProperty('MENTOR_MODELO') || MENTOR_MODELO_PADRAO;
   var msgs = mentorMensagens(req), abertura = !msgs.length;
-  if (abertura) msgs = [{role: 'user', content: '(O aluno acabou de abrir a conversa. Apresente-se como Irineu Carvalhal, cumprimente o aluno pelo primeiro nome, como líder do VMO, e faça a primeira pergunta.)'}];
+  if (abertura) msgs = [{role: 'user', content: '(Agora são ' + Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'HH:mm') + ' em Brasília: use bom dia, boa tarde ou boa noite de acordo com esse horário. O aluno acabou de abrir a conversa. Apresente-se como Irineu Carvalhal, cumprimente o aluno pelo primeiro nome, como líder do VMO, e faça a primeira pergunta.)'}];
   var r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: {'x-api-key': chave, 'anthropic-version': '2023-06-01'},
