@@ -22,7 +22,7 @@ e = html.escape
 # Abertura das estações: vazio = todas abertas. Para liberar por data, preencha {n: "AAAA-MM-DD"}.
 ABRE_ISO = {}
 # Slides de cada aula (PDF em src/materiais), na versão em uso.
-SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v8.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v5.pdf",
+SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v9.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v5.pdf",
           3: "VMO_Aula3_Estrutura_de_medicao_v6.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v5.pdf",
           5: "VMO_Aula5_Cultura_de_medicao_v6.pdf", 6: "VMO_Aula6_Implantacao_gradual_v6.pdf"}
 CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
@@ -85,7 +85,8 @@ def campo(c):
                  f'<div class="autocompletar">{pars}</div><button type="button" class="btn btn--sec" data-conferir>Conferir as respostas</button>')
     else:
         raise ValueError(tipo)
-    return f'<div class="campo">{rot}{corpo}</div>'
+    dica = f'<p class="dica">{c["dica"]}</p>' if c.get("dica") else ""
+    return f'<div class="campo">{rot}{corpo}{dica}</div>'
 
 
 # ----------------------------------------------------------------- mapa do caminho

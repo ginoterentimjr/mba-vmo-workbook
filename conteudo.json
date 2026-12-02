@@ -121,7 +121,8 @@
        "Estação 2 · Portfólio",
        "Estação 3 · Investimento",
        "Estação 4 · Benefício"
-      ]
+      ],
+      "dica": "<b>Estação</b> é o ponto da cadeia do valor até onde o escritório atua com regularidade. Responda na ordem e fique com a mais avançada em que a resposta é sim hoje: <b>0</b>, existe uma área que apoia os projetos de várias áreas? Se não, estação 0. <b>1 · Entrega</b>, o escritório acompanha prazo, custo e escopo com um método comum? <b>2 · Portfólio</b>, ajuda a priorizar e balancear o conjunto de projetos? <b>3 · Investimento</b>, participa da decisão de investir, com business case? <b>4 · Benefício</b>, confere, depois da entrega, se o benefício prometido aconteceu? <i>Fonte: escala da disciplina, construída sobre a cadeia do valor da Aula 1, com base em PMI, Project Management Offices: A Practice Guide (2025), e Hobbs e Aubry (2007). Slide 10 da Aula 1.</i>"
      },
      {
       "k": "a1.servico",
