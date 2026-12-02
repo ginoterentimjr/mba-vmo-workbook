@@ -22,9 +22,9 @@ e = html.escape
 # Abertura das estações: vazio = todas abertas. Para liberar por data, preencha {n: "AAAA-MM-DD"}.
 ABRE_ISO = {}
 # Slides de cada aula (PDF em src/materiais), na versão em uso.
-SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v10.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v8.pdf",
-          3: "VMO_Aula3_Estrutura_de_medicao_v9.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v9.pdf",
-          5: "VMO_Aula5_Cultura_de_medicao_v9.pdf", 6: "VMO_Aula6_Implantacao_gradual_v9.pdf"}
+SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v10.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v9.pdf",
+          3: "VMO_Aula3_Estrutura_de_medicao_v10.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v10.pdf",
+          5: "VMO_Aula5_Cultura_de_medicao_v10.pdf", 6: "VMO_Aula6_Implantacao_gradual_v10.pdf"}
 CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
 GUIA_TF = "VMO_Guia_do_Metodo_do_Trabalho_Final_v1.pdf"
 FOLHAS = ["VMO_Aula2_Folha_de_Autocompletar_v1.pdf", "VMO_Aula2_Folha_de_Respostas_v1.pdf"]
