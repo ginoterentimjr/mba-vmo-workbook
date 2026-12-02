@@ -23,7 +23,7 @@ e = html.escape
 ABRE_ISO = {}
 # Slides de cada aula (PDF em src/materiais), na versão em uso.
 SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v10.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v9.pdf",
-          3: "VMO_Aula3_Estrutura_de_medicao_v10.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v10.pdf",
+          3: "VMO_Aula3_Estrutura_de_medicao_v10.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v11.pdf",
           5: "VMO_Aula5_Cultura_de_medicao_v10.pdf", 6: "VMO_Aula6_Implantacao_gradual_v10.pdf"}
 CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
 GUIA_TF = "VMO_Guia_do_Metodo_do_Trabalho_Final_v1.pdf"
@@ -93,7 +93,7 @@ def campo(c):
                  '<div class="sim-cards" data-sim-cards></div>'
                  '<button type="button" class="btn btn--sec" data-sim-limpar>Recomeçar o portfólio</button>'
                  '<input type="hidden" data-k="a4.escolha" aria-label="O Meu Portfólio">'
-                 '<div class="sim-passo"><span class="sim-passo__n">2</span><div><b>Distribua os 100 pontos de peso</b><span>Cada iniciativa recebe nota 1, 3 ou 5 em cada critério, pela régua abaixo. Com a soma em 100, o workbook monta o portfólio que os critérios escolhem e o compara com o seu.</span></div></div>'
+                 '<div class="sim-passo"><span class="sim-passo__n">2</span><div><b>Distribua os 100 pontos de peso</b><span>Cada iniciativa recebe nota 1, 3 ou 5 em cada critério, pela régua abaixo. Com a soma em 100, o workbook testa todas as combinações que cabem no caixa e respeitam as dependências, escolhe a de maior pontuação e a compara com o seu portfólio.</span></div></div>'
                  f'<div class="sim-regs">{regua}</div>'
                  f'<div class="notas pesos">{pes}</div><p class="dica" data-soma="a4.pesos">Os pesos somam 100.</p>'
                  f'<p class="dica">{c["dica"]}</p>'

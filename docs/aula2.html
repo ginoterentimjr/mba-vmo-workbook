@@ -968,11 +968,20 @@ function gravar(el,v){if(!el||el.value===v)return;el.value=v;el.dispatchEvent(ne
 function txt(l){var t=totais(l);return l.length?l.join(", ")+" · R$ "+f(t.inv)+" mi · VPL R$ "+f(t.vpl)+" mi":""}
 function pesos(){return K.map(function(k){var v=parseFloat(String((campo("a4.pesos."+k)||{}).value||"").replace(",","."));return isNaN(v)?null:v})}
 function criterios(w){
- var L=P.map(function(p){return{p:p,s:p.nt.reduce(function(a,n,i){return a+n*w[i]},0)/100}}).sort(function(a,b){return b.s-a.s||b.p.vc-a.p.vc||b.p.vpl-a.p.vpl});
- var s=[],g=0,mud=true;
- function pode(p){if(g+p.inv>CAIXA+1e-9)return false;for(var i=0;i<p.dep.length;i++)if(s.indexOf(p.dep[i])<0)return false;if(p.exc&&s.indexOf(p.exc)>=0)return false;return true}
- while(mud){mud=false;for(var i=0;i<L.length;i++){var p=L[i].p;if(s.indexOf(p.c)>=0)continue;if(pode(p)){s.push(p.c);g+=p.inv;mud=true;break}}}
- var esco={};L.forEach(function(x){esco[x.p.c]=x.s});return{s:s,esc:esco};
+ var esco={};P.forEach(function(p){esco[p.c]=p.nt.reduce(function(a,n,i){return a+n*w[i]},0)/100});
+ var idx={};P.forEach(function(p,i){idx[p.c]=i});
+ var N=P.length,best=-1,bs=-1,bv=-1e9;
+ for(var m=1;m<(1<<N);m++){
+  var inv=0,sc=0,v=0,ok=true;
+  for(var i=0;i<N&&ok;i++){if(!(m>>i&1))continue;var p=P[i];inv+=p.inv;if(inv>CAIXA+1e-9){ok=false;break}
+   for(var k=0;k<p.dep.length;k++)if(!(m>>idx[p.dep[k]]&1)){ok=false;break}
+   if(ok&&p.exc&&(m>>idx[p.exc]&1))ok=false;sc+=esco[p.c];v+=p.vpl}
+  if(!ok)continue;
+  if(sc>bs+1e-9||(Math.abs(sc-bs)<1e-9&&v>bv+1e-9)){best=m;bs=sc;bv=v}
+ }
+ var s=[];for(var i=0;i<N;i++)if(best>>i&1)s.push(P[i].c);
+ s.sort(function(a,b){return esco[b]-esco[a]||ach(b).vc-ach(a).vc});
+ return{s:s,esc:esco,soma:bs};
 }
 function pill(n){return'<i class="sim-n sim-n'+n+'">'+n+'</i>'}
 function desenhar(){
@@ -1003,7 +1012,7 @@ function desenhar(){
  var amb=sel.filter(function(c){return cs.indexOf(c)>=0}),soM=sel.filter(function(c){return cs.indexOf(c)<0}),soC=cs.filter(function(c){return sel.indexOf(c)<0});
  function lista(l){return l.map(function(c){var p=ach(c);return'<li class="'+(amb.indexOf(c)>=0?"amb":"dif")+'"><b>'+c+'</b> '+esc(p.n)+' <span>R$ '+f(p.inv)+' mi · escore '+f(r.esc[c],2)+'</span></li>'}).join("")||'<li class="sim-vazio">Nenhuma iniciativa escolhida.</li>'}
  box.innerHTML='<div class="sim-cols"><div class="sim-col"><h5>O meu portfólio</h5><p class="sim-tot">R$ '+f(t.inv)+' mi · VPL R$ '+f(t.vpl)+' mi · valor percebido '+(sel.length?f(t.vc):"–")+'</p><ul>'+lista(sel)+'</ul></div>'+
-  '<div class="sim-col sim-col--c"><h5>O portfólio dos critérios</h5><p class="sim-tot">R$ '+f(ct.inv)+' mi · VPL R$ '+f(ct.vpl)+' mi · valor percebido '+f(ct.vc)+'</p><ul>'+lista(cs)+'</ul></div></div>'+
+  '<div class="sim-col sim-col--c"><h5>O portfólio dos critérios</h5><p class="sim-tot">R$ '+f(ct.inv)+' mi · '+f(r.soma,2)+' pontos · VPL R$ '+f(ct.vpl)+' mi · valor percebido '+f(ct.vc)+'</p><ul>'+lista(cs)+'</ul></div></div>'+
   fora(r,cs)+'<p class="sim-dif"><b>Coincidem:</b> '+(amb.join(", ")||"nenhuma")+' · <b>Só no meu:</b> '+(soM.join(", ")||"nenhuma")+' · <b>Só nos critérios:</b> '+(soC.join(", ")||"nenhuma")+' · <b>VPL:</b> o meu, R$ '+f(t.vpl)+' mi; o dos critérios, R$ '+f(ct.vpl)+' mi</p>';
  gravar(hCri,txt(cs));
  gravar(hCmp,"Coincidem: "+(amb.join(", ")||"nenhuma")+" · só no meu: "+(soM.join(", ")||"nenhuma")+" · só nos critérios: "+(soC.join(", ")||"nenhuma")+" · VPL: o meu, R$ "+f(t.vpl)+" mi; o dos critérios, R$ "+f(ct.vpl)+" mi");
@@ -1016,11 +1025,11 @@ function fora(r,cs){
   var falta=p.dep.filter(function(d){return cs.indexOf(d)<0}),k,t;
   if(falta.length){var d=ach(falta[0]);k="d"+d.c;t="porque dependem de "+d.c+", "+d.n+", que tem escore "+f(r.esc[d.c],2)+" com esses pesos e não entrou"}
   else if(p.exc&&cs.indexOf(p.exc)>=0){k="e"+p.exc;t="porque excluem "+p.exc+", "+ach(p.exc).n+", que já está no portfólio"}
-  else{k="c";t="porque não cabem no que sobrou do caixa"}
+  else{k="c";t="porque, no mesmo caixa, a combinação escolhida soma mais pontos"}
   if(!g[k]){g[k]={t:t,l:[]};ord.push(k)}g[k].l.push(p.c+" ("+f(r.esc[p.c],2)+")");
  });
  if(!ord.length)return"";
- return'<p class="sim-fora"><b>Ficaram de fora com escore maior que o de iniciativas escolhidas:</b> '+ord.map(function(k){var x=g[k];var t=x.l.length>1?x.t:x.t.replace("porque dependem","porque depende").replace("porque excluem","porque exclui").replace("porque não cabem","porque não cabe");var l=x.l;return(l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:l[0])+", "+t}).join("; ")+'.</p>';
+ return'<p class="sim-fora"><b>Ficaram de fora com escore maior que o de iniciativas escolhidas:</b> '+ord.map(function(k){var x=g[k];var t=x.l.length>1?x.t:x.t.replace("porque dependem","porque depende").replace("porque excluem","porque exclui");var l=x.l;return(l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:l[0])+", "+t}).join("; ")+'.</p>';
 }
 function retirar(c){var saiu=[];(function tira(x){var i=sel.indexOf(x);if(i<0)return;sel.splice(i,1);if(x!==c)saiu.push(x);P.forEach(function(p){if(p.dep.indexOf(x)>=0)tira(p.c)})})(c);return saiu}
 raiz.addEventListener("click",function(ev){
