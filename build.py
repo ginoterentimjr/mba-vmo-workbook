@@ -11,7 +11,7 @@ CAMINHO, ESTACOES, DOSSIE = C["caminho"], C["estacoes"], C["dossie"]
 _n = os.path.join(RAIZ, "professor_notas.json")
 NOTAS = json.load(open(_n, encoding="utf-8")) if os.path.exists(_n) else {}
 PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
-VERSAO = "v5"
+VERSAO = "v6"
 CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read()
 JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
@@ -25,7 +25,7 @@ ABRE_ISO = {}
 SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v10.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v9.pdf",
           3: "VMO_Aula3_Estrutura_de_medicao_v10.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v11.pdf",
           5: "VMO_Aula5_Cultura_de_medicao_v11.pdf", 6: "VMO_Aula6_Implantacao_gradual_v10.pdf"}
-CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
+CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v2.pdf"
 GUIA_TF = "VMO_Guia_do_Metodo_do_Trabalho_Final_v1.pdf"
 FOLHAS = ["VMO_Aula2_Folha_de_Autocompletar_v1.pdf", "VMO_Aula2_Folha_de_Respostas_v1.pdf"]
 IC_EST = {0: "book-open", 1: "building-2", 2: "scale", 3: "gauge", 4: "chart-scatter", 5: "sprout", 6: "route", 7: "briefcase-business"}
