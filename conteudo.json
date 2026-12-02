@@ -461,11 +461,9 @@
     "tempo": "20 MIN",
     "perg": "Pense nas iniciativas da Rota Azul que você aprovaria com R$ 25 milhões e no critério que pesaria mais na sua escolha.",
     "passos": [
-     "Abra a estação <b>Aula 4</b> no workbook, clique em <b>Abrir o simulador</b> e marque, por intuição, até 5 iniciativas.",
-     "Distribua 100 pontos de peso entre os quatro critérios, pensando na estratégia da Rota Azul.",
-     "Leia o portfólio que cabe nos R$ 25 milhões e a lista do que ficou de fora.",
-     "Compare com a sua intuição e teste uma mudança: um peso ou uma iniciativa obrigatória.",
-     "Registre no workbook o portfólio, os pesos e a frase que justificaria um corte à diretoria."
+     "Abra a estação <b>Aula 4</b> no workbook e monte o seu portfólio: clique nas iniciativas até a régua do caixa chegar a R$ 25 milhões.",
+     "Distribua 100 pontos de peso entre os quatro critérios, pensando na estratégia da Rota Azul, e compare o seu portfólio com o dos critérios.",
+     "Escreva a frase que justificaria um corte à diretoria: o que entra, o que fica de fora e qual critério decidiu."
     ],
     "meta": [
      [
@@ -478,26 +476,19 @@
      ],
      [
       "Entrega",
-      "O portfólio, os pesos e a frase de justificativa, no workbook"
+      "O portfólio, os pesos e a frase de justificativa, gravados no workbook"
      ],
      [
       "Tempo",
       "20 minutos"
      ]
     ],
-    "exemplo": "<p>Com pesos 25/25/25/25, entram P15, P13, P14, P2 e P10: R$ 24,7 milhões.</p>",
+    "exemplo": "<p>Aplicativo, integração, dados abertos, automação e bem-estar: R$ 22,1 milhões. A telemetria fica bloqueada: custa R$ 14 milhões, e sobram R$ 2,9 milhões.</p>",
     "aviso": "A estratégia da Rota Azul: recuperar passageiros pagantes e renovar a concessão em 2028.",
     "campos": [
      {
-      "k": "a4.intuicao",
-      "rotulo": "A Minha Intuição",
-      "tipo": "texto",
-      "ph": "As até 5 iniciativas que você marcou antes de dar pesos: P15, P13..."
-     },
-     {
-      "k": "a4.pesos",
-      "rotulo": "Os Pesos",
-      "tipo": "pesos",
+      "k": "a4.sim",
+      "tipo": "simulador",
       "dims": [
        [
         "cliente",
@@ -516,41 +507,42 @@
         "Exposição a risco"
        ]
       ],
-      "dica": "<i>Fonte: categorias de mercado, financeira e de risco da classificação do PMI, The Standard for Portfolio Management, 2ª ed. (2008). Métricas: VPL, ROI e valor monetário esperado do risco.</i>"
-     },
-     {
-      "k": "a4.portfolio",
-      "rotulo": "O Portfólio do Ciclo",
-      "tipo": "area",
-      "linhas": 2,
-      "ph": "As iniciativas que entraram e o total, em R$ milhões."
-     },
-     {
-      "k": "a4.fora",
-      "rotulo": "O Que Ficou de Fora e Por Quê",
-      "tipo": "area",
-      "linhas": 2,
-      "ph": ""
-     },
-     {
-      "k": "a4.teste",
-      "rotulo": "A Mudança que Testei",
-      "tipo": "area",
-      "linhas": 2,
-      "ph": "Um peso ou uma iniciativa obrigatória, e o que mudou no portfólio."
+      "reguas": [
+       [
+        "Valor do cliente",
+        "Quanto sobe o índice de valor percebido?",
+        "1: abaixo de 7 · 3: de 7 a 8,5 · 5: acima de 8,5"
+       ],
+       [
+        "Valor financeiro",
+        "Qual o VPL em cinco anos, a 12% ao ano?",
+        "1: negativo · 3: de 0 a R$ 2 mi · 5: acima de R$ 2 mi"
+       ],
+       [
+        "Eficiência do capital",
+        "Quanto retorna cada real investido (ROI)?",
+        "1: abaixo de 25% · 3: de 25% a 45% · 5: acima de 45%"
+       ],
+       [
+        "Exposição a risco",
+        "Qual a perda esperada (VME), em %?",
+        "1: acima de 20% · 3: de 10% a 20% · 5: abaixo de 10%"
+       ]
+      ],
+      "dica": "<i>Fonte: categorias de mercado, financeira e de risco da classificação do PMI, The Standard for Portfolio Management, 2ª ed. (2008). Métricas: VPL, ROI e valor monetário esperado do risco. Réguas e dados da Rota Azul: caso fictício.</i>"
      },
      {
       "k": "a4.frase",
       "rotulo": "A Frase para a Diretoria",
       "tipo": "area",
-      "linhas": 2,
-      "ph": "A frase que justificaria um corte."
+      "linhas": 3,
+      "ph": "O que entra, o que fica de fora e qual critério decidiu."
      }
     ],
     "pontos": [
      "<b>O peso é a estratégia</b>: Discutir 40 ou 20 pontos é discutir, em voz alta, o que a organização valoriza.",
      "<b>Dependência muda a ordem</b>: Com peso alto no valor do cliente, as mais bem pontuadas dependem da telemetria, que sozinha pontua pouco.",
-     "<b>A obrigatória abre caminho</b>: Com pesos 40/20/20/20, tornar a telemetria obrigatória quase dobra o VPL do ciclo: de R$ 5,7 mi para R$ 11,1 mi.",
+     "<b>A telemetria abre caminho</b>: Com pesos 40/20/20/20, os critérios ficam em R$ 5,7 mi de VPL; quem começa pela telemetria chega a R$ 11,1 mi no mesmo caixa.",
      "<b>A capacidade corta</b>: Uma boa iniciativa fica fora porque não cabe: isso é decisão, e não fracasso."
     ]
    }

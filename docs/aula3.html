@@ -524,6 +524,61 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
 .dossie--lado .dos b{font-size:18px}
 @media(max-width:860px){.como,.dossie{grid-template-columns:1fr 1fr}.rota--oito .rota__fases{display:none}}
 @media(max-width:560px){.como,.dossie{grid-template-columns:1fr}}
+
+/* simulador de priorização embutido (Aula 4) */
+.sim{display:block}
+.sim-passo{display:flex;gap:12px;align-items:flex-start;margin:22px 0 10px}
+.sim-passo:first-child{margin-top:4px}
+.sim-passo__n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tom);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sim-passo b{display:block;color:var(--tinta);font-size:18px}
+.sim-passo span{font-size:15px}
+.sim-regua{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px}
+.sim-regua__t{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--tom)}
+.sim-barra{display:flex;height:30px;margin-top:6px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(90deg,#F1ECE4 0 calc(20% - 1px),#DCD2C4 calc(20% - 1px) 20%)}
+.sim-barra span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;border-right:2px solid #fff}
+.sim-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.sim-kpi div{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 12px}
+.sim-kpi small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--fraco)}
+.sim-kpi b{display:block;font-size:20px;color:var(--tinta)}
+.sim-kpi span{font-size:13px;color:var(--fraco)}
+.sim-aviso{min-height:24px;margin:8px 0 4px;font-size:15px;font-weight:500;color:#B04A1C}
+.sim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sim-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;font-size:14px;line-height:1.35;color:var(--corpo);background:#fff;border:2px solid var(--linha);border-radius:12px;padding:10px 12px;cursor:pointer}
+.sim-card:hover{border-color:var(--tom)}
+.sim-card.on{border-color:var(--tom);background:#EAF0F7;box-shadow:0 0 0 2px var(--tom) inset}
+.sim-card.bloq{background:#F3EFE9;color:var(--fraco);cursor:not-allowed}
+.sim-card.bloq .sim-card__n{color:var(--fraco)}
+.sim-card__cab{display:flex;justify-content:space-between;align-items:center}
+.sim-cod{background:var(--tom);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}
+.sim-card.bloq .sim-cod{background:#B8AEA2}
+.sim-inv{font-weight:700;color:var(--tinta)}
+.sim-card__n{font-weight:700;color:var(--tinta);font-size:15px}
+.sim-card__notas{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.sim-n{display:inline-block;font-style:normal;font-weight:700;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:#fff}
+.sim-n1{background:#B04A1C}.sim-n3{background:#B5781E}.sim-n5{background:#2F6B6F}
+.sim-card__dep{font-size:12px;color:var(--fraco)}
+.sim-card__st{margin-top:4px;font-size:13px;font-weight:500;color:var(--tom)}
+.sim-card.bloq .sim-card__st{color:#B04A1C}
+.sim-regs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.sim-reg{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.35}
+.sim-reg b{display:block;color:var(--tinta);font-size:14px}
+.sim-reg span{display:block}
+.sim-reg i{display:block;font-style:normal;margin-top:4px;color:var(--tom);font-weight:500}
+.sim-comp{margin-top:10px}
+.sim-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim-col{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:10px 14px}
+.sim-col--c{border-color:var(--tom)}
+.sim-col h5{margin:0;font-size:15px;color:var(--tinta)}
+.sim-tot{margin:2px 0 6px;font-size:13px;font-weight:700;color:var(--tom)}
+.sim-col ul{list-style:none;margin:0;padding:0;font-size:14px}
+.sim-col li{padding:4px 0;border-top:1px solid #EFE8DE}
+.sim-col li span{display:block;font-size:12px;color:var(--fraco)}
+.sim-col li.amb b{color:#2F6B6F}.sim-col li.dif b{color:#B04A1C}
+.sim-dif{font-size:14px;margin:10px 0 0}
+.sim-vazio{color:var(--fraco);font-size:14px}
+@media(max-width:760px){.sim-cards{grid-template-columns:1fr 1fr}.sim-kpi,.sim-regs{grid-template-columns:1fr 1fr}.sim-cols{grid-template-columns:1fr}}
+@media(max-width:480px){.sim-cards,.sim-kpi,.sim-regs{grid-template-columns:minmax(0,1fr)}.sim-kpi b{font-size:18px}}
+@media print{.sim-card.bloq{display:none}}
 </style></head>
 <body data-pg="aula3">
 <header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>MBA GESTÃO ESTRATÉGICA DE VALOR</b><i>ESCRITÓRIO DE GESTÃO DE VALOR (VMO)</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><details class="nav-enc" data-nav-enc><summary>Aulas</summary><div class="nav-enc__lista"><a href="antes.html"><span class="nav-enc__n" style="--tom:#4A3F37"><svg  class="lucide lucide-book-open"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 7v14" />  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></span><span><b>Antes da primeira aula</b><i>O caso Rota Azul e o caderno</i></span></a><a href="aula1.html"><span class="nav-enc__n" style="--tom:#2F6B6F">1</span><span><b>Aula 1</b><i>Do PMO ao VMO</i></span></a><a href="aula2.html"><span class="nav-enc__n" style="--tom:#7A4E6D">2</span><span><b>Aula 2</b><i>Governança da realização de valor</i></span></a><a href="aula3.html"><span class="nav-enc__n" style="--tom:#B5781E">3</span><span><b>Aula 3</b><i>A estrutura de medição</i></span></a><a href="aula4.html"><span class="nav-enc__n" style="--tom:#35608F">4</span><span><b>Aula 4</b><i>Portfólio orientado a valor</i></span></a><a href="aula5.html"><span class="nav-enc__n" style="--tom:#5E7D52">5</span><span><b>Aula 5</b><i>Cultura de medição e contribuição do escritório</i></span></a><a href="aula6.html"><span class="nav-enc__n" style="--tom:#8E3B50">6</span><span><b>Aula 6</b><i>Implantação gradual do VMO</i></span></a><a href="trabalho-final.html"><span class="nav-enc__n" style="--tom:#B04A1C"><svg  class="lucide lucide-briefcase-business"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 12h.01" />  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />  <path d="M22 13a18.15 18.15 0 0 1-20 0" />  <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span><b>Trabalho final</b><i>Estudo de caso</i></span></a><span class="nav-enc__sep">SIMULAÇÃO</span><a href="diretor-financeiro.html"><span class="nav-enc__n" style="--tom:#5E7D52"><svg  class="lucide lucide-coins"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />  <path d="M15 6h1v4" />  <path d="m6.134 14.768.866-.5 2 3.464" />  <circle cx="16" cy="8" r="6" /></svg></span><span><b>Conversa com o diretor financeiro</b><i>Aula 5</i></span></a></div></details><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
@@ -883,5 +938,86 @@ caixas.forEach(function(cx){
 });
 carregar();
 setInterval(function(){if(!document.hidden)carregar()},120000);
+})();
+
+(function(){
+"use strict";
+var raiz=document.querySelector("[data-sim]");if(!raiz)return;
+var P=[["P1","Aplicativo do Passageiro",8.5,-0.62,-7.3,10.0,-1.67,[],null],["P2","Telemetria da Frota",14.0,5.72,40.8,6.9,-0.93,[],null],["P3","Painel Integrado de Indicadores",5.2,2.48,47.7,7.9,-0.45,["P2"],null],["P4","Capacitação Digital dos Motoristas",2.8,0.76,27.1,4.4,-0.68,["P2"],null],["P5","Redesenho de Linhas com Base em Dados",3.4,1.86,54.6,8.1,-0.38,["P3"],null],["P6","Sistema de Manutenção Preditiva",4.8,2.78,58.0,9.4,-0.64,["P2"],null],["P7","Bilhetagem por Reconhecimento Facial",9.2,3.12,34.0,8.4,-2.65,["P1"],null],["P8","Ônibus Elétricos, Piloto Linha Verde",52.0,-12.71,-24.4,7.4,-6.15,[],"P15"],["P9","Wi-Fi Gratuito na Frota",4.1,1.53,37.4,9.0,-0.18,["P2"],null],["P10","Central de Atendimento Omnichannel",3.6,1.10,30.5,7.6,-0.53,[],null],["P11","Programa de Segurança Viária com IA",7.8,1.84,23.7,8.3,-1.48,["P2"],null],["P12","Integração Multimodal",6.5,2.21,34.0,7.9,-1.35,["P1"],null],["P13","Plataforma de Dados Abertos",1.8,0.80,44.3,9.0,-0.29,[],null],["P14","Programa de Bem-Estar do Motorista",3.2,1.37,30.5,7.8,-0.23,[],null],["P15","Automação do Back-Office (RPA)",2.1,1.07,51.1,9.3,0.0,[],"P8"]]
+ .map(function(r){return{c:r[0],n:r[1],inv:r[2],vpl:r[3],roi:r[4],vc:r[5],vme:r[6],dep:r[7],exc:r[8]}});
+var CAIXA=25,K=["cliente","financeiro","capital","risco"],SIG=["Cliente","VPL","ROI","Risco"];
+function nota(p){var x=Math.abs(p.vme)/p.inv*100;return[p.vc>8.5?5:(p.vc>=7?3:1),p.vpl>2?5:(p.vpl>=0?3:1),p.roi>45?5:(p.roi>=25?3:1),x<10?5:(x<=20?3:1)]}
+P.forEach(function(p){p.nt=nota(p)});
+function ach(c){for(var i=0;i<P.length;i++)if(P[i].c===c)return P[i]}
+function f(v,d){return v.toLocaleString("pt-BR",{minimumFractionDigits:d===undefined?1:d,maximumFractionDigits:d===undefined?1:d})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var campo=function(k){return document.querySelector('[data-k="'+k+'"]')};
+var hEsc=campo("a4.escolha"),hCri=campo("a4.criterios"),hCmp=campo("a4.comparacao");
+var sel=[],aviso="";
+function totais(l){var inv=0,vpl=0,vc=0;l.forEach(function(c){var p=ach(c);inv+=p.inv;vpl+=p.vpl;vc+=p.vc});return{inv:Math.round(inv*10)/10,vpl:vpl,vc:l.length?vc/l.length:0}}
+function motivo(p){
+ if(sel.indexOf(p.c)>=0)return"";
+ var falta=p.dep.filter(function(d){return sel.indexOf(d)<0});
+ if(falta.length){var d=ach(falta[0]);return"Depende de "+d.c+", "+d.n+", que ainda não está no portfólio."}
+ if(p.exc&&sel.indexOf(p.exc)>=0)return"Exclui "+p.exc+", "+ach(p.exc).n+", que já está no portfólio.";
+ var sobra=CAIXA-totais(sel).inv;if(p.inv>sobra+1e-9)return"Não cabe: custa R$ "+f(p.inv)+" mi e sobram R$ "+f(Math.max(sobra,0))+" mi.";
+ return"";
+}
+function gravar(el,v){if(!el||el.value===v)return;el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}
+function txt(l){var t=totais(l);return l.length?l.join(", ")+" · R$ "+f(t.inv)+" mi · VPL R$ "+f(t.vpl)+" mi":""}
+function pesos(){return K.map(function(k){var v=parseFloat(String((campo("a4.pesos."+k)||{}).value||"").replace(",","."));return isNaN(v)?null:v})}
+function criterios(w){
+ var L=P.map(function(p){return{p:p,s:p.nt.reduce(function(a,n,i){return a+n*w[i]},0)/100}}).sort(function(a,b){return b.s-a.s||b.p.vc-a.p.vc||b.p.vpl-a.p.vpl});
+ var s=[],g=0,mud=true;
+ function pode(p){if(g+p.inv>CAIXA+1e-9)return false;for(var i=0;i<p.dep.length;i++)if(s.indexOf(p.dep[i])<0)return false;if(p.exc&&s.indexOf(p.exc)>=0)return false;return true}
+ while(mud){mud=false;for(var i=0;i<L.length;i++){var p=L[i].p;if(s.indexOf(p.c)>=0)continue;if(pode(p)){s.push(p.c);g+=p.inv;mud=true;break}}}
+ var esco={};L.forEach(function(x){esco[x.p.c]=x.s});return{s:s,esc:esco};
+}
+function pill(n){return'<i class="sim-n sim-n'+n+'">'+n+'</i>'}
+function desenhar(){
+ var t=totais(sel),sobra=CAIXA-t.inv;
+ // régua do caixa
+ var cores=["#35608F","#4F7AA8","#6B93BE","#2F6B6F","#5E7D52","#B5781E","#8E3B50","#7A4E6D"];
+ raiz.querySelector("[data-sim-barra]").innerHTML=sel.map(function(c,i){var p=ach(c);return'<span style="width:'+(p.inv/CAIXA*100)+'%;background:'+cores[i%cores.length]+'" title="'+c+' · R$ '+f(p.inv)+' mi">'+(p.inv>=1.5?c:"")+'</span>'}).join("");
+ raiz.querySelector("[data-sim-kpi]").innerHTML=
+  '<div><small>Investimento</small><b>R$ '+f(t.inv)+' mi</b><span>de R$ 25,0 milhões</span></div>'+
+  '<div><small>Sobra no caixa</small><b>R$ '+f(Math.max(sobra,0))+' mi</b><span>'+(sobra<0.05?"caixa completo":"ainda disponível")+'</span></div>'+
+  '<div><small>VPL do portfólio</small><b>R$ '+f(t.vpl)+' mi</b><span>cinco anos, a 12% ao ano</span></div>'+
+  '<div><small>Valor percebido</small><b>'+(sel.length?f(t.vc):"–")+'</b><span>média, de 0 a 10</span></div>';
+ raiz.querySelector("[data-sim-aviso]").textContent=aviso;
+ raiz.querySelector("[data-sim-cards]").innerHTML=P.map(function(p){
+  var on=sel.indexOf(p.c)>=0,m=on?"":motivo(p),cls="sim-card"+(on?" on":"")+(m?" bloq":"");
+  return'<button type="button" class="'+cls+'" data-c="'+p.c+'"'+(m?' aria-disabled="true"':'')+'>'+
+   '<span class="sim-card__cab"><b class="sim-cod">'+p.c+'</b><span class="sim-inv">R$ '+f(p.inv)+' mi</span></span>'+
+   '<span class="sim-card__n">'+esc(p.n)+'</span>'+
+   '<span class="sim-card__d">VPL R$ '+f(p.vpl,2)+' mi · valor percebido '+f(p.vc)+'</span>'+
+   '<span class="sim-card__notas">'+p.nt.map(function(n,i){return'<span>'+SIG[i]+' '+pill(n)+'</span>'}).join("")+'</span>'+
+   (p.dep.length?'<span class="sim-card__dep">Depende de '+p.dep.join(", ")+'</span>':'')+(p.exc?'<span class="sim-card__dep">Excludente de '+p.exc+'</span>':'')+
+   '<span class="sim-card__st">'+(on?"No portfólio · clique para retirar":(m?esc(m):"Clique para incluir"))+'</span></button>'}).join("");
+ gravar(hEsc,txt(sel));
+ // critérios e comparação
+ var w=pesos(),soma=w.reduce(function(a,b){return a+(b||0)},0),box=raiz.querySelector("[data-sim-comp]");
+ if(w.some(function(x){return x===null})||soma!==100){box.innerHTML='<p class="sim-vazio">O portfólio dos critérios aparece aqui quando os quatro pesos somarem 100.</p>';return}
+ var r=criterios(w),cs=r.s,ct=totais(cs);
+ var amb=sel.filter(function(c){return cs.indexOf(c)>=0}),soM=sel.filter(function(c){return cs.indexOf(c)<0}),soC=cs.filter(function(c){return sel.indexOf(c)<0});
+ function lista(l){return l.map(function(c){var p=ach(c);return'<li class="'+(amb.indexOf(c)>=0?"amb":"dif")+'"><b>'+c+'</b> '+esc(p.n)+' <span>R$ '+f(p.inv)+' mi · escore '+f(r.esc[c],2)+'</span></li>'}).join("")||'<li class="sim-vazio">Nenhuma iniciativa escolhida.</li>'}
+ box.innerHTML='<div class="sim-cols"><div class="sim-col"><h5>O meu portfólio</h5><p class="sim-tot">R$ '+f(t.inv)+' mi · VPL R$ '+f(t.vpl)+' mi · valor percebido '+(sel.length?f(t.vc):"–")+'</p><ul>'+lista(sel)+'</ul></div>'+
+  '<div class="sim-col sim-col--c"><h5>O portfólio dos critérios</h5><p class="sim-tot">R$ '+f(ct.inv)+' mi · VPL R$ '+f(ct.vpl)+' mi · valor percebido '+f(ct.vc)+'</p><ul>'+lista(cs)+'</ul></div></div>'+
+  '<p class="sim-dif"><b>Coincidem:</b> '+(amb.join(", ")||"nenhuma")+' · <b>Só no meu:</b> '+(soM.join(", ")||"nenhuma")+' · <b>Só nos critérios:</b> '+(soC.join(", ")||"nenhuma")+' · <b>VPL:</b> o meu, R$ '+f(t.vpl)+' mi; o dos critérios, R$ '+f(ct.vpl)+' mi</p>';
+ gravar(hCri,txt(cs));
+ gravar(hCmp,"Coincidem: "+(amb.join(", ")||"nenhuma")+" · só no meu: "+(soM.join(", ")||"nenhuma")+" · só nos critérios: "+(soC.join(", ")||"nenhuma")+" · VPL: o meu, R$ "+f(t.vpl)+" mi; o dos critérios, R$ "+f(ct.vpl)+" mi");
+}
+function retirar(c){var saiu=[];(function tira(x){var i=sel.indexOf(x);if(i<0)return;sel.splice(i,1);if(x!==c)saiu.push(x);P.forEach(function(p){if(p.dep.indexOf(x)>=0)tira(p.c)})})(c);return saiu}
+raiz.addEventListener("click",function(ev){
+ var b=ev.target.closest(".sim-card");if(!b)return;var c=b.getAttribute("data-c"),p=ach(c);aviso="";
+ if(sel.indexOf(c)>=0){var s=retirar(c);if(s.length)aviso=(s.length>1?"Saíram também "+s.join(", ")+", que dependem de ":"Saiu também "+s[0]+", que depende de ")+c+".";}
+ else{var m=motivo(p);if(m){aviso=c+" bloqueada. "+m}else sel.push(c)}
+ desenhar();
+});
+raiz.querySelector("[data-sim-limpar]").addEventListener("click",function(){sel=[];aviso="";desenhar()});
+K.forEach(function(k){var el=campo("a4.pesos."+k);if(el)el.addEventListener("input",desenhar)});
+function carregar(){var v=(hEsc&&hEsc.value)||"",m=v.split("·")[0].match(/P\d+/g)||[];sel=m.filter(function(c){return!!ach(c)});desenhar()}
+var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();carregar()};
+carregar();
 })();
 </script></body></html>

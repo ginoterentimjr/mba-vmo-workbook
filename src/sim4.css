@@ -1,0 +1,55 @@
+
+/* simulador de priorização embutido (Aula 4) */
+.sim{display:block}
+.sim-passo{display:flex;gap:12px;align-items:flex-start;margin:22px 0 10px}
+.sim-passo:first-child{margin-top:4px}
+.sim-passo__n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tom);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sim-passo b{display:block;color:var(--tinta);font-size:18px}
+.sim-passo span{font-size:15px}
+.sim-regua{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px}
+.sim-regua__t{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--tom)}
+.sim-barra{display:flex;height:30px;margin-top:6px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(90deg,#F1ECE4 0 calc(20% - 1px),#DCD2C4 calc(20% - 1px) 20%)}
+.sim-barra span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;border-right:2px solid #fff}
+.sim-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.sim-kpi div{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 12px}
+.sim-kpi small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--fraco)}
+.sim-kpi b{display:block;font-size:20px;color:var(--tinta)}
+.sim-kpi span{font-size:13px;color:var(--fraco)}
+.sim-aviso{min-height:24px;margin:8px 0 4px;font-size:15px;font-weight:500;color:#B04A1C}
+.sim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sim-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;font-size:14px;line-height:1.35;color:var(--corpo);background:#fff;border:2px solid var(--linha);border-radius:12px;padding:10px 12px;cursor:pointer}
+.sim-card:hover{border-color:var(--tom)}
+.sim-card.on{border-color:var(--tom);background:#EAF0F7;box-shadow:0 0 0 2px var(--tom) inset}
+.sim-card.bloq{background:#F3EFE9;color:var(--fraco);cursor:not-allowed}
+.sim-card.bloq .sim-card__n{color:var(--fraco)}
+.sim-card__cab{display:flex;justify-content:space-between;align-items:center}
+.sim-cod{background:var(--tom);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}
+.sim-card.bloq .sim-cod{background:#B8AEA2}
+.sim-inv{font-weight:700;color:var(--tinta)}
+.sim-card__n{font-weight:700;color:var(--tinta);font-size:15px}
+.sim-card__notas{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.sim-n{display:inline-block;font-style:normal;font-weight:700;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:#fff}
+.sim-n1{background:#B04A1C}.sim-n3{background:#B5781E}.sim-n5{background:#2F6B6F}
+.sim-card__dep{font-size:12px;color:var(--fraco)}
+.sim-card__st{margin-top:4px;font-size:13px;font-weight:500;color:var(--tom)}
+.sim-card.bloq .sim-card__st{color:#B04A1C}
+.sim-regs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.sim-reg{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.35}
+.sim-reg b{display:block;color:var(--tinta);font-size:14px}
+.sim-reg span{display:block}
+.sim-reg i{display:block;font-style:normal;margin-top:4px;color:var(--tom);font-weight:500}
+.sim-comp{margin-top:10px}
+.sim-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim-col{background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:10px 14px}
+.sim-col--c{border-color:var(--tom)}
+.sim-col h5{margin:0;font-size:15px;color:var(--tinta)}
+.sim-tot{margin:2px 0 6px;font-size:13px;font-weight:700;color:var(--tom)}
+.sim-col ul{list-style:none;margin:0;padding:0;font-size:14px}
+.sim-col li{padding:4px 0;border-top:1px solid #EFE8DE}
+.sim-col li span{display:block;font-size:12px;color:var(--fraco)}
+.sim-col li.amb b{color:#2F6B6F}.sim-col li.dif b{color:#B04A1C}
+.sim-dif{font-size:14px;margin:10px 0 0}
+.sim-vazio{color:var(--fraco);font-size:14px}
+@media(max-width:760px){.sim-cards{grid-template-columns:1fr 1fr}.sim-kpi,.sim-regs{grid-template-columns:1fr 1fr}.sim-cols{grid-template-columns:1fr}}
+@media(max-width:480px){.sim-cards,.sim-kpi,.sim-regs{grid-template-columns:minmax(0,1fr)}.sim-kpi b{font-size:18px}}
+@media print{.sim-card.bloq{display:none}}

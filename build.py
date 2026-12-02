@@ -11,9 +11,9 @@ CAMINHO, ESTACOES, DOSSIE = C["caminho"], C["estacoes"], C["dossie"]
 _n = os.path.join(RAIZ, "professor_notas.json")
 NOTAS = json.load(open(_n, encoding="utf-8")) if os.path.exists(_n) else {}
 PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
-VERSAO = "v1"
-CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read()
-JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js"))
+VERSAO = "v3"
+CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read()
+JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
 API = open(os.path.join(RAIZ, "api.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(RAIZ, "api.txt")) else ""
 ICON_DIR = os.path.join(RAIZ, "src", "icons")
@@ -23,7 +23,7 @@ e = html.escape
 ABRE_ISO = {}
 # Slides de cada aula (PDF em src/materiais), na versão em uso.
 SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v9.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v6.pdf",
-          3: "VMO_Aula3_Estrutura_de_medicao_v7.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v7.pdf",
+          3: "VMO_Aula3_Estrutura_de_medicao_v7.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v8.pdf",
           5: "VMO_Aula5_Cultura_de_medicao_v7.pdf", 6: "VMO_Aula6_Implantacao_gradual_v7.pdf"}
 CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
 GUIA_TF = "VMO_Guia_do_Metodo_do_Trabalho_Final_v1.pdf"
@@ -83,6 +83,26 @@ def campo(c):
             pars += f"<p>{t}</p>"
         corpo = (f'<div class="banco-p"><span class="banco-p__k">BANCO DE PALAVRAS · 15 TERMOS, TRÊS SOBRAM</span>{banco}</div>'
                  f'<div class="autocompletar">{pars}</div><button type="button" class="btn btn--sec" data-conferir>Conferir as respostas</button>')
+    elif tipo == "simulador":
+        regua = "".join(f'<div class="sim-reg"><b>{e(n)}</b><span>{e(q)}</span><i>{e(r)}</i></div>' for n, q, r in c["reguas"])
+        pes = "".join(f'<div class="nota"><label for="a4.pesos.{d}"><b>{e(n)}</b></label><input type="text" inputmode="numeric" id="a4.pesos.{d}" data-k="a4.pesos.{d}" data-peso placeholder="pontos"></div>' for d, n in c["dims"])
+        corpo = ('<div class="sim" data-sim>'
+                 '<div class="sim-passo"><span class="sim-passo__n">1</span><div><b>Monte o seu portfólio</b><span>Clique nas iniciativas. A régua do caixa enche até R$ 25 milhões, e o workbook bloqueia o que não cabe, o que depende de outra iniciativa ainda fora e o que exclui uma já escolhida.</span></div></div>'
+                 '<div class="sim-regua"><div class="sim-regua__t"><span>RÉGUA DO CAIXA</span><span>R$ 25,0 milhões</span></div><div class="sim-barra" data-sim-barra></div></div>'
+                 '<div class="sim-kpi" data-sim-kpi></div><p class="sim-aviso" data-sim-aviso aria-live="polite"></p>'
+                 '<div class="sim-cards" data-sim-cards></div>'
+                 '<button type="button" class="btn btn--sec" data-sim-limpar>Recomeçar o portfólio</button>'
+                 '<input type="hidden" data-k="a4.escolha" aria-label="O Meu Portfólio">'
+                 '<div class="sim-passo"><span class="sim-passo__n">2</span><div><b>Distribua os 100 pontos de peso</b><span>Cada iniciativa recebe nota 1, 3 ou 5 em cada critério, pela régua abaixo. Com a soma em 100, o workbook monta o portfólio que os critérios escolhem e o compara com o seu.</span></div></div>'
+                 f'<div class="sim-regs">{regua}</div>'
+                 f'<div class="notas pesos">{pes}</div><p class="dica" data-soma="a4.pesos">Os pesos somam 100.</p>'
+                 f'<p class="dica">{c["dica"]}</p>'
+                 '<div class="sim-comp" data-sim-comp></div>'
+                 '<input type="hidden" data-k="a4.criterios" aria-label="O Portfólio dos Critérios">'
+                 '<input type="hidden" data-k="a4.comparacao" aria-label="A Comparação">'
+                 '<div class="sim-passo"><span class="sim-passo__n">3</span><div><b>Escreva a frase para a diretoria</b><span>O que entra, o que fica de fora e qual critério decidiu. O portfólio, os pesos e a comparação já estão gravados.</span></div></div>'
+                 '</div>')
+        return f'<div class="campo campo--sim">{corpo}</div>'
     else:
         raise ValueError(tipo)
     dica = f'<p class="dica">{c["dica"]}</p>' if c.get("dica") else ""
@@ -186,9 +206,6 @@ def materiais_html(s):
         o.append(mat(f"materiais/{FOLHAS[0]}", "file-text", tom, "PARA IMPRIMIR · PDF", "Folha de autocompletar",
                      "A mesma atividade, para quem prefere o papel; a folha de respostas está no botão ao lado", baixar=True))
         o.append(mat(f"materiais/{FOLHAS[1]}", "file-text", tom, "PARA IMPRIMIR · PDF", "Folha de respostas", "Para conferir a folha impressa", baixar=True))
-    if n == 4 and not PROF:
-        o.append(mat("simulador.html", "calculator", tom, "SIMULADOR DE PRIORIZAÇÃO", "Abrir o simulador",
-                     "As 15 iniciativas da Rota Azul, os pesos e o caixa de R$ 25 milhões"))
     if n == 5 and not PROF:
         o.append(mat("diretor-financeiro.html", "coins", tom, "SIMULAÇÃO COM IA", "Conversar com o diretor financeiro",
                      "Irineu Carvalhal, da Rota Azul, faz três perguntas sobre o valor do escritório", novo=False))
@@ -212,8 +229,6 @@ def atividade_html(s):
     o += f'<div class="atividade__cab"><span class="selo">ATIVIDADE · {e(a["tempo"])}</span>'
     if a.get("area"):
         o += f'<a class="selo selo--miro" href="{s["miro"]}" target="_blank" rel="noopener">Miro · {e(a["area"])}</a>'
-    if s["n"] == 4 and not PROF:
-        o += '<a class="selo selo--mentor" href="simulador.html" target="_blank" rel="noopener">Abrir o simulador</a>'
     if s["n"] == 5 and not PROF:
         o += '<a class="selo selo--mentor" href="diretor-financeiro.html">Conversar com o diretor financeiro</a>'
     o += f'</div><h3>{e(a["titulo"])}</h3><p class="pergunta pergunta--at">{e(a["perg"])}</p>'
@@ -410,7 +425,8 @@ else:
     shutil.copy(os.path.join(RAIZ, "src", "logo-gt-mark.png"), D)
     shutil.copytree(os.path.join(RAIZ, "src", "img"), os.path.join(D, "img"))
     shutil.copytree(os.path.join(RAIZ, "src", "materiais"), os.path.join(D, "materiais"))
-    shutil.copy(os.path.join(RAIZ, "src", "simulador.html"), os.path.join(D, "simulador.html"))
+    if os.path.exists(os.path.join(D, "simulador.html")):
+        os.remove(os.path.join(D, "simulador.html"))
     open(os.path.join(D, ".nojekyll"), "w").close()
     F = fontes(False)
     def grava(nome, titulo, corpo, pg, js="", n=0):
