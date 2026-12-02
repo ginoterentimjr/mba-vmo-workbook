@@ -53,3 +53,4 @@
 @media(max-width:760px){.sim-cards{grid-template-columns:1fr 1fr}.sim-kpi,.sim-regs{grid-template-columns:1fr 1fr}.sim-cols{grid-template-columns:1fr}}
 @media(max-width:480px){.sim-cards,.sim-kpi,.sim-regs{grid-template-columns:minmax(0,1fr)}.sim-kpi b{font-size:18px}}
 @media print{.sim-card.bloq{display:none}}
+.sim-fora{font-size:14px;margin:10px 0 0;padding:8px 12px;background:#FBF1E6;border-left:4px solid #B5781E;border-radius:6px}

@@ -61,9 +61,23 @@ function desenhar(){
  function lista(l){return l.map(function(c){var p=ach(c);return'<li class="'+(amb.indexOf(c)>=0?"amb":"dif")+'"><b>'+c+'</b> '+esc(p.n)+' <span>R$ '+f(p.inv)+' mi · escore '+f(r.esc[c],2)+'</span></li>'}).join("")||'<li class="sim-vazio">Nenhuma iniciativa escolhida.</li>'}
  box.innerHTML='<div class="sim-cols"><div class="sim-col"><h5>O meu portfólio</h5><p class="sim-tot">R$ '+f(t.inv)+' mi · VPL R$ '+f(t.vpl)+' mi · valor percebido '+(sel.length?f(t.vc):"–")+'</p><ul>'+lista(sel)+'</ul></div>'+
   '<div class="sim-col sim-col--c"><h5>O portfólio dos critérios</h5><p class="sim-tot">R$ '+f(ct.inv)+' mi · VPL R$ '+f(ct.vpl)+' mi · valor percebido '+f(ct.vc)+'</p><ul>'+lista(cs)+'</ul></div></div>'+
-  '<p class="sim-dif"><b>Coincidem:</b> '+(amb.join(", ")||"nenhuma")+' · <b>Só no meu:</b> '+(soM.join(", ")||"nenhuma")+' · <b>Só nos critérios:</b> '+(soC.join(", ")||"nenhuma")+' · <b>VPL:</b> o meu, R$ '+f(t.vpl)+' mi; o dos critérios, R$ '+f(ct.vpl)+' mi</p>';
+  fora(r,cs)+'<p class="sim-dif"><b>Coincidem:</b> '+(amb.join(", ")||"nenhuma")+' · <b>Só no meu:</b> '+(soM.join(", ")||"nenhuma")+' · <b>Só nos critérios:</b> '+(soC.join(", ")||"nenhuma")+' · <b>VPL:</b> o meu, R$ '+f(t.vpl)+' mi; o dos critérios, R$ '+f(ct.vpl)+' mi</p>';
  gravar(hCri,txt(cs));
  gravar(hCmp,"Coincidem: "+(amb.join(", ")||"nenhuma")+" · só no meu: "+(soM.join(", ")||"nenhuma")+" · só nos critérios: "+(soC.join(", ")||"nenhuma")+" · VPL: o meu, R$ "+f(t.vpl)+" mi; o dos critérios, R$ "+f(ct.vpl)+" mi");
+}
+function fora(r,cs){
+ var piso=Math.min.apply(null,cs.map(function(c){return r.esc[c]}));
+ var g={},ord=[];
+ P.forEach(function(p){
+  if(cs.indexOf(p.c)>=0||!(r.esc[p.c]>piso+1e-9))return;
+  var falta=p.dep.filter(function(d){return cs.indexOf(d)<0}),k,t;
+  if(falta.length){var d=ach(falta[0]);k="d"+d.c;t="porque dependem de "+d.c+", "+d.n+", que tem escore "+f(r.esc[d.c],2)+" com esses pesos e não entrou"}
+  else if(p.exc&&cs.indexOf(p.exc)>=0){k="e"+p.exc;t="porque excluem "+p.exc+", "+ach(p.exc).n+", que já está no portfólio"}
+  else{k="c";t="porque não cabem no que sobrou do caixa"}
+  if(!g[k]){g[k]={t:t,l:[]};ord.push(k)}g[k].l.push(p.c+" ("+f(r.esc[p.c],2)+")");
+ });
+ if(!ord.length)return"";
+ return'<p class="sim-fora"><b>Ficaram de fora com escore maior que o de iniciativas escolhidas:</b> '+ord.map(function(k){var x=g[k];var t=x.l.length>1?x.t:x.t.replace("porque dependem","porque depende").replace("porque excluem","porque exclui").replace("porque não cabem","porque não cabe");var l=x.l;return(l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:l[0])+", "+t}).join("; ")+'.</p>';
 }
 function retirar(c){var saiu=[];(function tira(x){var i=sel.indexOf(x);if(i<0)return;sel.splice(i,1);if(x!==c)saiu.push(x);P.forEach(function(p){if(p.dep.indexOf(x)>=0)tira(p.c)})})(c);return saiu}
 raiz.addEventListener("click",function(ev){

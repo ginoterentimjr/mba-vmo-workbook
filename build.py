@@ -11,7 +11,7 @@ CAMINHO, ESTACOES, DOSSIE = C["caminho"], C["estacoes"], C["dossie"]
 _n = os.path.join(RAIZ, "professor_notas.json")
 NOTAS = json.load(open(_n, encoding="utf-8")) if os.path.exists(_n) else {}
 PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
-VERSAO = "v3"
+VERSAO = "v4"
 CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read()
 JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
