@@ -515,7 +515,8 @@
         "risco",
         "Exposição a risco"
        ]
-      ]
+      ],
+      "dica": "<i>Fonte: categorias de mercado, financeira e de risco da classificação do PMI, The Standard for Portfolio Management, 2ª ed. (2008). Métricas: VPL, ROI e valor monetário esperado do risco.</i>"
      },
      {
       "k": "a4.portfolio",

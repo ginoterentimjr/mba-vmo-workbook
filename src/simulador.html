@@ -93,6 +93,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
   <h1>Simulador de priorização: <em>o portfólio da Rota Azul</em></h1>
   <p class="lead">Quinze iniciativas disputam um caixa de R$ 25 milhões. Você registra a sua intuição, define os pesos dos critérios e compara o portfólio que os critérios escolhem com aquele que você escolheria sem eles. Rota Azul é um caso fictício.</p>
+  <p class="lead" style="font-size:.85em;opacity:.85">Critérios: categorias de mercado, financeira e de risco da classificação do PMI, <i>The Standard for Portfolio Management</i>, 2ª ed. (2008). Métricas: índice de valor percebido pelo passageiro, valor presente líquido (VPL), retorno sobre o investimento (ROI) e valor monetário esperado do risco (VME). Réguas e dados: caso fictício.</p>
  </div>
 </header>
 <main class="wrap">
@@ -179,10 +180,10 @@ const P=[
 ].map(r=>({c:r[0],n:r[1],inv:r[2],vpl:r[3],roi:r[4],vc:r[5],vme:r[6],dep:r[7],exc:r[8]}));
 const CAIXA=25.0;
 const CRIT=[
- {k:"vc",n:"Valor do cliente",q:"Quanto aumenta o valor percebido pelo passageiro?",r:"nota 1: abaixo de 7 · 3: de 7 a 8,5 · 5: acima de 8,5",f:p=>p.vc>8.5?5:(p.vc>=7?3:1)},
+ {k:"vc",n:"Valor do cliente",q:"Quanto sobe o índice de valor percebido?",r:"nota 1: abaixo de 7 · 3: de 7 a 8,5 · 5: acima de 8,5",f:p=>p.vc>8.5?5:(p.vc>=7?3:1)},
  {k:"vpl",n:"Valor financeiro",q:"Qual o VPL em cinco anos, a 12% ao ano?",r:"nota 1: negativo · 3: de 0 a R$ 2 mi · 5: acima de R$ 2 mi",f:p=>p.vpl>2?5:(p.vpl>=0?3:1)},
  {k:"roi",n:"Eficiência do capital",q:"Quanto retorna cada real investido (ROI)?",r:"nota 1: abaixo de 25% · 3: de 25% a 45% · 5: acima de 45%",f:p=>p.roi>45?5:(p.roi>=25?3:1)},
- {k:"risco",n:"Exposição a risco",q:"Qual a perda esperada (VME) sobre o investimento?",r:"nota 1: acima de 20% · 3: de 10% a 20% · 5: abaixo de 10%",f:p=>{const x=Math.abs(p.vme)/p.inv*100;return x<10?5:(x<=20?3:1)}}
+ {k:"risco",n:"Exposição a risco",q:"Qual a perda esperada (VME), em %?",r:"nota 1: acima de 20% · 3: de 10% a 20% · 5: abaixo de 10%",f:p=>{const x=Math.abs(p.vme)/p.inv*100;return x<10?5:(x<=20?3:1)}}
 ];
 const fmt=(v,d=1)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const S={w:[25,25,25,25],intu:new Set(),obr:new Set()};
