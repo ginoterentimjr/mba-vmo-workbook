@@ -322,7 +322,7 @@ var ABA_MCTX = 'Mentor · Quadros', ABA_MCUR = 'Mentor · Curso', ABA_MLOG = 'Me
 var CAB_MCTX = ['Chave', 'Número', 'Nome', 'Encontro', 'Área', 'Registros', 'Atualizado em'];
 var CAB_MLOG = ['Data', 'E-mail', 'Nome', 'Quem', 'Mensagem', 'Modelo', 'Tokens de entrada', 'Tokens de saída'];
 var CHAVE_CONTEXTO = '';
-var MENTOR_MODELO_PADRAO = 'claude-sonnet-5-5', MENTOR_LIMITE_DIA = 80, MENTOR_MAX_TOKENS = 1800;
+var MENTOR_MODELO_PADRAO = 'claude-sonnet-5-5', MENTOR_LIMITE_DIA = 80, MENTOR_MAX_TOKENS = 8000;
 
 function abaMentor(ss, nome, cab) {
   var a = ss.getSheetByName(nome);
