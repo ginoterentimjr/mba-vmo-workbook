@@ -542,7 +542,7 @@
     "pontos": [
      "<b>O peso é a estratégia</b>: Discutir 40 ou 20 pontos é discutir, em voz alta, o que a organização valoriza.",
      "<b>Dependência muda a ordem</b>: Com peso alto no valor do cliente, as mais bem pontuadas dependem da telemetria, que sozinha pontua pouco.",
-     "<b>A telemetria abre caminho</b>: Com pesos 40/20/20/20, os critérios ficam em R$ 5,7 mi de VPL; quem começa pela telemetria chega a R$ 11,1 mi no mesmo caixa.",
+     "<b>A combinação vence a fila</b>: Com pesos 40/20/20/20, escolher pela ordem do escore dá VPL de R$ 5,7 mi; a melhor combinação, no mesmo caixa, chega a R$ 10,1 mi.",
      "<b>A capacidade corta</b>: Uma boa iniciativa fica fora porque não cabe: isso é decisão, e não fracasso."
     ]
    }
@@ -568,7 +568,7 @@
      "Abra a estação <b>Aula 5</b> no workbook e leia o dossiê do primeiro ano do VMO.",
      "Clique em <b>Conversar com o diretor financeiro</b> e apresente-se como líder do VMO.",
      "Responda às três perguntas do diretor financeiro, uma de cada vez, com evidência do dossiê.",
-     "Escreva DEVOLUTIVA e leia a avaliação em cada uma das quatro perspectivas.",
+     "Leia a devolutiva, que chega ao fim da conversa, com a nota de cada uma das quatro perspectivas.",
      "Registre no workbook o seu argumento mais forte e o ponto que pede mais evidência."
     ],
     "meta": [

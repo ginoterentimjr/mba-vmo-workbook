@@ -11,7 +11,7 @@ CAMINHO, ESTACOES, DOSSIE = C["caminho"], C["estacoes"], C["dossie"]
 _n = os.path.join(RAIZ, "professor_notas.json")
 NOTAS = json.load(open(_n, encoding="utf-8")) if os.path.exists(_n) else {}
 PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
-VERSAO = "v4"
+VERSAO = "v5"
 CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read()
 JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
@@ -24,7 +24,7 @@ ABRE_ISO = {}
 # Slides de cada aula (PDF em src/materiais), na versão em uso.
 SLIDES = {1: "VMO_Aula1_Do_PMO_ao_VMO_v10.pdf", 2: "VMO_Aula2_Governanca_da_realizacao_de_valor_v9.pdf",
           3: "VMO_Aula3_Estrutura_de_medicao_v10.pdf", 4: "VMO_Aula4_Portfolio_orientado_a_valor_v11.pdf",
-          5: "VMO_Aula5_Cultura_de_medicao_v10.pdf", 6: "VMO_Aula6_Implantacao_gradual_v10.pdf"}
+          5: "VMO_Aula5_Cultura_de_medicao_v11.pdf", 6: "VMO_Aula6_Implantacao_gradual_v10.pdf"}
 CASO = "VMO_Rota_Azul_O_Caso_da_Disciplina_v1.pdf"
 GUIA_TF = "VMO_Guia_do_Metodo_do_Trabalho_Final_v1.pdf"
 FOLHAS = ["VMO_Aula2_Folha_de_Autocompletar_v1.pdf", "VMO_Aula2_Folha_de_Respostas_v1.pdf"]
@@ -353,7 +353,7 @@ def irineu_html():
     passos_m = [("coins", "#5E7D52", "Três perguntas", "O diretor financeiro faz uma pergunta por vez, sobre custo, atribuição e orçamento."),
                 ("gauge", "#2F6B6F", "Evidência do dossiê", "Responda com os números do dossiê; números de fora pedem a fonte."),
                 ("scale", "#7A4E6D", "Atribuição honesta", "Separe o que o escritório influenciou do que veio de fora."),
-                ("circle-check", "#B5781E", "A devolutiva", "Escreva DEVOLUTIVA: nota de 1 a 5 em Pessoas, Adaptação, Processos internos e Metas.")]
+                ("circle-check", "#B5781E", "A devolutiva", "Chega sozinha depois da terceira resposta: nota de 1 a 5 em Pessoas, Adaptação, Processos internos e Metas.")]
     return ('<section class="capa" style="--tom:#5E7D52"><p class="capa__k">AULA 5 · SIMULAÇÃO COM IA</p><h1>Conversa com o <em>diretor financeiro</em></h1>'
             '<p class="capa__l">Irineu Carvalhal, diretor financeiro da Rota Azul, quer saber o que a empresa ganhou com o escritório. Você responde como líder do VMO, com a evidência do dossiê.</p></section>'
             '<div class="mentorx"><div class="zap" data-mentor data-mentor-tipo="irineu" data-mentor-on="on-line · diretor financeiro">'

@@ -322,7 +322,7 @@ var ABA_MCTX = 'Mentor · Quadros', ABA_MCUR = 'Mentor · Curso', ABA_MLOG = 'Me
 var CAB_MCTX = ['Chave', 'Número', 'Nome', 'Encontro', 'Área', 'Registros', 'Atualizado em'];
 var CAB_MLOG = ['Data', 'E-mail', 'Nome', 'Quem', 'Mensagem', 'Modelo', 'Tokens de entrada', 'Tokens de saída'];
 var CHAVE_CONTEXTO = '';
-var MENTOR_MODELO_PADRAO = 'claude-sonnet-5-5', MENTOR_LIMITE_DIA = 80, MENTOR_MAX_TOKENS = 1100;
+var MENTOR_MODELO_PADRAO = 'claude-sonnet-5-5', MENTOR_LIMITE_DIA = 80, MENTOR_MAX_TOKENS = 1800;
 
 function abaMentor(ss, nome, cab) {
   var a = ss.getSheetByName(nome);
@@ -396,7 +396,7 @@ function mentorSistema(p, wb, quadros, curso) {
     '2. Depois de cada resposta, faça no máximo uma réplica curta quando faltar número, fonte ou decisão. Em seguida, passe à próxima pergunta.',
     '3. Use somente os dados do dossiê abaixo. Se o aluno citar um número que não está no dossiê, pergunte de onde ele vem.',
     '4. Não ensine durante a simulação: mantenha o papel do diretor financeiro.',
-    '5. Quando o aluno escrever DEVOLUTIVA, saia do papel e avalie a defesa nas quatro perspectivas do Modelo de Valores Concorrentes aplicado ao PMO (Aubry, Hobbs e Thuillier, 2009): Pessoas, Adaptação, Processos internos e Metas. Para cada perspectiva, dê uma nota de 1 a 5, cite o trecho da resposta que justifica a nota e indique a evidência do dossiê que faltou. Feche com o argumento mais forte do aluno e com uma reescrita da primeira resposta, em até 80 palavras.',
+    '5. A simulação termina quando o aluno responde à terceira pergunta (e à réplica, se houver). Nessa mesma mensagem, encerre no papel em uma frase ("Obrigado. Já tenho o que preciso para a reunião do conselho.") e, logo abaixo, sob o título DEVOLUTIVA DA SUA DEFESA, saia do papel e avalie a defesa nas quatro perspectivas do Modelo de Valores Concorrentes aplicado ao PMO (Aubry, Hobbs e Thuillier, 2009): Pessoas, Adaptação, Processos internos e Metas. Para cada perspectiva, dê uma nota de 1 a 5, cite o trecho da resposta que justifica a nota e indique a evidência do dossiê que faltou. Feche com o argumento mais forte do aluno e com uma reescrita da primeira resposta, em até 80 palavras. Nessa mensagem, ignore o limite de cinco frases. Se o aluno escrever DEVOLUTIVA antes do fim, faça a devolutiva com o que houver e diga quais perguntas ficaram sem resposta.',
     '',
     'Dossiê do primeiro ano do VMO da Rota Azul (dados fictícios):',
     '- Custo do escritório: R$ 1,6 milhão no ano.',
