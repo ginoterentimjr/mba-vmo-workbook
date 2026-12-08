@@ -64,7 +64,8 @@ function desenharSv(){
  if(!sv)return;var box=sv.querySelector("[data-sv-res]"),o=null;
  try{o=JSON.parse(val("av.recom")||"null")}catch(e){}
  if(!o||!o.recomendacoes){box.innerHTML="";return}
- box.innerHTML='<div class="sv-recs">'+o.recomendacoes.map(function(x,i){
+ var si=o.sintese||null;
+ box.innerHTML=(si?'<div class="sv-sint"><b>O que a IA entendeu do grupo</b>'+(si.trabalho?'<p><i>Trabalho:</i> '+esc(si.trabalho)+'</p>':"")+(si.dores?'<p><i>Dores:</i> '+esc(si.dores)+'</p>':"")+(si.ganhos?'<p><i>Ganhos:</i> '+esc(si.ganhos)+'</p>':"")+'</div>':"")+'<div class="sv-recs">'+o.recomendacoes.map(function(x,i){
   return'<div class="sv-rec"><span class="sv-rec__n">'+(i+1)+'</span><div><b>'+esc(x.n+". "+x.funcao)+'</b><p><i>Por quê:</i> '+esc(x.porque||"")+'</p><p><i>Medida de sucesso:</i> '+esc(x.medida||"")+'</p></div></div>'}).join("")+'</div>'+
   (o.melhorar?'<p class="dica"><b>Para deixar a dor mais precisa:</b> '+esc(o.melhorar)+'</p>':"");
 }

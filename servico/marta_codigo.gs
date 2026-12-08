@@ -147,8 +147,9 @@ FUNCOES.map(function (f, i) { return (i + 1) + '. ' + f; }).join('\n'),
 'O grupo escreve o trabalho a realizar, as dores e os ganhos da cliente (Marta Siqueira, presidente da Rota Azul, no estudo de caso abaixo). Recomende de duas a três funções, da mais para a menos aderente, ligando cada uma a uma dor ou a um ganho que o grupo escreveu, com as palavras do grupo.',
 'Para cada função, sugira uma medida de sucesso observável, ligada ao caso, que a Marta reconheceria.',
 'Se o texto do grupo estiver vago, recomende assim mesmo e aponte, em "melhorar", a pergunta que tornaria a dor mais precisa.',
+'O texto do grupo pode ser longo, repetitivo ou trazer a conversa inteira com a Marta. Antes de recomendar, condense: identifique o trabalho principal, as duas ou três dores mais fortes e os ganhos centrais, e devolva essa síntese em "sintese", com uma frase curta (até 30 palavras) para cada campo, preservando as palavras do grupo. As recomendações partem dessa síntese.',
 'Responda APENAS com JSON válido, sem texto antes ou depois, neste formato:',
-'{"recomendacoes":[{"n":22,"funcao":"Apoiar a Definição do Portfólio de Projetos","porque":"...","medida":"..."}],"melhorar":"..."}',
+'{"sintese":{"trabalho":"...","dores":"...","ganhos":"..."},"recomendacoes":[{"n":22,"funcao":"Apoiar a Definição do Portfólio de Projetos","porque":"...","medida":"..."}],"melhorar":"..."}',
 'Cada "porque" e cada "medida" com uma ou duas frases. Português do Brasil, registro executivo, sem travessão. Nunca use as palavras levar (em qualquer flexão), virar, travar, rodar, puxar, dono, zona, cruzar, botar nem "dá para".',
 '',
 CASO
@@ -232,9 +233,9 @@ function marta_(d) {
 function servicos_(d) {
   if (!liberado_('servicos') && !chaveOk_(d)) throw new Error('A recomendação ainda não foi liberada pelo professor.');
   var sala = sala_(d); limite_(sala);
-  var t = 'Trabalho a realizar: ' + String(d.job || '').slice(0, 1500) +
-          '\nDores: ' + String(d.dores || '').slice(0, 1500) +
-          '\nGanhos: ' + String(d.ganhos || '').slice(0, 1500);
+  var t = 'Trabalho a realizar: ' + String(d.job || '').slice(0, 6000) +
+          '\nDores: ' + String(d.dores || '').slice(0, 6000) +
+          '\nGanhos: ' + String(d.ganhos || '').slice(0, 6000);
   var r = claude_(SIS_SERVICOS, [{ role: 'user', content: t }], 6000);
   var j = r.texto.replace(/^[^{]*/, '').replace(/[^}]*$/, '');
   var o; try { o = JSON.parse(j); } catch (err) { throw new Error('A recomendação veio fora do formato. Tente de novo.'); }
