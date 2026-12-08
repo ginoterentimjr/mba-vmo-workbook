@@ -488,12 +488,13 @@ def aovivo_html():
     o += '<div class="campo"><textarea id="av.just1" data-k="av.just1" rows="4" aria-label="A Justificativa da Etapa 2" placeholder="O portfólio aprovado, o que ficou de fora e o critério que decidiu."></textarea></div>'
     o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 3 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 3</button></div>'
     o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 3 · O COMITÊ REAVALIA</span><i></i></div>'
-    o += passo(10, "Localizem o portfólio do grupo diante da fronteira", "Cada ponto cinza é um portfólio que cabe no caixa. A linha verde é a fronteira eficiente: o maior retorno esperado para cada nível de risco.")
-    o += '<div data-av-graf></div>'
-    o += passo(11, "Comparem com o portfólio da fronteira para R$ 25 milhões", "O que entra, o que sai, e quanto mudam o retorno esperado e o risco.")
-    o += '<div data-av-comp></div>'
-    o += passo(12, "Simulem e decidam: manter ou ajustar", "Mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
-    o += '<div data-av-cons2></div><input type="hidden" data-k="av.p2" aria-label="O Portfólio Simulado">'
+    o += ('<div class="av-vr"><b>A reavaliação acontece no sistema da fronteira eficiente, junto com o professor.</b> '
+          'Abram o sistema de portfólio da Rota Azul, selecionem as mesmas iniciativas do portfólio da Etapa 2 e calculem a fronteira eficiente. '
+          '<br><a href="https://7scollab-d4ts4gda.manus.space/iniciativas?token=RTAZUL" target="_blank" rel="noopener"><b>Abrir o sistema de portfólio (fronteira eficiente)</b></a></div>')
+    o += passo(10, "Selecionem no sistema o mesmo portfólio da Etapa 2", "Marquem as mesmas iniciativas, abram a fronteira eficiente e acompanhem a simulação com o professor.")
+    o += passo(11, "Respondam", "O valor gerado pelo portfólio ainda é o mesmo quando comparamos os projetos entre si?")
+    o += '<div class="campo"><textarea id="av.valor" data-k="av.valor" rows="3" aria-label="O Valor do Portfólio" placeholder="Sim ou não, e por quê, com o que o sistema mostrou."></textarea></div>'
+    o += passo(12, "Decidam: manter ou ajustar", "Com o que o sistema mostrou sobre retorno e risco do conjunto.")
     o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 2</option><option>Ajustar o portfólio</option></select></div>'
     o += passo(13, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O que mudou entre a primeira e a segunda seleção, e por quê.")
     o += '<div class="campo"><textarea id="av.just2" data-k="av.just2" rows="4" aria-label="A Justificativa da Etapa 3" placeholder="O que mudou, retorno esperado, risco e o motivo da decisão."></textarea></div></div>'
