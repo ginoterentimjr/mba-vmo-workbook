@@ -140,7 +140,7 @@ FUNCOES.map(function (f, i) { return (i + 1) + '. ' + f; }).join('\n'),
 'Se o texto do grupo estiver vago, recomende assim mesmo e aponte, em "melhorar", a pergunta que tornaria a dor mais precisa.',
 'Responda APENAS com JSON válido, sem texto antes ou depois, neste formato:',
 '{"recomendacoes":[{"n":22,"funcao":"Apoiar a Definição do Portfólio de Projetos","porque":"...","medida":"..."}],"melhorar":"..."}',
-'Cada "porque" e cada "medida" com uma ou duas frases. Português do Brasil, registro executivo, sem travessão.',
+'Cada "porque" e cada "medida" com uma ou duas frases. Português do Brasil, registro executivo, sem travessão. Nunca use as palavras levar (em qualquer flexão), virar, travar, rodar, puxar, dono, zona, cruzar, botar nem "dá para".',
 '',
 CASO
 ].join('\n');
@@ -211,7 +211,7 @@ function marta_(d) {
   }).filter(function (m) { return m.content; });
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length) throw new Error('mensagem vazia');
-  var r = claude_(SIS_MARTA, msgs, 500);
+  var r = claude_(SIS_MARTA, msgs, 3000);
   var ultima = msgs[msgs.length - 1].content;
   registrar_('Marta · Conversas', [agora_(), sala, String(d.integrantes || '').slice(0, 200), 'Grupo', ultima, '', '']);
   registrar_('Marta · Conversas', [agora_(), sala, String(d.integrantes || '').slice(0, 200), 'Marta', r.texto, r.modelo, r.tokens]);
@@ -226,7 +226,7 @@ function servicos_(d) {
   var t = 'Trabalho a realizar: ' + String(d.job || '').slice(0, 1500) +
           '\nDores: ' + String(d.dores || '').slice(0, 1500) +
           '\nGanhos: ' + String(d.ganhos || '').slice(0, 1500);
-  var r = claude_(SIS_SERVICOS, [{ role: 'user', content: t }], 900);
+  var r = claude_(SIS_SERVICOS, [{ role: 'user', content: t }], 6000);
   var j = r.texto.replace(/^[^{]*/, '').replace(/[^}]*$/, '');
   var o; try { o = JSON.parse(j); } catch (err) { throw new Error('A recomendação veio fora do formato. Tente de novo.'); }
   (o.recomendacoes || []).forEach(function (x) {
@@ -298,4 +298,18 @@ function configurar() {
 function testar() {
   var r = marta_({ chave: PropertiesService.getScriptProperties().getProperty('PAINEL_CHAVE'), sala: 'Teste', integrantes: 'Teste do professor', mensagens: [{ de: 'grupo', texto: 'Marta, qual é a sua maior dificuldade hoje?' }] });
   Logger.log(r.texto);
+}
+
+
+function limparTestes() {
+  var ss = planilha_(), n = 0;
+  ['Marta · Conversas', 'Serviços · Recomendações'].forEach(function (aba) {
+    var sh = ss.getSheetByName(aba); if (!sh) return;
+    var dados = sh.getDataRange().getValues();
+    for (var i = dados.length - 1; i >= 1; i--) {
+      var sala = String(dados[i][1]), integ = String(dados[i][2]);
+      if (/^Teste/.test(sala) || integ === 'Cofacilitadora' || integ === 'Teste do professor') { sh.deleteRow(i + 1); n++; }
+    }
+  });
+  Logger.log('Linhas de teste removidas: ' + n);
 }
