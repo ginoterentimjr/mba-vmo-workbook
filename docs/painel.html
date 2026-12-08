@@ -1329,8 +1329,12 @@ function desenhar(){
    '<div><small>Soma dos VPL</small><b>'+rs(s1.vpl)+' mi</b><span>cinco anos, a 12% ao ano</span></div>'+
    '<div><small>ROI do portfólio</small><b>'+(ok("roi")?(s1.inv?nf(s1.vpl/s1.inv*100,1)+"%":"–"):'<i class="av-q">?</i>')+'</b><span>'+(ok("roi")?"soma dos VPL ÷ soma dos investimentos":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("roi");
  });
+ var E=window.VMO_ESTADO||{};
+ if(!aberta&&E.etapa3){gravar("av.etapa2","aberta");aberta=true}
  $("[data-av-e2]").forEach(function(el){el.hidden=!aberta});
- $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta});
+ $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta;var b=el.querySelector("[data-av-abrir2]"),t=el.querySelector("p");
+  var manual=!E.lido;// sem o serviço do professor, o grupo abre pelo botão
+  if(b)b.hidden=!manual;if(t)t.textContent=manual?"A Etapa 3 abre quando o Gino Terentim pedir.":"A Etapa 3 abre sozinha quando o professor liberar."});
  if(aberta){
   var p2=ler("av.p2");if(!p2.length&&p1.length){p2=p1.slice();gravar("av.p2",txt(p2))}
   $("[data-av-graf]").forEach(function(el){el.innerHTML=(p1.length?'<div class="av-kpi2"><div><small>Etapa 2</small><b>'+esc(rotulo(p1))+'</b><span>retorno '+rs(s1.er)+' mi · risco '+rs(s1.sd)+' mi</span></div>'+
@@ -1343,6 +1347,7 @@ function desenhar(){
 }
 raiz.addEventListener("click",function(ev){var b=ev.target.closest("[data-av-abrir2]");if(!b)return;gravar("av.etapa2","aberta");desenhar();var e2=raiz.querySelector("[data-av-e2]");if(e2)e2.scrollIntoView({behavior:"smooth"})});
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar()};
+document.addEventListener("vmo-estado",function(){desenhar()});
 window.VMOWB_AV={P:P,R:R,stats:stats,todos:todos,front:function(){todos();return FRONT}};
 // visão do professor: aovivo.html?professor abre as três etapas, com um portfólio de exemplo
 if(/[?&]professor\b/.test(location.search)){
@@ -1359,13 +1364,27 @@ desenhar();
 // Conversa com a Marta Siqueira e recomendação de serviços do PMO (estação Aula ao vivo, Etapa 1)
 var raiz=document.querySelector("[data-marta]");if(!raiz)return;
 var API=raiz.getAttribute("data-api")||"";
+var PROF=/[?&]professor\b/.test(location.search);
+var CHAVE="";try{CHAVE=localStorage.getItem("vmo:painel.chave")||""}catch(e){}
+var EST={marta:false,servicos:false,etapa3:false,lido:false,falhou:false};
+window.VMO_ESTADO=EST;
+function lerEstado(){
+ if(!API)return;
+ fetch(API+(API.indexOf("?")<0?"?":"&")+"acao=estado").then(function(r){return r.json()}).then(function(o){
+  if(!o||!o.ok)throw 0;var mud=!EST.lido||o.marta!==EST.marta||o.servicos!==EST.servicos||o.etapa3!==EST.etapa3;
+  EST.marta=!!o.marta;EST.servicos=!!o.servicos;EST.etapa3=!!o.etapa3;EST.lido=true;EST.falhou=false;
+  if(mud){desenhar(false);document.dispatchEvent(new CustomEvent("vmo-estado"))}
+ }).catch(function(){if(!EST.falhou){EST.falhou=true;document.dispatchEvent(new CustomEvent("vmo-estado"))}});
+}
+function martaAberta(){return PROF||EST.marta}
+function servicosAbertos(){return PROF||EST.servicos}
 var pag=document.querySelector("[data-av]")||document;
 function campo(k){return pag.querySelector('[data-k="'+k+'"]')}
 function val(k){var c=campo(k);return c?String(c.value||"").trim():""}
 function gravar(k,v){var c=campo(k);if(!c)return;c.value=v;c.dispatchEvent(new Event("input",{bubbles:true}))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hora(){return new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}
-function chamar(d){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function chamar(d){if(PROF&&CHAVE)d.chave=CHAVE;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
 var ABERTURA="Boa noite. Sou a Marta Siqueira, presidente da Rota Azul. Vocês são a equipe do novo Escritório de Gestão de Valor. O que precisam saber de mim?";
 var lista=raiz.querySelector("[data-marta-lista]"),form=raiz.querySelector("[data-marta-form]"),txt=form.querySelector("textarea"),bt=form.querySelector("button"),chips=raiz.querySelector("[data-marta-chips]"),st=raiz.querySelector("[data-marta-status]");
 function hist(){try{return JSON.parse(val("av.marta")||"[]")||[]}catch(e){return[]}}
@@ -1377,13 +1396,14 @@ function desenhar(esperando){
  var h=hist();
  lista.innerHTML=balao({de:"marta",texto:ABERTURA,h:""})+h.map(balao).join("")+
   (esperando?'<div class="zap__msg zap__msg--mentor zap__digitando"><span></span><span></span><span></span></div>':"")+
-  (API?"":'<div class="zap__aviso">A conversa com a Marta abre quando o professor liberar.</div>');
+  (API&&martaAberta()?"":'<div class="zap__aviso">A conversa com a Marta abre quando o professor liberar.</div>');
+ txt.disabled=!(API&&martaAberta());bt.disabled=ocupado||!(API&&martaAberta());
  lista.scrollTop=lista.scrollHeight;
 }
 var ocupado=false;
 function enviar(t){
  t=String(t||"").trim();if(!t||ocupado)return;
- if(!API){desenhar(false);return}
+ if(!API||!martaAberta()){desenhar(false);return}
  var h=hist();h.push({de:"grupo",texto:t,h:hora()});gravar("av.marta",JSON.stringify(h));
  txt.value="";ocupado=true;bt.disabled=true;st.textContent="digitando...";desenhar(true);
  chamar({acao:"marta",sala:val("av.sala"),integrantes:val("av.integrantes"),mensagens:h.slice(-24)}).then(function(r){
@@ -1412,7 +1432,7 @@ function desenharSv(){
 if(sv){
  var bsv=sv.querySelector("[data-sv-pedir]"),msg=sv.querySelector("[data-sv-msg]");
  bsv.addEventListener("click",function(){
-  if(!API){msg.textContent="A recomendação abre quando o professor liberar.";return}
+  if(!API||!servicosAbertos()){msg.textContent="A recomendação abre quando o professor liberar.";return}
   if(!val("av.dores")){msg.textContent="Escrevam primeiro as dores da Marta (passo 3).";return}
   bsv.disabled=true;msg.textContent="A IA está lendo o trabalho, as dores e os ganhos do grupo...";
   chamar({acao:"servicos",sala:val("av.sala"),integrantes:val("av.integrantes"),job:val("av.job"),dores:val("av.dores"),ganhos:val("av.ganhos")}).then(function(r){
@@ -1422,7 +1442,7 @@ if(sv){
  });
 }
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar(false);desenharSv()};
-desenhar(false);desenharSv();
+desenhar(false);desenharSv();lerEstado();setInterval(lerEstado,15000);
 })();
 (function(){
 "use strict";

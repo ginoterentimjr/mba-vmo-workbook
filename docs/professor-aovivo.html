@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Painel do professor · Aula ao vivo · VMO</title>
+<style>
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf)}@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,Arial,sans-serif;background:#F6F2EC;color:#2A211C}
+header{background:#1B1512;color:#F6F2EC;padding:22px 28px}header small{color:#E5662C;font-weight:700;letter-spacing:2px;font-size:12px}
+header h1{margin:4px 0 0;font-size:26px}header h1 em{color:#E5662C;font-style:normal}
+main{max-width:820px;margin:0 auto;padding:24px 20px 60px}
+.card{background:#fff;border:1px solid #E2D9CD;border-radius:16px;padding:18px 20px;margin:0 0 14px;display:flex;align-items:center;gap:16px}
+.card .n{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+.card div{flex:1}.card b{display:block;font-size:18px}.card span{font-size:14px;color:#5A5045}
+.est{font-weight:700;font-size:13px;letter-spacing:1px;padding:4px 10px;border-radius:999px;margin-right:8px;white-space:nowrap}
+.on{background:#E3F1E7;color:#2F6B4F}.off{background:#F3E4D8;color:#8E3B1C}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-width:120px}
+.lib{background:#E5662C;color:#fff}.fec{background:#EFE6DA;color:#2A211C}
+.msg{min-height:22px;font-size:14px;color:#8E3B1C}.chave{display:flex;gap:10px;align-items:center;margin:0 0 18px;font-size:14px}
+.chave input{font:inherit;padding:8px 10px;border:1px solid #E2D9CD;border-radius:10px;width:120px}
+a{color:#B04A1C}
+</style></head><body>
+<header><small>AULA AO VIVO · ESCRITÓRIO DE GESTÃO DE VALOR (VMO)</small><h1>Painel do <em>professor</em></h1></header>
+<main>
+<div class="chave"><label for="ch"><b>Chave do painel</b></label><input id="ch" inputmode="numeric" autocomplete="off"><span id="chok"></span></div>
+<div id="lista"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<p style="font-size:14px">O estado é lido pelo workbook de cada grupo a cada 15 segundos. Para ver a estação com tudo aberto: <a href="aovivo.html?professor" target="_blank">aovivo.html?professor</a>.</p>
+</main>
+<script>
+(function(){
+var API="";
+var ITENS=[["marta","1","#7A4E6D","Conversa com a Marta","Etapa 1, passo 2: os grupos conversam com a Marta Siqueira."],
+           ["servicos","2","#7A4E6D","Recomendação de serviços","Etapa 1, passo 6: a IA recomenda funções do PMO a partir das dores."],
+           ["etapa3","3","#2F6B6F","Etapa 3 · O comitê reavalia","Abre a fronteira eficiente e a comparação na página de todos os grupos."]];
+var ch=document.getElementById("ch"),msg=document.getElementById("msg"),lista=document.getElementById("lista"),EST={};
+var q=new URLSearchParams(location.search).get("chave");
+try{if(q)localStorage.setItem("vmo:painel.chave",q);ch.value=localStorage.getItem("vmo:painel.chave")||""}catch(e){ch.value=q||""}
+ch.addEventListener("input",function(){try{localStorage.setItem("vmo:painel.chave",ch.value.trim())}catch(e){}});
+function desenhar(){
+ lista.innerHTML=ITENS.map(function(it){var on=!!EST[it[0]];
+  return'<div class="card"><span class="n" style="background:'+it[2]+'">'+it[1]+'</span><div><b>'+it[3]+'</b><span>'+it[4]+'</span></div>'+
+   '<span class="est '+(on?"on":"off")+'">'+(on?"LIBERADO":"FECHADO")+'</span>'+
+   '<button type="button" class="'+(on?"fec":"lib")+'" data-k="'+it[0]+'" data-v="'+(on?"0":"1")+'">'+(on?"Fechar":"Liberar")+'</button></div>'}).join("");
+}
+function ler(){fetch(API+"?acao=estado").then(function(r){return r.json()}).then(function(o){if(o&&o.ok){EST=o;desenhar()}}).catch(function(){msg.textContent="O serviço não respondeu. Confira a conexão."})}
+lista.addEventListener("click",function(ev){var b=ev.target.closest("button[data-k]");if(!b)return;
+ var d={acao:"liberar",chave:ch.value.trim()};d[b.getAttribute("data-k")]=b.getAttribute("data-v")==="1";
+ b.disabled=true;msg.textContent="Gravando...";
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(o){
+  if(!o||!o.ok)throw new Error((o&&o.erro)||"sem resposta");EST=o;desenhar();msg.textContent="Pronto. Os grupos veem a mudança em até 15 segundos.";
+ }).catch(function(e){msg.textContent="Não gravou: "+e.message;b.disabled=false});
+});
+desenhar();ler();setInterval(ler,15000);
+})();
+</script></body></html>

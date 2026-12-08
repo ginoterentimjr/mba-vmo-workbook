@@ -179,8 +179,12 @@ function desenhar(){
    '<div><small>Soma dos VPL</small><b>'+rs(s1.vpl)+' mi</b><span>cinco anos, a 12% ao ano</span></div>'+
    '<div><small>ROI do portfólio</small><b>'+(ok("roi")?(s1.inv?nf(s1.vpl/s1.inv*100,1)+"%":"–"):'<i class="av-q">?</i>')+'</b><span>'+(ok("roi")?"soma dos VPL ÷ soma dos investimentos":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("roi");
  });
+ var E=window.VMO_ESTADO||{};
+ if(!aberta&&E.etapa3){gravar("av.etapa2","aberta");aberta=true}
  $("[data-av-e2]").forEach(function(el){el.hidden=!aberta});
- $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta});
+ $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta;var b=el.querySelector("[data-av-abrir2]"),t=el.querySelector("p");
+  var manual=!E.lido;// sem o serviço do professor, o grupo abre pelo botão
+  if(b)b.hidden=!manual;if(t)t.textContent=manual?"A Etapa 3 abre quando o Gino Terentim pedir.":"A Etapa 3 abre sozinha quando o professor liberar."});
  if(aberta){
   var p2=ler("av.p2");if(!p2.length&&p1.length){p2=p1.slice();gravar("av.p2",txt(p2))}
   $("[data-av-graf]").forEach(function(el){el.innerHTML=(p1.length?'<div class="av-kpi2"><div><small>Etapa 2</small><b>'+esc(rotulo(p1))+'</b><span>retorno '+rs(s1.er)+' mi · risco '+rs(s1.sd)+' mi</span></div>'+
@@ -193,6 +197,7 @@ function desenhar(){
 }
 raiz.addEventListener("click",function(ev){var b=ev.target.closest("[data-av-abrir2]");if(!b)return;gravar("av.etapa2","aberta");desenhar();var e2=raiz.querySelector("[data-av-e2]");if(e2)e2.scrollIntoView({behavior:"smooth"})});
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar()};
+document.addEventListener("vmo-estado",function(){desenhar()});
 window.VMOWB_AV={P:P,R:R,stats:stats,todos:todos,front:function(){todos();return FRONT}};
 // visão do professor: aovivo.html?professor abre as três etapas, com um portfólio de exemplo
 if(/[?&]professor\b/.test(location.search)){

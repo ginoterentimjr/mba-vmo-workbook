@@ -533,6 +533,9 @@ else:
     for s in ESTACOES:
         grava(f"aula{s['n']}.html", f"VMO · Aula {s['n']}", estacao_html(s), f"aula{s['n']}", n=s["n"])
     grava("aovivo.html", "VMO · Aula ao vivo · O comitê de portfólio", aovivo_html(), "aovivo", n=4)
+    with open(os.path.join(RAIZ, "src", "professor_aovivo.html"), encoding="utf-8") as f_:
+        with open(os.path.join(D, "professor-aovivo.html"), "w", encoding="utf-8") as g_:
+            g_.write(f_.read().replace("{{API}}", MARTA_API))
     grava("trabalho-final.html", "VMO · Trabalho final", trabalho_html(), "trabalho-final")
     grava("mentoria.html", "VMO · Mentoria", mentoria_html(), "mentoria")
     grava("painel.html", "Painel de dúvidas · VMO", painel_html(), "painel", PAINEL_JS)

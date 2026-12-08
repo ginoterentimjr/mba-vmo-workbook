@@ -154,13 +154,40 @@ function doPost(e) {
     if (d.acao === 'marta') return saida_(marta_(d));
     if (d.acao === 'servicos') return saida_(servicos_(d));
     if (d.acao === 'ping') return saida_({ ok: true, modelo: modelo_() });
+    if (d.acao === 'estado') return saida_(estado_());
+    if (d.acao === 'liberar') return saida_(liberar_(d));
     return saida_({ ok: false, erro: 'ação desconhecida' });
   } catch (err) {
     return saida_({ ok: false, erro: String(err && err.message || err) });
   }
 }
 
-function doGet() { return saida_({ ok: true, servico: 'Marta e serviços do PMO', modelo: modelo_() }); }
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.acao === 'estado') return saida_(estado_());
+  return saida_({ ok: true, servico: 'Marta e serviços do PMO', modelo: modelo_() });
+}
+
+/* ===================== Painel do professor: o que está liberado ===================== */
+
+var CHAVES_ESTADO = ['marta', 'servicos', 'etapa3'];
+
+function estado_() {
+  var p = PropertiesService.getScriptProperties(), o = { ok: true };
+  CHAVES_ESTADO.forEach(function (k) { o[k] = p.getProperty('LIBERADO_' + k.toUpperCase()) === 'sim'; });
+  return o;
+}
+
+function liberar_(d) {
+  var p = PropertiesService.getScriptProperties();
+  if (!chaveOk_(d)) throw new Error('Chave do painel inválida.');
+  CHAVES_ESTADO.forEach(function (k) { if (typeof d[k] === 'boolean') p.setProperty('LIBERADO_' + k.toUpperCase(), d[k] ? 'sim' : 'não'); });
+  return estado_();
+}
+
+function chaveOk_(d) { var c = PropertiesService.getScriptProperties().getProperty('PAINEL_CHAVE'); return !!c && String(d.chave || '') === c; }
+
+function liberado_(k) { return PropertiesService.getScriptProperties().getProperty('LIBERADO_' + k.toUpperCase()) === 'sim'; }
 
 function saida_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -177,6 +204,7 @@ function limite_(sala) {
 /* ===================== Marta ===================== */
 
 function marta_(d) {
+  if (!liberado_('marta') && !chaveOk_(d)) throw new Error('A conversa com a Marta ainda não foi liberada pelo professor.');
   var sala = sala_(d); limite_(sala);
   var msgs = (d.mensagens || []).slice(-24).map(function (m) {
     return { role: m.de === 'marta' ? 'assistant' : 'user', content: String(m.texto || '').slice(0, 1500) };
@@ -193,6 +221,7 @@ function marta_(d) {
 /* ===================== Serviços do PMO ===================== */
 
 function servicos_(d) {
+  if (!liberado_('servicos') && !chaveOk_(d)) throw new Error('A recomendação ainda não foi liberada pelo professor.');
   var sala = sala_(d); limite_(sala);
   var t = 'Trabalho a realizar: ' + String(d.job || '').slice(0, 1500) +
           '\nDores: ' + String(d.dores || '').slice(0, 1500) +
@@ -257,6 +286,9 @@ function agora_() { return Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH
 /* ===================== Configuração e teste (rodar no editor) ===================== */
 
 function configurar() {
+  var p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('PAINEL_CHAVE')) p.setProperty('PAINEL_CHAVE', String(Math.floor(100000 + Math.random() * 900000)));
+  Logger.log('Chave do painel do professor: ' + p.getProperty('PAINEL_CHAVE'));
   var ss = planilha_();
   Logger.log('Planilha privada: ' + ss.getUrl());
   Logger.log('Modelo: ' + modelo_());
