@@ -489,11 +489,11 @@ def aovivo_html():
     o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 3 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 3</button></div>'
     o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 3 · O COMITÊ REAVALIA</span><i></i></div>'
     o += ('<div class="av-vr"><b>A reavaliação acontece no sistema da fronteira eficiente, junto com o professor.</b> '
-          'Abram o sistema de portfólio da Rota Azul, selecionem as mesmas iniciativas do portfólio da Etapa 2 e calculem a fronteira eficiente. '
+          'Abram o sistema de portfólio da Rota Azul, selecionem todas as 15 iniciativas, informem o caixa de R$ 25 milhões e peçam à fronteira eficiente que calcule. '
           '<br><a href="https://7scollab-d4ts4gda.manus.space/iniciativas?token=RTAZUL" target="_blank" rel="noopener"><b>Abrir o sistema de portfólio (fronteira eficiente)</b></a></div>')
-    o += passo(10, "Selecionem no sistema o mesmo portfólio da Etapa 2", "Marquem as mesmas iniciativas, abram a fronteira eficiente e acompanhem a simulação com o professor.")
-    o += passo(11, "Respondam", "O valor gerado pelo portfólio ainda é o mesmo quando comparamos os projetos entre si?")
-    o += '<div class="campo"><textarea id="av.valor" data-k="av.valor" rows="3" aria-label="O Valor do Portfólio" placeholder="Sim ou não, e por quê, com o que o sistema mostrou."></textarea></div>'
+    o += passo(10, "Selecionem no sistema todas as iniciativas e o caixa de R$ 25 milhões", "Marquem as 15 iniciativas, informem R$ 25 milhões, peçam à fronteira eficiente que calcule e acompanhem a simulação com o professor.")
+    o += passo(11, "Respondam", "O portfólio calculado pela fronteira foi o mesmo que o grupo selecionou na Etapa 2? O valor gerado pelo portfólio ainda é o mesmo quando comparamos os projetos entre si?")
+    o += '<div class="campo"><textarea id="av.valor" data-k="av.valor" rows="3" aria-label="O Valor do Portfólio" placeholder="O que coincidiu, o que mudou e por quê, com o que o sistema mostrou."></textarea></div>'
     o += passo(12, "Decidam: manter ou ajustar", "Com o que o sistema mostrou sobre retorno e risco do conjunto.")
     o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 2</option><option>Ajustar o portfólio</option></select></div>'
     o += passo(13, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O que mudou entre a primeira e a segunda seleção, e por quê.")
