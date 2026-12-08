@@ -580,6 +580,74 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
 @media(max-width:480px){.sim-cards,.sim-kpi,.sim-regs{grid-template-columns:minmax(0,1fr)}.sim-kpi b{font-size:18px}}
 @media print{.sim-card.bloq{display:none}}
 .sim-fora{font-size:14px;margin:10px 0 0;padding:8px 12px;background:#FBF1E6;border-left:4px solid #B5781E;border-radius:6px}
+/* estação da aula ao vivo */
+.av-passo{display:flex;gap:12px;align-items:flex-start;margin:28px 0 12px}
+.av-passo__n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tom);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.av-passo b{display:block;color:var(--tinta);font-size:20px;line-height:1.25}
+.av-passo span{font-size:16px}
+.av-grupo{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.av-grupo select,.av-grupo input{width:100%}
+.av-fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.av-f{background:#fff;border:2px solid var(--linha);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.av-f--ok{border-color:#2F6B6F;background:#F1F7F5}
+.av-f__cab{display:flex;gap:10px;align-items:flex-start}
+.av-f__ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tom);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;font-style:italic}
+.av-f--ok .av-f__ic{background:#2F6B6F;font-style:normal}
+.av-f__cab b{display:block;color:var(--tinta);font-size:16px}
+.av-f__cab i{display:block;font-style:normal;font-size:14px;line-height:1.35}
+.av-f__ops{display:flex;flex-direction:column;gap:6px}
+.av-op{font:inherit;font-size:14px;line-height:1.35;text-align:left;background:var(--papel);border:2px solid var(--linha);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--tinta)}
+.av-op:hover:not(:disabled){border-color:var(--tom)}
+.av-op--ok{border-color:#2F6B6F;background:#DDEFEA;font-weight:700}
+.av-op--err{border-color:#E9B9A4;background:#FBEDE6;color:var(--fraco);text-decoration:line-through}
+.av-op:disabled{cursor:default}
+.av-f__msg{margin:0;font-size:14px;line-height:1.4;color:#B04A1C;min-height:1px}
+.av-f--ok .av-f__msg{color:#2F6B6F;font-weight:500}
+.av-f--larga{max-width:520px}
+.av-tab{overflow-x:auto;background:#fff;border:1.5px solid var(--linha);border-radius:12px;margin:12px 0}
+.av-tab table{border-collapse:collapse;width:100%;font-size:14px}
+.av-tab th{background:var(--tinta);color:#FBEEE5;font-size:12px;letter-spacing:.5px;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap}
+.av-tab td{padding:7px 10px;border-top:1px solid #EFE8DE;white-space:nowrap}
+.av-tab td:first-child{white-space:normal;min-width:220px}
+.av-tab tr:nth-child(even) td{background:#FBF8F3}
+.av-q{display:inline-block;font-style:normal;font-weight:700;color:#B5781E;background:#FBF1E6;border-radius:6px;padding:0 8px}
+.av-nts{display:flex;gap:8px}
+.av-nts span{font-size:12px;white-space:nowrap}
+.av-trava{background:#F3EFE9;border:2px dashed #D6CCBE;border-radius:12px;padding:14px 16px;margin:8px 0;color:var(--fraco);font-size:15px}
+.av-esc{font-size:13px;font-weight:700;color:#fff;background:var(--tom);border-radius:6px;padding:1px 8px;align-self:flex-start}
+.av-kpi{margin:12px 0}
+.av-kpi2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.av-kpi2 div{background:#fff;border:2px solid #E5662C;border-radius:12px;padding:8px 12px}
+.av-kpi2 .av-kpi2__aj{border-color:#35608F}
+.av-kpi2 small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--fraco)}
+.av-kpi2 b{display:block;color:var(--tinta);font-size:17px}
+.av-kpi2 span{font-size:14px}
+.av-graf{width:100%;height:auto;background:#fff;border:1.5px solid var(--linha);border-radius:12px}
+.av-grade{stroke:#EFE8DE;stroke-width:1}
+.av-zero{stroke:#B8AEA2;stroke-width:1.5}
+.av-eixo{font-size:13px;fill:#8D8377}
+.av-tit{font-size:14px;fill:#5A5045;font-weight:500}
+.av-pt{fill:#C9BFB2;opacity:.8}
+.av-ptf{fill:#2F6B6F}
+.av-fr{fill:none;stroke:#2F6B6F;stroke-width:3}
+.av-m1{fill:none;stroke:#E5662C;stroke-width:4}
+.av-m2{fill:none;stroke:#35608F;stroke-width:4;stroke-dasharray:5 3}
+.av-rot{font-size:15px;font-weight:700}
+.av-m1t{fill:#E5662C}.av-m2t{fill:#35608F}
+.av-leg{font-size:14px;margin:6px 0 0}
+.av-leg span{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.av-leg__f{background:#2F6B6F}.av-leg__p{background:#C9BFB2}.av-leg__1{border:3px solid #E5662C}.av-leg__2{border:3px dashed #35608F}
+.av-diag{margin:12px 0;padding:12px 16px;border-radius:10px;background:#FBF1E6;border-left:5px solid #B5781E;font-size:16px}
+.av-diag--ok{background:#E8F3EF;border-left-color:#2F6B6F}
+.av-abrir{text-align:center;margin:28px 0 8px}
+.av-abrir .btn{font-size:18px;padding:14px 26px}
+.av-etapa{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-weight:700;letter-spacing:2px;color:var(--tom);font-size:15px}
+.av-etapa i{flex:1;height:2px;background:var(--tom);opacity:.4}
+@media(max-width:820px){.av-fs{grid-template-columns:1fr}.av-grupo{grid-template-columns:1fr}.av-kpi2{grid-template-columns:1fr}}
+@media print{.av-op--err{display:none}}
+
+.av-tab th.av-nt,.av-tab td.av-nt{text-align:center;padding-left:4px;padding-right:4px}
+.av-tab td:first-child{min-width:200px}
 </style></head>
 <body data-pg="aula4">
 <header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>MBA GESTÃO ESTRATÉGICA DE VALOR</b><i>ESCRITÓRIO DE GESTÃO DE VALOR (VMO)</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><details class="nav-enc" data-nav-enc><summary>Aulas</summary><div class="nav-enc__lista"><a href="antes.html"><span class="nav-enc__n" style="--tom:#4A3F37"><svg  class="lucide lucide-book-open"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 7v14" />  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></span><span><b>Antes da primeira aula</b><i>O caso Rota Azul e o caderno</i></span></a><a href="aula1.html"><span class="nav-enc__n" style="--tom:#2F6B6F">1</span><span><b>Aula 1</b><i>Do PMO ao VMO</i></span></a><a href="aula2.html"><span class="nav-enc__n" style="--tom:#7A4E6D">2</span><span><b>Aula 2</b><i>Governança da realização de valor</i></span></a><a href="aula3.html"><span class="nav-enc__n" style="--tom:#B5781E">3</span><span><b>Aula 3</b><i>A estrutura de medição</i></span></a><a href="aula4.html"><span class="nav-enc__n" style="--tom:#35608F">4</span><span><b>Aula 4</b><i>Portfólio orientado a valor</i></span></a><a href="aula5.html"><span class="nav-enc__n" style="--tom:#5E7D52">5</span><span><b>Aula 5</b><i>Cultura de medição e contribuição do escritório</i></span></a><a href="aula6.html"><span class="nav-enc__n" style="--tom:#8E3B50">6</span><span><b>Aula 6</b><i>Implantação gradual do VMO</i></span></a><a href="trabalho-final.html"><span class="nav-enc__n" style="--tom:#B04A1C"><svg  class="lucide lucide-briefcase-business"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 12h.01" />  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />  <path d="M22 13a18.15 18.15 0 0 1-20 0" />  <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span><b>Trabalho final</b><i>Estudo de caso</i></span></a><span class="nav-enc__sep">SIMULAÇÃO</span><a href="diretor-financeiro.html"><span class="nav-enc__n" style="--tom:#5E7D52"><svg  class="lucide lucide-coins"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />  <path d="M15 6h1v4" />  <path d="m6.134 14.768.866-.5 2 3.464" />  <circle cx="16" cy="8" r="6" /></svg></span><span><b>Conversa com o diretor financeiro</b><i>Aula 5</i></span></a></div></details><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
@@ -944,7 +1012,7 @@ setInterval(function(){if(!document.hidden)carregar()},120000);
 (function(){
 "use strict";
 var raiz=document.querySelector("[data-sim]");if(!raiz)return;
-var P=[["P1","Aplicativo do Passageiro",8.5,-0.62,-7.3,10.0,-1.67,[],null],["P2","Telemetria da Frota",14.0,5.72,40.8,6.9,-0.93,[],null],["P3","Painel Integrado de Indicadores",5.2,2.48,47.7,7.9,-0.45,["P2"],null],["P4","Capacitação Digital dos Motoristas",2.8,0.76,27.1,4.4,-0.68,["P2"],null],["P5","Redesenho de Linhas com Base em Dados",3.4,1.86,54.6,8.1,-0.38,["P3"],null],["P6","Sistema de Manutenção Preditiva",4.8,2.78,58.0,9.4,-0.64,["P2"],null],["P7","Bilhetagem por Reconhecimento Facial",9.2,3.12,34.0,8.4,-2.65,["P1"],null],["P8","Ônibus Elétricos, Piloto Linha Verde",52.0,-12.71,-24.4,7.4,-6.15,[],"P15"],["P9","Wi-Fi Gratuito na Frota",4.1,1.53,37.4,9.0,-0.18,["P2"],null],["P10","Central de Atendimento Omnichannel",3.6,1.10,30.5,7.6,-0.53,[],null],["P11","Programa de Segurança Viária com IA",7.8,1.84,23.7,8.3,-1.48,["P2"],null],["P12","Integração Multimodal",6.5,2.21,34.0,7.9,-1.35,["P1"],null],["P13","Plataforma de Dados Abertos",1.8,0.80,44.3,9.0,-0.29,[],null],["P14","Programa de Bem-Estar do Motorista",3.2,1.37,42.8,7.8,-0.23,[],null],["P15","Automação do Back-Office (RPA)",2.1,1.07,51.1,9.3,0.0,[],"P8"]]
+var P=[["P1","Aplicativo do Passageiro",8.5,-0.62,-7.3,10.0,-1.67,[],null],["P2","Telemetria da Frota",14.0,5.72,40.8,6.9,-0.93,[],null],["P3","Painel Integrado de Indicadores",5.2,2.48,47.7,7.9,-0.45,["P2"],null],["P4","Capacitação Digital dos Motoristas",2.8,0.76,27.1,4.4,-0.68,["P2"],null],["P5","Redesenho de Linhas com Base em Dados",3.4,1.86,54.6,8.1,-0.38,["P3"],null],["P6","Sistema de Manutenção Preditiva",4.8,2.78,58.0,9.4,-0.64,["P2"],null],["P7","Bilhetagem por Reconhecimento Facial",9.2,3.12,34.0,8.4,-2.65,["P1"],null],["P8","Ônibus Elétricos, Piloto Linha Verde",52.0,-12.71,-24.4,7.4,-6.15,[],"P15"],["P9","Wi-Fi Gratuito na Frota",4.1,1.53,37.4,9.0,-0.18,["P2"],null],["P10","Central de Atendimento Omnichannel",3.6,1.10,30.5,7.6,-0.53,[],null],["P11","Programa de Segurança Viária com IA",7.8,1.84,23.7,8.3,-1.48,["P2"],null],["P12","Integração Multimodal",6.5,2.21,34.0,7.9,-1.35,["P1"],null],["P13","Plataforma de Dados Abertos",1.8,0.80,44.3,9.0,-0.29,[],null],["P14","Programa de Bem-Estar do Motorista",3.2,1.37,42.9,7.8,-0.23,[],null],["P15","Automação do Back-Office (RPA)",2.1,1.07,51.1,9.3,0.0,[],"P8"]]
  .map(function(r){return{c:r[0],n:r[1],inv:r[2],vpl:r[3],roi:r[4],vc:r[5],vme:r[6],dep:r[7],exc:r[8]}});
 var CAIXA=25,K=["cliente","financeiro","capital","risco"],SIG=["Cliente","VPL","ROI","Risco"];
 function nota(p){var x=Math.abs(p.vme)/p.inv*100;return[p.vc>8.5?5:(p.vc>=7?3:1),p.vpl>2?5:(p.vpl>=0?3:1),p.roi>45?5:(p.roi>=25?3:1),x<10?5:(x<=20?3:1)]}
@@ -1043,5 +1111,236 @@ K.forEach(function(k){var el=campo("a4.pesos."+k);if(el)el.addEventListener("inp
 function carregar(){var v=(hEsc&&hEsc.value)||"",m=v.split("·")[0].match(/P\d+/g)||[];sel=m.filter(function(c){return!!ach(c)});desenhar()}
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();carregar()};
 carregar();
+})();
+
+(function(){
+"use strict";
+var raiz=document.querySelector("[data-av]");if(!raiz)return;
+// Dados do caso Rota Azul, idênticos aos do 7scollab e da Calculadora MPT (Fronteira Eficiente).
+// [código, nome, investimento (R$), VPL (R$), valor do cliente, pré-requisitos, excludente]
+var P=[["P1","Aplicativo do Passageiro",8500000,-617277,10.00,[],null],
+["P2","Telemetria da Frota",14000000,5715389,6.91,[],null],
+["P3","Painel Integrado de Indicadores",5200000,2480072,7.90,["P2"],null],
+["P4","Capacitação Digital dos Motoristas",2800000,758386,4.40,["P2"],null],
+["P5","Redesenho de Linhas com Base em Dados",3400000,1855144,8.06,["P3"],null],
+["P6","Sistema de Manutenção Preditiva",4800000,2783896,9.43,["P2"],null],
+["P7","Bilhetagem por Reconhecimento Facial",9200000,3123835,8.44,["P1"],null],
+["P8","Ônibus Elétricos, Piloto Linha Verde",52000000,-12706610,7.41,[],"P15"],
+["P9","Wi-Fi Gratuito na Frota",4100000,1532967,9.01,["P2"],null],
+["P10","Central de Atendimento Omnichannel",3600000,1098720,7.64,[],null],
+["P11","Programa de Segurança Viária com IA",7800000,1844740,8.27,["P2"],null],
+["P12","Integração Multimodal",6500000,2207057,7.93,["P1"],null],
+["P13","Plataforma de Dados Abertos",1800000,796661,9.01,[],null],
+["P14","Programa de Bem-Estar do Motorista",3200000,1373399.85,7.77,[],null],
+["P15","Automação do Back-Office (RPA Financeiro)",2100000,1073699,9.34,[],"P8"]]
+ .map(function(r){return{c:r[0],n:r[1],inv:r[2],vpl:r[3],vc:r[4],dep:r[5],exc:r[6]}});
+// [código, descrição, probabilidade, impactos por iniciativa (R$)]
+var R=[["R1","Atraso na licitação de telecomunicações (5G e fibra)",.35,{P1:-1200000,P2:-3500000,P7:-2000000,P9:-1800000,P11:-1000000}],
+["R2","Mudança de gestão municipal, com descontinuidade de políticas",.25,{P1:-2000000,P5:-1500000,P8:-15000000,P12:-3000000,P13:-800000}],
+["R3","Resistência sindical à automação e ao monitoramento",.45,{P2:-2000000,P4:-1500000,P6:-1200000,P11:-2500000,P14:-500000}],
+["R4","Falha na integração com sistemas legados de bilhetagem",.30,{P1:-3000000,P3:-1500000,P7:-2500000,P10:-1000000,P12:-2000000}],
+["R5","Aumento do custo da energia elétrica para a frota elétrica",.20,{P6:-500000,P8:-12000000}],
+["R6","Vazamento de dados pessoais, com multa e dano à reputação",.15,{P1:-5000000,P7:-8000000,P9:-2000000,P10:-1500000,P13:-3000000}],
+["R7","Parceria com grande empresa de tecnologia (oportunidade)",.30,{P1:3000000,P2:4000000,P9:2500000,P13:1200000}]]
+ .map(function(r){return{c:r[0],n:r[1],p:r[2],im:r[3]}});
+var CAIXA=25000000,DIM=["cliente","financeiro","capital","risco"],DIMN=["Valor do cliente","Valor financeiro","Eficiência do capital","Exposição a risco"],SIG=["Cliente","VPL","ROI","Risco"];
+P.forEach(function(p){
+ p.vme=R.reduce(function(a,r){return a+r.p*(r.im[p.c]||0)},0);
+ p.roi=p.vpl/p.inv*100;p.perda=-p.vme/p.inv*100;
+ p.nt=[p.vc>8.5?5:(p.vc>=7?3:1),p.vpl<0?1:(p.vpl<=2000000?3:5),p.roi<25?1:(p.roi<=45?3:5),p.perda>20?1:(p.perda>=10?3:5)];
+});
+function ach(c){for(var i=0;i<P.length;i++)if(P[i].c===c)return P[i]}
+function mi(v,d){return(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d})}
+function rs(v,d){return(v<0?"−":"")+"R$ "+mi(Math.abs(v),d)}
+function nf(v,d){return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function campo(k){return raiz.querySelector('[data-k="'+k+'"]')}
+function gravar(k,v){var el=campo(k);if(!el||el.value===v)return;el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}
+function $(s){return Array.prototype.slice.call(raiz.querySelectorAll(s))}
+
+// ---------- fórmulas: o grupo escolhe, o sistema calcula ----------
+var F={
+ vme:{t:"VME de cada iniciativa",q:"Como se calcula a perda esperada com os riscos que atingem a iniciativa?",
+  op:[["Soma dos impactos dos riscos que atingem a iniciativa",0,"Assim, todos os riscos aconteceriam ao mesmo tempo. Falta ponderar cada impacto pela chance de o risco acontecer."],
+      ["Soma de probabilidade × impacto de cada risco que atinge a iniciativa",1,""],
+      ["Maior impacto × maior probabilidade entre os riscos da iniciativa",0,"Assim, só um risco entra na conta. O VME soma todos os riscos, cada um ponderado pela própria probabilidade."]]},
+ roi:{t:"ROI de cada iniciativa",q:"Quanto retorna cada real investido?",
+  op:[["Investimento ÷ VPL",0,"A divisão está invertida: o ROI mostra quanto volta para cada real que sai."],
+      ["(VPL − investimento) ÷ investimento",0,"O VPL já desconta o investimento. Subtrair de novo conta o investimento duas vezes."],
+      ["VPL ÷ investimento",1,""]]},
+ perda:{t:"Perda esperada, em %",q:"Qual a perda esperada (VME) em relação ao que se investe?",
+  op:[["VME ÷ investimento, em valor absoluto",1,""],
+      ["VME ÷ VPL, em valor absoluto",0,"Com VPL negativo ou perto de zero, essa conta perde o sentido. A régua da Aula 4 compara a perda com o investimento."],
+      ["VME ÷ caixa do ciclo (R$ 25 milhões)",0,"Assim, toda iniciativa parece pequena. A régua da Aula 4 compara a perda com o investimento da própria iniciativa."]]},
+ escore:{t:"Escore de cada iniciativa",q:"Como os pesos do comitê entram na pontuação?",
+  op:[["Média simples das quatro notas",0,"Assim, os pesos não entram, e a estratégia do comitê some da conta."],
+      ["Soma das quatro notas",0,"Assim, os pesos não entram, e a estratégia do comitê some da conta."],
+      ["Soma de nota × peso, dividida por 100",1,""]]},
+ retorno:{t:"Retorno esperado do portfólio",q:"Quanto o portfólio deve gerar, já descontada a perda esperada com os riscos?",
+  op:[["Soma dos VPL + soma dos VME",1,""],
+      ["Soma dos VPL − soma dos investimentos",0,"O VPL já desconta o investimento. Falta descontar a perda esperada com os riscos (VME)."],
+      ["Soma dos VPL",0,"Assim, os riscos ficam de fora. O retorno esperado soma o VPL e o VME, que é negativo quando há ameaças."]]},
+ risco:{t:"Risco do portfólio",q:"Como medir o quanto o retorno do portfólio pode variar com os riscos?",
+  op:[["Soma dos riscos de cada iniciativa",0,"Assim, a combinação não conta. Quando dois projetos dependem de riscos diferentes, um compensa o outro, e o risco do conjunto é menor que a soma."],
+      ["Desvio-padrão do retorno do portfólio nos 128 cenários de risco",1,""],
+      ["Soma dos VME do portfólio",0,"O VME é a perda média. O risco mede o quanto o retorno se afasta dessa média, para mais ou para menos."]]}
+};
+var EST={};
+function lerEst(){try{EST=JSON.parse((campo("av.formulas")||{}).value||"{}")||{}}catch(e){EST={}}}
+function ok(id){return EST[id]&&EST[id].ok}
+function cardFormula(id){
+ var f=F[id],st=EST[id]||{},feito=st.ok;
+ return'<div class="av-f'+(feito?" av-f--ok":"")+'" data-f="'+id+'"><div class="av-f__cab"><span class="av-f__ic">'+(feito?"✓":"ƒ")+'</span><div><b>'+esc(f.t)+'</b><i>'+esc(f.q)+'</i></div></div>'+
+  '<div class="av-f__ops">'+f.op.map(function(o,i){var marca=feito&&o[1]?" av-op--ok":((st.err||[]).indexOf(i)>=0?" av-op--err":"");
+   return'<button type="button" class="av-op'+marca+'" data-op="'+i+'"'+(feito?" disabled":"")+'>'+esc(o[0])+'</button>'}).join("")+'</div>'+
+  '<p class="av-f__msg" aria-live="polite">'+(feito?"Fórmula certa. O workbook calculou para as 15 iniciativas.":(st.dica?esc(st.dica):""))+'</p></div>';
+}
+raiz.addEventListener("click",function(ev){
+ var b=ev.target.closest(".av-op");if(!b||b.disabled)return;
+ var id=b.closest("[data-f]").getAttribute("data-f"),i=+b.getAttribute("data-op"),o=F[id].op[i],st=EST[id]||{tent:0,err:[]};
+ st.tent=(st.tent||0)+1;
+ if(o[1]){st.ok=true;st.dica=""}else{if(st.err.indexOf(i)<0)st.err.push(i);st.dica="Ainda não. "+o[2]}
+ EST[id]=st;gravar("av.formulas",JSON.stringify(EST));desenhar();
+});
+
+// ---------- pesos ----------
+function pesos(){return DIM.map(function(k){var v=parseFloat(String((campo("av.pesos."+k)||{}).value||"").replace(",","."));return isNaN(v)?null:v})}
+function pesosOk(){var w=pesos();return!w.some(function(x){return x===null})&&w.reduce(function(a,b){return a+b},0)===100}
+function escore(p){var w=pesos();return p.nt.reduce(function(a,n,i){return a+n*w[i]},0)/100}
+
+// ---------- portfólios: estatísticas exatas nos 128 cenários ----------
+var CEN=[];(function(){for(var m=0;m<128;m++){var pr=1,im={};R.forEach(function(r,j){var on=m>>j&1;pr*=on?r.p:1-r.p;if(on)Object.keys(r.im).forEach(function(c){im[c]=(im[c]||0)+r.im[c]})});CEN.push({p:pr,im:im})}})();
+function stats(l){
+ var inv=0,vpl=0,vme=0;l.forEach(function(c){var p=ach(c);inv+=p.inv;vpl+=p.vpl;vme+=p.vme});
+ var er=vpl+vme,v=0;CEN.forEach(function(s){var x=vpl;l.forEach(function(c){x+=s.im[c]||0});v+=s.p*(x-er)*(x-er)});
+ return{inv:inv,vpl:vpl,vme:vme,er:er,sd:Math.sqrt(Math.max(v,0))};
+}
+function valido(l){var s={};l.forEach(function(c){s[c]=1});return l.every(function(c){var p=ach(c);return p.dep.every(function(d){return s[d]})&&!(p.exc&&s[p.exc])})}
+var TODOS=null,FRONT=null;
+function todos(){
+ if(TODOS)return TODOS;TODOS=[];
+ for(var m=1;m<(1<<15);m++){var l=[],inv=0;for(var i=0;i<15;i++)if(m>>i&1){l.push(P[i].c);inv+=P[i].inv}
+  if(inv>CAIXA||!valido(l))continue;var s=stats(l);s.l=l;TODOS.push(s)}
+ var ord=TODOS.slice().sort(function(a,b){return a.sd-b.sd||b.er-a.er}),best=-1e18;FRONT=[];
+ ord.forEach(function(s){if(s.er>best+1){FRONT.push(s);best=s.er;s.front=true}});
+ return TODOS;
+}
+function rotulo(l){return l.length?l.slice().sort(function(a,b){return+a.slice(1)-+b.slice(1)}).join(" + "):"nenhuma iniciativa"}
+
+// ---------- construtor de portfólio (Etapa 1 e ajuste da Etapa 2) ----------
+function motivo(sel,p){
+ if(sel.indexOf(p.c)>=0)return"";
+ var falta=p.dep.filter(function(d){return sel.indexOf(d)<0});
+ if(falta.length){var d=ach(falta[0]);return"Depende de "+d.c+", "+d.n+", que ainda não está no portfólio."}
+ if(p.exc&&sel.indexOf(p.exc)>=0)return"Exclui "+p.exc+", "+ach(p.exc).n+", que já está no portfólio.";
+ var sobra=CAIXA-stats(sel).inv;if(p.inv>sobra+1)return"Não cabe: custa "+rs(p.inv,1)+" mi e sobram "+rs(Math.max(sobra,0),1)+" mi.";
+ return"";
+}
+function retirar(sel,c){var saiu=[];(function tira(x){var i=sel.indexOf(x);if(i<0)return;sel.splice(i,1);if(x!==c)saiu.push(x);P.forEach(function(p){if(p.dep.indexOf(x)>=0)tira(p.c)})})(c);return saiu}
+function ler(k){var v=(campo(k)||{}).value||"";return(v.split("·")[0].match(/P\d+/g)||[]).filter(function(c){return!!ach(c)})}
+function txt(l){var s=stats(l);return l.length?rotulo(l)+" · investimento "+rs(s.inv,1)+" mi · VPL "+rs(s.vpl)+" mi · VME "+rs(s.vme)+" mi · retorno esperado "+rs(s.er)+" mi · risco "+rs(s.sd)+" mi":""}
+var aviso={p1:"",p2:""};
+function construtor(k,ordem){
+ var sel=ler(k),s=stats(sel),sobra=CAIXA-s.inv,cores=["#35608F","#4F7AA8","#2F6B6F","#5E7D52","#B5781E","#8E3B50","#7A4E6D","#6B93BE"];
+ var lista=ordem?P.slice().sort(function(a,b){return escore(b)-escore(a)}):P;
+ return'<div class="sim-regua"><div class="sim-regua__t"><span>RÉGUA DO CAIXA</span><span>'+rs(s.inv,1)+' mi de R$ 25,0 mi</span></div><div class="sim-barra">'+
+  sel.map(function(c,i){var p=ach(c);return'<span style="width:'+(p.inv/CAIXA*100)+'%;background:'+cores[i%cores.length]+'">'+(p.inv>=1500000?c:"")+'</span>'}).join("")+'</div></div>'+
+  '<p class="sim-aviso" aria-live="polite">'+esc(aviso[k.slice(3)]||"")+'</p>'+
+  '<div class="sim-cards" data-cons="'+k+'">'+lista.map(function(p){
+   var on=sel.indexOf(p.c)>=0,m=on?"":motivo(sel,p);
+   return'<button type="button" class="sim-card'+(on?" on":"")+(m?" bloq":"")+'" data-c="'+p.c+'"'+(m?' aria-disabled="true"':"")+'>'+
+    '<span class="sim-card__cab"><b class="sim-cod">'+p.c+'</b><span class="sim-inv">'+rs(p.inv,1)+' mi</span></span>'+
+    '<span class="sim-card__n">'+esc(p.n)+'</span>'+
+    (ordem?'<span class="av-esc">Escore '+nf(escore(p),2)+'</span>':"")+
+    '<span class="sim-card__d">VPL '+rs(p.vpl)+' mi · VME '+rs(p.vme)+' mi</span>'+
+    (p.dep.length?'<span class="sim-card__dep">Depende de '+p.dep.join(", ")+'</span>':"")+(p.exc?'<span class="sim-card__dep">Excludente de '+p.exc+'</span>':"")+
+    '<span class="sim-card__st">'+(on?"No portfólio · clique para retirar":(m?esc(m):"Clique para incluir"))+'</span></button>'}).join("")+'</div>'+
+  '<button type="button" class="btn btn--sec" data-recomecar="'+k+'">Recomeçar este portfólio</button>';
+}
+raiz.addEventListener("click",function(ev){
+ var r=ev.target.closest("[data-recomecar]");if(r){var k0=r.getAttribute("data-recomecar");gravar(k0,"");aviso[k0.slice(3)]="";desenhar();return}
+ var b=ev.target.closest(".sim-card");if(!b)return;
+ var k=b.closest("[data-cons]").getAttribute("data-cons"),sel=ler(k),c=b.getAttribute("data-c"),p=ach(c),a="";
+ if(sel.indexOf(c)>=0){var s=retirar(sel,c);if(s.length)a=(s.length>1?"Saíram também "+s.join(", ")+", que dependem de ":"Saiu também "+s[0]+", que depende de ")+c+"."}
+ else{var m=motivo(sel,p);if(m)a=c+" bloqueada. "+m;else sel.push(c)}
+ aviso[k.slice(3)]=a;gravar(k,txt(sel));desenhar();
+});
+
+// ---------- gráfico risco × retorno ----------
+function grafico(p1,p2){
+ var T=todos(),W=760,H=430,ml=70,mr=20,mt=20,mb=56,x0=0,x1=7.5e6,y0=-3e6,y1=10e6;
+ function X(v){return ml+(v-x0)/(x1-x0)*(W-ml-mr)}function Y(v){return mt+(y1-v)/(y1-y0)*(H-mt-mb)}
+ var g='<svg viewBox="0 0 '+W+' '+H+'" class="av-graf" role="img" aria-label="Risco e retorno esperado dos portfólios que cabem no caixa">';
+ for(var t=-2e6;t<=10e6;t+=2e6)g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" class="av-grade"/><text x="'+(ml-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" class="av-eixo">'+nf(t/1e6,0)+'</text>';
+ for(t=0;t<=7e6;t+=1e6)g+='<text x="'+X(t)+'" y="'+(H-mb+20)+'" text-anchor="middle" class="av-eixo">'+nf(t/1e6,0)+'</text>';
+ g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" class="av-zero"/>';
+ g+='<text x="'+((ml+W-mr)/2)+'" y="'+(H-10)+'" text-anchor="middle" class="av-tit">Risco: desvio-padrão do retorno (R$ milhões)</text>';
+ g+='<text transform="translate(16,'+((mt+H-mb)/2)+') rotate(-90)" text-anchor="middle" class="av-tit">Retorno esperado: VPL + VME (R$ milhões)</text>';
+ T.forEach(function(s){if(!s.front)g+='<circle cx="'+X(s.sd)+'" cy="'+Y(s.er)+'" r="4" class="av-pt"><title>'+rotulo(s.l)+'</title></circle>'});
+ g+='<polyline points="'+FRONT.map(function(s){return X(s.sd)+","+Y(s.er)}).join(" ")+'" class="av-fr"/>';
+ FRONT.forEach(function(s){g+='<circle cx="'+X(s.sd)+'" cy="'+Y(s.er)+'" r="6" class="av-ptf"><title>'+rotulo(s.l)+'</title></circle>'});
+ function marca(s,cls,txt0){if(!s)return"";var x=X(s.sd),y=Y(s.er),dir=x>W-220?-1:1;return'<circle cx="'+x+'" cy="'+y+'" r="10" class="'+cls+'"/><text x="'+(x+16*dir)+'" y="'+(y-12)+'" text-anchor="'+(dir>0?"start":"end")+'" class="av-rot '+cls+'t">'+txt0+'</text>'}
+ g+=marca(p1,"av-m1","Etapa 1")+marca(p2,"av-m2","Ajustado");
+ return g+'</svg><p class="av-leg"><span class="av-leg__f"></span> Fronteira eficiente &nbsp; <span class="av-leg__p"></span> Outros portfólios que cabem no caixa &nbsp; <span class="av-leg__1"></span> Etapa 1 &nbsp; <span class="av-leg__2"></span> Ajustado</p>';
+}
+function diagnostico(l){
+ if(!l.length)return"";var s=stats(l);todos();
+ var dom=FRONT.filter(function(f){return f.sd<=s.sd+1&&f.er>=s.er-1&&(f.sd<s.sd-1||f.er>s.er+1)}).sort(function(a,b){return b.er-a.er})[0];
+ var naF=FRONT.some(function(f){return rotulo(f.l)===rotulo(l)});
+ if(naF)return'<div class="av-diag av-diag--ok"><b>O portfólio está na fronteira eficiente.</b> Nenhum outro portfólio do caixa tem mais retorno com risco igual ou menor.</div>';
+ if(!dom)return"";
+ return'<div class="av-diag"><b>O portfólio fica abaixo da fronteira.</b> '+rotulo(dom.l)+' custa '+rs(dom.inv,1)+' mi, tem retorno esperado de '+rs(dom.er)+' mi ('+(dom.er>=s.er?"+":"")+mi(dom.er-s.er)+') e risco de '+rs(dom.sd)+' mi ('+(dom.sd<=s.sd?"−":"+")+mi(Math.abs(s.sd-dom.sd))+').</div>';
+}
+
+// ---------- tela ----------
+function trava(t){return'<p class="av-trava">'+t+'</p>'}
+function desenhar(){
+ lerEst();
+ var c3=ok("vme")&&ok("roi")&&ok("perda"),pw=pesosOk(),esOk=pw&&ok("escore"),p1=ler("av.p1"),aberta=(campo("av.etapa2")||{}).value==="aberta";
+ // passo 2: tabela e fórmulas
+ $("[data-av-f1]").forEach(function(el){el.innerHTML=cardFormula("vme")+cardFormula("roi")+cardFormula("perda")});
+ $("[data-av-tab]").forEach(function(el){
+  el.innerHTML='<div class="av-tab"><table><thead><tr><th>Iniciativa</th><th>Investimento</th><th>VPL</th><th>Valor do cliente</th><th>VME</th><th>ROI</th><th>Perda esperada</th>'+(c3?'<th class="av-nt">Nota<br>cliente</th><th class="av-nt">Nota<br>VPL</th><th class="av-nt">Nota<br>ROI</th><th class="av-nt">Nota<br>risco</th>':'')+(esOk?'<th>Escore</th>':'')+'</tr></thead><tbody>'+
+   P.map(function(p){return'<tr><td><b>'+p.c+'</b> '+esc(p.n)+'</td><td>'+rs(p.inv,1)+' mi</td><td>'+rs(p.vpl)+' mi</td><td>'+nf(p.vc,2)+'</td>'+
+    '<td>'+(ok("vme")?rs(p.vme)+" mi":'<i class="av-q">?</i>')+'</td><td>'+(ok("roi")?nf(p.roi,1)+"%":'<i class="av-q">?</i>')+'</td><td>'+(ok("perda")?nf(Math.abs(p.perda)<0.05?0:p.perda,1)+"%":'<i class="av-q">?</i>')+'</td>'+
+    (c3?p.nt.map(function(n,i){return'<td class="av-nt" title="'+DIMN[i]+'"><i class="sim-n sim-n'+n+'">'+n+'</i></td>'}).join(""):"")+
+    (esOk?'<td><b>'+nf(escore(p),2)+'</b></td>':"")+'</tr>'}).join("")+'</tbody></table></div>';
+ });
+ $("[data-av-riscos]").forEach(function(el){if(el.innerHTML)return;
+  el.innerHTML='<div class="av-tab"><table><thead><tr><th>Risco</th><th>Probabilidade</th><th>Impacto por iniciativa</th></tr></thead><tbody>'+R.map(function(r){
+   return'<tr><td><b>'+r.c+'</b> '+esc(r.n)+'</td><td>'+nf(r.p*100,0)+'%</td><td style="white-space:normal">'+Object.keys(r.im).map(function(c){return c+": "+rs(r.im[c],1)+" mi"}).join(" · ")+'</td></tr>'}).join("")+'</tbody></table></div><p class="dica">Exemplo de leitura: a P6 é atingida pelo R3, com probabilidade de 45% e impacto de −R$ 1,2 mi, e pelo R5, com 20% e −R$ 0,5 mi.</p>'});
+ $("[data-av-notas]").forEach(function(el){el.hidden=!c3});
+ $("[data-av-notas-trava]").forEach(function(el){el.innerHTML=c3?"":trava("As notas aparecem quando as três fórmulas do passo 2 estiverem certas.")});
+ $("[data-av-f2]").forEach(function(el){el.innerHTML=c3?cardFormula("escore"):trava("Termine o passo 2 para abrir este passo.");});
+ $("[data-av-pesos]").forEach(function(el){el.hidden=!c3});
+ // passo 4: portfólio
+ var b4=raiz.querySelector("[data-av-cons1]");
+ if(b4)b4.innerHTML=esOk?construtor("av.p1",true):trava("Com os pesos somando 100 e a fórmula do escore certa, as iniciativas aparecem aqui, da maior para a menor pontuação.");
+ var s1=stats(p1);
+ $("[data-av-tot1]").forEach(function(el){
+  if(!esOk){el.innerHTML="";return}
+  el.innerHTML='<div class="sim-kpi av-kpi"><div><small>Investimento</small><b>'+rs(s1.inv,1)+' mi</b><span>sobram '+rs(Math.max(CAIXA-s1.inv,0),1)+' mi</span></div>'+
+   '<div><small>Soma dos VPL</small><b>'+rs(s1.vpl)+' mi</b><span>cinco anos, a 12% ao ano</span></div>'+
+   '<div><small>Soma dos VME</small><b>'+rs(s1.vme)+' mi</b><span>perda esperada com os riscos</span></div>'+
+   '<div><small>Retorno esperado</small><b>'+(ok("retorno")?rs(s1.er)+" mi":'<i class="av-q">?</i>')+'</b><span>'+(ok("retorno")?"VPL + VME":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("retorno");
+ });
+ // etapa 2
+ $("[data-av-e2]").forEach(function(el){el.hidden=!aberta});
+ $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta});
+ if(aberta){
+  $("[data-av-f3]").forEach(function(el){el.innerHTML=cardFormula("risco")});
+  var rOk=ok("risco"),p2=ler("av.p2");if(!p2.length&&p1.length&&rOk){p2=p1.slice();gravar("av.p2",txt(p2))}
+  $("[data-av-graf]").forEach(function(el){el.innerHTML=rOk?(p1.length?'<div class="av-kpi2"><div><small>Etapa 1</small><b>'+esc(rotulo(p1))+'</b><span>retorno '+rs(s1.er)+' mi · risco '+rs(s1.sd)+' mi</span></div>'+
+    (p2.length?'<div class="av-kpi2__aj"><small>Ajustado</small><b>'+esc(rotulo(p2))+'</b><span>retorno '+rs(stats(p2).er)+' mi · risco '+rs(stats(p2).sd)+' mi</span></div>':"")+'</div>':trava("Monte o portfólio da Etapa 1 para vê-lo no gráfico."))+
+    grafico(p1.length?s1:null,p2.length&&rotulo(p2)!==rotulo(p1)?stats(p2):null)+diagnostico(p1):trava("Com a fórmula do risco certa, o gráfico da fronteira aparece aqui.")});
+  var b8=raiz.querySelector("[data-av-cons2]");if(b8)b8.innerHTML=rOk?construtor("av.p2",false)+diagnostico(p2).replace("O portfólio","O portfólio ajustado"):"";
+ }
+ gravar("av.p1",p1.length?txt(p1):"");
+}
+raiz.addEventListener("click",function(ev){var b=ev.target.closest("[data-av-abrir2]");if(!b)return;gravar("av.etapa2","aberta");desenhar();var e2=raiz.querySelector("[data-av-e2]");if(e2)e2.scrollIntoView({behavior:"smooth"})});
+DIM.forEach(function(k){var el=campo("av.pesos."+k);if(el)el.addEventListener("input",desenhar)});
+var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar()};
+window.VMOWB_AV={P:P,R:R,stats:stats,todos:todos,front:function(){todos();return FRONT}};
+desenhar();
 })();
 </script></body></html>

@@ -12,8 +12,9 @@ _n = os.path.join(RAIZ, "professor_notas.json")
 NOTAS = json.load(open(_n, encoding="utf-8")) if os.path.exists(_n) else {}
 PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
 VERSAO = "v6"
-CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read()
-JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js"))
+MOSTRA_AOVIVO = False   # True para mostrar a estação da aula ao vivo no menu
+CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "aovivo.css"), encoding="utf-8").read()
+JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js", "aovivo.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
 API = open(os.path.join(RAIZ, "api.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(RAIZ, "api.txt")) else ""
 ICON_DIR = os.path.join(RAIZ, "src", "icons")
@@ -148,6 +149,10 @@ def menu_estacoes():
         sub = "O caso Rota Azul e o caderno" if n == 0 else ("Estudo de caso" if n == 7 else nome)
         ic = icone(IC_EST[n], tam=16, sw=2)
         o += f'<a href="{pag(n)}.html"><span class="nav-enc__n" style="--tom:{tom}">{n if 0 < n < 7 else ic}</span><span><b>{e(rot)}</b><i>{e(sub)}</i></span></a>'
+    if MOSTRA_AOVIVO:
+      o += '<span class="nav-enc__sep">AULA AO VIVO</span>'
+      o += (f'<a href="aovivo.html"><span class="nav-enc__n" style="--tom:#E5662C">{icone("users", tam=16, sw=2)}</span>'
+            '<span><b>O comitê de portfólio</b><i>Aula ao vivo · 08/12</i></span></a>')
     o += '<span class="nav-enc__sep">SIMULAÇÃO</span>'
     o += (f'<a href="diretor-financeiro.html"><span class="nav-enc__n" style="--tom:#5E7D52">{icone("coins", tam=16, sw=2)}</span>'
           '<span><b>Conversa com o diretor financeiro</b><i>Aula 5</i></span></a>')
@@ -405,6 +410,57 @@ def painel_html():
             '<div data-p-lista></div></div></section>')
 
 
+def aovivo_html():
+    tom = "#E5662C"
+    def passo(n, t, x):
+        return f'<div class="av-passo"><span class="av-passo__n">{n}</span><div><b>{t}</b><span>{x}</span></div></div>'
+    pes = "".join(f'<div class="nota"><label for="av.pesos.{d}"><b>{e(n)}</b></label><input type="text" inputmode="numeric" id="av.pesos.{d}" data-k="av.pesos.{d}" data-peso placeholder="pontos"></div>'
+                  for d, n in (("cliente", "Valor do cliente"), ("financeiro", "Valor financeiro"), ("capital", "Eficiência do capital"), ("risco", "Exposição a risco")))
+    regua = "".join(f'<div class="sim-reg"><b>{e(n)}</b><span>{e(q)}</span><i>{e(r)}</i></div>' for n, q, r in (
+        ("Valor do cliente", "Quanto sobe o índice de valor percebido?", "1: abaixo de 7 · 3: de 7 a 8,5 · 5: acima de 8,5"),
+        ("Valor financeiro", "Qual o VPL em cinco anos, a 12% ao ano?", "1: negativo · 3: de 0 a R$ 2 mi · 5: acima de R$ 2 mi"),
+        ("Eficiência do capital", "Quanto retorna cada real investido (ROI)?", "1: abaixo de 25% · 3: de 25% a 45% · 5: acima de 45%"),
+        ("Exposição a risco", "Qual a perda esperada (VME), em %?", "1: acima de 20% · 3: de 10% a 20% · 5: abaixo de 10%")))
+    salas = "".join(f"<option>Sala {i}</option>" for i in range(1, 21))
+    o = (f'<section class="capa capa--foto" style="--tom:{tom};--foto:url({img_url("e4.jpg")})"><p class="capa__k">AULA AO VIVO · ESCRITÓRIO DE GESTÃO DE VALOR (VMO)</p>'
+         '<h1>O comitê de portfólio <em>da Rota Azul</em></h1>'
+         '<p class="capa__l">O portfólio que vocês aprovariam é o melhor que R$ 25 milhões podem comprar?</p></section>')
+    o += ('<section class="bloco bloco--abre"><h3>Como esta estação funciona</h3><ol class="como">'
+          f'<li><span class="disco" style="--tom:#B04A1C">{icone("users", tam=22)}</span><span><b>Uma pessoa por sala</b>Uma pessoa do grupo entra no workbook e compartilha a tela na sala do Zoom. O registro fica gravado na página dela.</span></li>'
+          f'<li><span class="disco" style="--tom:#2F6B6F">{icone("calculator", tam=22)}</span><span><b>O grupo escolhe a fórmula</b>Em cada cálculo, o grupo escolhe entre três fórmulas. Com a certa, o workbook calcula para as 15 iniciativas.</span></li>'
+          f'<li><span class="disco" style="--tom:#35608F">{icone("chart-scatter", tam=22)}</span><span><b>Duas etapas</b>Na Etapa 1, o comitê decide o portfólio. Na Etapa 2, aberta quando o Gino Terentim pedir, o comitê o reavalia diante da fronteira eficiente.</span></li></ol>'
+          + barra() + '</section>')
+    o += f'<section class="bloco" style="--tom:{tom}" data-av><div class="av-etapa"><span>ETAPA 1 · O COMITÊ DECIDE</span><i></i></div>'
+    o += passo(1, "Identifiquem o grupo", "A sala do Zoom e os nomes de quem participa.")
+    o += (f'<div class="av-grupo"><div class="campo"><label for="av.sala"><b>Sala</b></label><select id="av.sala" data-k="av.sala"><option></option>{salas}</select></div>'
+          '<div class="campo"><label for="av.integrantes"><b>Integrantes</b></label><input type="text" id="av.integrantes" data-k="av.integrantes" placeholder="Nomes de quem está na sala"></div></div>')
+    o += passo(2, "Escolham as fórmulas dos três indicadores", "Com a fórmula certa, a coluna se preenche na tabela. A fórmula errada mostra uma pista; vocês tentam de novo.")
+    o += '<div class="av-fs" data-av-f1></div><div data-av-tab></div>'
+    o += ('<details class="pontos"><summary>Os sete riscos do portfólio, com probabilidade e impacto</summary><div data-av-riscos></div></details>')
+    o += passo(3, "Distribuam os 100 pontos de peso e escolham a fórmula do escore", "As notas saem das réguas da Aula 4. O peso é a estratégia do comitê.")
+    o += f'<div data-av-notas-trava></div><div data-av-notas hidden><div class="sim-regs">{regua}</div></div>'
+    o += f'<div data-av-pesos hidden><div class="notas pesos">{pes}</div><p class="dica" data-soma="av.pesos">Os pesos somam 100.</p></div>'
+    o += '<div class="av-fs"><div class="av-f--larga" data-av-f2></div></div>'
+    o += passo(4, "Montem o portfólio de até R$ 25 milhões", "As iniciativas aparecem da maior para a menor pontuação. O workbook bloqueia o que não cabe, o que depende de outra ainda fora e o que exclui uma já escolhida.")
+    o += '<div data-av-cons1></div><div data-av-tot1></div><input type="hidden" data-k="av.p1" aria-label="O Portfólio da Etapa 1"><input type="hidden" data-k="av.formulas" aria-label="As Fórmulas Escolhidas"><input type="hidden" data-k="av.etapa2" aria-label="Etapa 2">'
+    o += passo(5, "Escrevam a justificativa à Marta Siqueira", "O que entra, o que fica de fora e qual critério decidiu.")
+    o += '<div class="campo"><textarea id="av.just1" data-k="av.just1" rows="4" aria-label="A Justificativa da Etapa 1" placeholder="O portfólio aprovado, o que ficou de fora e o critério que decidiu."></textarea></div>'
+    o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 2 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 2</button></div>'
+    o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 2 · O COMITÊ REAVALIA</span><i></i></div>'
+    o += passo(6, "Escolham a fórmula do risco do portfólio", "Com a fórmula certa, o gráfico mostra os 148 portfólios que cabem no caixa e a fronteira eficiente.")
+    o += '<div class="av-fs"><div class="av-f--larga" data-av-f3></div></div>'
+    o += passo(7, "Localizem o portfólio da Etapa 1", "Ele está na fronteira? Se não estiver, o workbook mostra o portfólio que o domina.")
+    o += '<div data-av-graf></div>'
+    o += passo(8, "Decidam: manter ou ajustar", "Para ajustar, mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
+    o += '<div data-av-cons2></div><input type="hidden" data-k="av.p2" aria-label="O Portfólio Ajustado">'
+    o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 1</option><option>Ajustar o portfólio</option></select></div>'
+    o += passo(9, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O retorno esperado, o risco e o motivo de manter ou de ajustar.")
+    o += '<div class="campo"><textarea id="av.just2" data-k="av.just2" rows="4" aria-label="A Justificativa da Etapa 2" placeholder="Retorno esperado, risco e o motivo da decisão."></textarea></div></div>'
+    o += '<p class="fonte">Dados do caso Rota Azul, fictício, idênticos aos do sistema de portfólio da disciplina. Critérios: PMI, The Standard for Portfolio Management, 2ª ed. (2008). Seleção sob risco: Markowitz, Portfolio Selection, Journal of Finance (1952).</p></section>'
+    o += '<section class="bloco">' + barra() + '</section>'
+    return o
+
+
 if PROF:
     MARCA = "data:image/png;base64," + base64.b64encode(open(os.path.join(RAIZ, "src", "logo-gt-mark.png"), "rb").read()).decode()
     corpo = ('<section class="capa" style="--tom:#E5662C"><p class="capa__k">VERSÃO DO PROFESSOR · AULAS 1 A 6</p>'
@@ -435,6 +491,7 @@ else:
     grava("antes.html", "VMO · Antes da primeira aula", antes_html(), "antes")
     for s in ESTACOES:
         grava(f"aula{s['n']}.html", f"VMO · Aula {s['n']}", estacao_html(s), f"aula{s['n']}", n=s["n"])
+    grava("aovivo.html", "VMO · Aula ao vivo · O comitê de portfólio", aovivo_html(), "aovivo", n=4)
     grava("trabalho-final.html", "VMO · Trabalho final", trabalho_html(), "trabalho-final")
     grava("mentoria.html", "VMO · Mentoria", mentoria_html(), "mentoria")
     grava("painel.html", "Painel de dúvidas · VMO", painel_html(), "painel", PAINEL_JS)
