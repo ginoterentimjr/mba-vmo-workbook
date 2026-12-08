@@ -14,7 +14,7 @@ PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
 VERSAO = "v6"
 MOSTRA_AOVIVO = False   # True para mostrar a estação da aula ao vivo no menu
 CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "vmo.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "sim4.css"), encoding="utf-8").read() + open(os.path.join(RAIZ, "src", "aovivo.css"), encoding="utf-8").read()
-JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js", "aovivo.js"))
+JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "sim4.js", "aovivo.js", "marta.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
 API = open(os.path.join(RAIZ, "api.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(RAIZ, "api.txt")) else ""
 ICON_DIR = os.path.join(RAIZ, "src", "icons")
@@ -410,6 +410,9 @@ def painel_html():
             '<div data-p-lista></div></div></section>')
 
 
+MARTA_API = open(os.path.join(RAIZ, "marta_api.txt")).read().strip() if os.path.exists(os.path.join(RAIZ, "marta_api.txt")) else ""
+
+
 def aovivo_html():
     tom = "#E5662C"
     def passo(n, t, x):
@@ -435,32 +438,64 @@ def aovivo_html():
     o += (f'<div class="av-grupo"><div class="campo"><label for="av.sala"><b>Sala</b></label><select id="av.sala" data-k="av.sala"><option></option>{salas}</select></div>'
           '<div class="campo"><label for="av.integrantes"><b>Integrantes</b></label><input type="text" id="av.integrantes" data-k="av.integrantes" placeholder="Nomes de quem está na sala"></div></div>')
     o += '<div class="av-etapa"><span>ETAPA 1 · O SERVIÇO DO PMO</span><i></i></div>'
-    o += ('<div class="av-vr"><b>A cliente do PMO: Marta Siqueira, presidente da Rota Azul.</b> Quinze pedidos somam R$ 129 milhões, e o caixa do ciclo é de R$ 25 milhões. '
-          'A principal dor dela: não ter dados que mostrem se a empresa está fazendo o melhor investimento, o melhor uso dos recursos.</div>')
+    falas = ["Parem de medir o que a empresa entrega e comecem a medir o que o cliente recebe.",
+             "A minha maior dor é esta: não tenho dados que mostrem se estamos fazendo o melhor investimento, o melhor uso dos recursos.",
+             "Tenho R$ 25 milhões para este ciclo e quinze iniciativas que pedem R$ 129 milhões.",
+             "Durante três anos o relatório foi uma parede de verde: 96% dos projetos no prazo. E perdemos 18% dos passageiros pagantes.",
+             "A concessão vence em 2028, e a prefeitura exige NPS de 55. Hoje estamos em 32."]
+    o += ('<div class="mt-card"><img class="mt-card__av" src="img/marta.svg" alt="Marta Siqueira"><div><b>Marta Siqueira</b><span>Diretora-presidente da Rota Azul · 52 anos · engenheira civil, 20 anos de empresa</span>'
+          '<p>A cliente do escritório. Leiam o que ela já disse e, depois, conversem com ela.</p></div></div>'
+          '<div class="mt-falas">' + "".join(f'<div class="mt-fala"><img src="img/marta.svg" alt=""><p>“{e(f)}”</p></div>' for f in falas) + '</div>')
+    chips = ["O que a senhora precisa decidir neste ciclo?", "Qual é a sua maior dificuldade hoje?", "Como a senhora saberia que o dinheiro foi bem investido?", "O que deu errado nos últimos três anos?"]
+    chips = [c.replace("O que deu errado", "O que não funcionou") for c in chips]
+    o += passo(2, "Conversem com a Marta", "Ela responde só com o que está no estudo de caso, igual para todos os grupos. Perguntem sobre o trabalho dela, as dores e os ganhos que espera.")
+    o += (f'<div class="zap mt-zap" data-marta data-api="{e(MARTA_API)}">'
+          '<header class="zap__topo"><img class="zap__av mt-av" src="img/marta.svg" alt=""><div><b>Marta Siqueira</b><i data-marta-status>on-line · presidente da Rota Azul</i></div><button type="button" class="zap__limpar" data-marta-limpar>Limpar conversa</button></header>'
+          '<div class="zap__fundo" data-marta-lista aria-live="polite"></div>'
+          '<div class="zap__chips" data-marta-chips>' + "".join(f'<button type="button" data-chip="{e(c)}">{e(c)}</button>' for c in chips) + '</div>'
+          '<form class="zap__barra" data-marta-form><textarea rows="1" placeholder="Escreva para a Marta" aria-label="A mensagem do grupo"></textarea>'
+          f'<button type="submit" aria-label="Enviar">{icone("send-horizontal", "#FFFFFF", 20, 2)}</button></form></div>'
+          '<input type="hidden" data-k="av.marta" aria-label="A Conversa com a Marta">')
     for n, (k, t, x, ph) in enumerate((
             ("av.job", "O trabalho a realizar (Jobs to Be Done)", "O que a Marta precisa conseguir fazer, com as palavras dela.", "A Marta precisa..."),
             ("av.dores", "As dores", "O que hoje atrapalha, arrisca ou custa caro para ela nesse trabalho.", "Hoje, ..."),
-            ("av.ganhos", "Os ganhos", "O que ela ganharia, e como perceberia, se o trabalho fosse bem feito.", "Ela ganharia..."),
-            ("av.servico", "O serviço do PMO e a medida de sucesso", "O serviço que o PMO oferece à Marta e como ela vai saber que ele funcionou.", "O PMO oferece... e o sucesso se mede por...")), 2):
+            ("av.ganhos", "Os ganhos", "O que ela ganharia, e como perceberia, se o trabalho fosse bem feito.", "Ela ganharia...")), 3):
         o += passo(n, t, x)
         o += f'<div class="campo"><textarea id="{k}" data-k="{k}" rows="3" aria-label="{e(t)}" placeholder="{e(ph)}"></textarea></div>'
+    funcoes = ["Apoiar o Planejamento de Projetos", "Executar Tarefas Especializadas para os Gerentes de Projetos", "Gerenciar Alocação de Recursos entre Projetos",
+               "Gerenciar Interface com os Clientes dos Projetos", "Gerenciar Mudanças e Transformações Organizacionais", "Gerenciar Pessoas em Projetos",
+               "Gerenciar Projetos ou Programas", "Gerenciar os Stakeholders dos Projetos", "Conduzir Auditoria de Projetos", "Gerenciar a Documentação dos Projetos",
+               "Gerenciar Banco de Dados de Lições Aprendidas", "Realizar Benchmarking", "Gerenciar Reuniões de Lições Aprendidas", "Promover o Gerenciamento de Projetos na Organização",
+               "Prover Mentoring para os Gerentes de Projetos", "Prover Treinamento e Desenvolvimento de Competências para Projetos",
+               "Prover Ferramentas e Sistemas de Informação para o Gerenciamento de Projetos", "Prover Metodologia de Gerenciamento de Projetos",
+               "Monitorar e Controlar o Desempenho de Projetos", "Prover Relatório de Desempenho de Projetos ou Programas para a Alta Administração",
+               "Prover Quadro Estratégico de Projetos", "Apoiar a Definição do Portfólio de Projetos", "Gerenciar Benefícios de Projetos ou Programas",
+               "Monitorar o Desempenho do Portfólio", "Participar do Planejamento Estratégico", "Prover Aconselhamento à Alta Administração na Tomada de Decisão Executiva"]
+    o += passo(6, "O serviço do PMO e a medida de sucesso", "Peçam a recomendação: a IA lê o trabalho, as dores e os ganhos e indica funções da lista do PMO Value Ring. O grupo decide qual serviço oferecer e como medir o sucesso.")
+    o += ('<div class="sv" data-sv><button type="button" class="btn btn--grande" data-sv-pedir>Recomendar serviços para a Marta</button><p class="dica" data-sv-msg aria-live="polite"></p><div data-sv-res></div>'
+          '<input type="hidden" data-k="av.recom" aria-label="A Recomendação da IA"></div>'
+          '<div class="campo"><label for="av.servico"><b>O Serviço Escolhido</b></label><select id="av.servico" data-k="av.servico"><option></option>'
+          + "".join(f'<option>{i}. {e(f)}</option>' for i, f in enumerate(funcoes, 1)) + '</select></div>'
+          '<div class="campo"><label for="av.medida"><b>A Medida de Sucesso</b></label><textarea id="av.medida" data-k="av.medida" rows="2" placeholder="A Marta vai saber que o serviço funcionou quando..."></textarea></div>'
+          '<details class="pontos"><summary>As 26 funções do PMO, pela pesquisa de Hobbs e Aubry com 500 PMOs</summary><ol class="sv-lista">'
+          + "".join(f'<li>{e(f)}</li>' for f in funcoes) + '</ol><p class="dica">Fonte: Pinto, A. Definindo as funções do PMO. PMO Global Alliance, PMO Value Ring, 2017; Hobbs, B.; Aubry, M. Project Management Journal, 38(1), 2007.</p></details>')
     o += '<div class="av-etapa" style="margin-top:30px"><span>ETAPA 2 · O COMITÊ DECIDE</span><i></i></div>'
-    o += passo(6, "Leiam os números das 15 iniciativas", "Investimento, VPL em cinco anos a 12% ao ano, ROI e dependências, como no caso.")
+    o += passo(7, "Leiam os números das 15 iniciativas", "Investimento, VPL em cinco anos a 12% ao ano, ROI e dependências, como no caso.")
     o += '<div data-av-tab></div>'
-    o += passo(7, "Montem o portfólio de até R$ 25 milhões", "Cliquem nas iniciativas. A régua mostra quanto do caixa já foi usado. O workbook bloqueia o que não cabe, o que depende de outra ainda fora e o que exclui uma já escolhida.")
+    o += passo(8, "Montem o portfólio de até R$ 25 milhões", "Cliquem nas iniciativas. A régua mostra quanto do caixa já foi usado. O workbook bloqueia o que não cabe, o que depende de outra ainda fora e o que exclui uma já escolhida.")
     o += '<div data-av-cons1></div><div data-av-tot1></div><input type="hidden" data-k="av.p1" aria-label="O Portfólio da Etapa 2"><input type="hidden" data-k="av.formulas" aria-label="A Fórmula Escolhida"><input type="hidden" data-k="av.etapa2" aria-label="Etapa 3">'
-    o += passo(8, "Escrevam a justificativa à Marta Siqueira", "O que entra, o que fica de fora e qual critério decidiu.")
+    o += passo(9, "Escrevam a justificativa à Marta Siqueira", "O que entra, o que fica de fora e qual critério decidiu.")
     o += '<div class="campo"><textarea id="av.just1" data-k="av.just1" rows="4" aria-label="A Justificativa da Etapa 2" placeholder="O portfólio aprovado, o que ficou de fora e o critério que decidiu."></textarea></div>'
     o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 3 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 3</button></div>'
     o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 3 · O COMITÊ REAVALIA</span><i></i></div>'
-    o += passo(9, "Localizem o portfólio do grupo diante da fronteira", "Cada ponto cinza é um portfólio que cabe no caixa. A linha verde é a fronteira eficiente: o maior retorno esperado para cada nível de risco.")
+    o += passo(10, "Localizem o portfólio do grupo diante da fronteira", "Cada ponto cinza é um portfólio que cabe no caixa. A linha verde é a fronteira eficiente: o maior retorno esperado para cada nível de risco.")
     o += '<div data-av-graf></div>'
-    o += passo(10, "Comparem com o portfólio da fronteira para R$ 25 milhões", "O que entra, o que sai, e quanto mudam o retorno esperado e o risco.")
+    o += passo(11, "Comparem com o portfólio da fronteira para R$ 25 milhões", "O que entra, o que sai, e quanto mudam o retorno esperado e o risco.")
     o += '<div data-av-comp></div>'
-    o += passo(11, "Simulem e decidam: manter ou ajustar", "Mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
+    o += passo(12, "Simulem e decidam: manter ou ajustar", "Mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
     o += '<div data-av-cons2></div><input type="hidden" data-k="av.p2" aria-label="O Portfólio Simulado">'
     o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 2</option><option>Ajustar o portfólio</option></select></div>'
-    o += passo(12, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O que mudou entre a primeira e a segunda seleção, e por quê.")
+    o += passo(13, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O que mudou entre a primeira e a segunda seleção, e por quê.")
     o += '<div class="campo"><textarea id="av.just2" data-k="av.just2" rows="4" aria-label="A Justificativa da Etapa 3" placeholder="O que mudou, retorno esperado, risco e o motivo da decisão."></textarea></div></div>'
     o += '<p class="fonte">Dados do caso Rota Azul, fictício, idênticos aos do sistema de portfólio da disciplina. Serviço do PMO: PMI, Project Management Offices: A Practice Guide (2025), PMO Value Ring. Seleção sob risco: Markowitz, Portfolio Selection, Journal of Finance (1952).</p></section>'
     o += '<section class="bloco">' + barra() + '</section>'
