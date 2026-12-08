@@ -86,3 +86,18 @@
 .sv-rec b{display:block;margin-bottom:4px}.sv-rec p{margin:2px 0;font-size:14.5px}.sv-rec i{font-style:normal;font-weight:600;color:#7A4E6D}
 .sv-lista{columns:2;column-gap:28px;font-size:14px;line-height:1.5}
 @media(max-width:760px){.sv-lista{columns:1}}
+@media(max-width:600px){
+ .mt-zap .zap__topo{flex-wrap:wrap;gap:8px}
+ .mt-zap .zap__topo i{display:block;white-space:nowrap}
+ .mt-zap .zap__limpar{margin-left:auto;font-size:12px;padding:4px 10px}
+ .mt-zap .zap__chips{flex-wrap:wrap;max-height:none;overflow:visible}
+ .mt-zap .zap__chips button{white-space:normal;text-align:left}
+ [data-av-tab] th:nth-child(5),[data-av-tab] td:nth-child(5){display:none}
+ [data-av-tab] td,[data-av-tab] th{padding:6px 6px;font-size:13px}
+ .mt-card{flex-direction:row;align-items:flex-start}
+}
+@media(max-width:600px){
+ .mt-zap .zap__chips button{flex:1 1 100%;min-width:0;white-space:normal;border-radius:14px}
+ [data-av-tab] td:first-child{min-width:0!important}
+ [data-av-tab] th{font-size:10.5px;letter-spacing:0}
+}
