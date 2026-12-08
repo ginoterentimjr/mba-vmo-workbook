@@ -243,13 +243,13 @@ function claude_(sistema, mensagens, max) {
   var chave = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   if (!chave) throw new Error('Serviço sem chave da Anthropic. Avise o professor.');
   var modelo = modelo_();
-  var corpo = { model: modelo, max_tokens: max, temperature: 0,
+  var corpo = { model: modelo, max_tokens: max,
     system: [{ type: 'text', text: sistema, cache_control: { type: 'ephemeral' } }], messages: mensagens };
   var resp = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { 'x-api-key': chave, 'anthropic-version': '2023-06-01' }, payload: JSON.stringify(corpo) });
   var cod = resp.getResponseCode(), j = JSON.parse(resp.getContentText() || '{}');
-  if (cod !== 200) throw new Error('A IA não respondeu agora (' + cod + '). Tente de novo em instantes.');
+  if (cod !== 200) { Logger.log('Erro da API ' + cod + ': ' + resp.getContentText().slice(0, 500)); throw new Error('A IA não respondeu agora (' + cod + '). Tente de novo em instantes.'); }
   var texto = (j.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n').trim();
   texto = texto.replace(/\s*[—–]\s*/g, ', ');
   var u = j.usage || {};
@@ -296,6 +296,6 @@ function configurar() {
 }
 
 function testar() {
-  var r = marta_({ sala: 'Teste', integrantes: 'Teste do professor', mensagens: [{ de: 'grupo', texto: 'Marta, qual é a sua maior dificuldade hoje?' }] });
+  var r = marta_({ chave: PropertiesService.getScriptProperties().getProperty('PAINEL_CHAVE'), sala: 'Teste', integrantes: 'Teste do professor', mensagens: [{ de: 'grupo', texto: 'Marta, qual é a sua maior dificuldade hoje?' }] });
   Logger.log(r.texto);
 }
