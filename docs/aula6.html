@@ -650,6 +650,10 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
 .av-tab td:first-child{min-width:200px}
 
 .av-prof{background:#2A211C;color:#F6F2EC;padding:14px 18px;border-radius:10px;font-weight:600;margin:0 0 18px}
+.av-vr{background:#FBEEE5;border-left:4px solid #E5662C;padding:14px 18px;border-radius:8px;margin:6px 0 18px;line-height:1.5}
+.av-kpi3{grid-template-columns:repeat(3,1fr)}
+.av-comp td:first-child{font-weight:600;color:#5A5045}
+.av-mud{margin:10px 0 14px}
 </style></head>
 <body data-pg="aula6">
 <header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>MBA GESTÃO ESTRATÉGICA DE VALOR</b><i>ESCRITÓRIO DE GESTÃO DE VALOR (VMO)</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><details class="nav-enc" data-nav-enc><summary>Aulas</summary><div class="nav-enc__lista"><a href="antes.html"><span class="nav-enc__n" style="--tom:#4A3F37"><svg  class="lucide lucide-book-open"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 7v14" />  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></span><span><b>Antes da primeira aula</b><i>O caso Rota Azul e o caderno</i></span></a><a href="aula1.html"><span class="nav-enc__n" style="--tom:#2F6B6F">1</span><span><b>Aula 1</b><i>Do PMO ao VMO</i></span></a><a href="aula2.html"><span class="nav-enc__n" style="--tom:#7A4E6D">2</span><span><b>Aula 2</b><i>Governança da realização de valor</i></span></a><a href="aula3.html"><span class="nav-enc__n" style="--tom:#B5781E">3</span><span><b>Aula 3</b><i>A estrutura de medição</i></span></a><a href="aula4.html"><span class="nav-enc__n" style="--tom:#35608F">4</span><span><b>Aula 4</b><i>Portfólio orientado a valor</i></span></a><a href="aula5.html"><span class="nav-enc__n" style="--tom:#5E7D52">5</span><span><b>Aula 5</b><i>Cultura de medição e contribuição do escritório</i></span></a><a href="aula6.html"><span class="nav-enc__n" style="--tom:#8E3B50">6</span><span><b>Aula 6</b><i>Implantação gradual do VMO</i></span></a><a href="trabalho-final.html"><span class="nav-enc__n" style="--tom:#B04A1C"><svg  class="lucide lucide-briefcase-business"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 12h.01" />  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />  <path d="M22 13a18.15 18.15 0 0 1-20 0" />  <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span><b>Trabalho final</b><i>Estudo de caso</i></span></a><span class="nav-enc__sep">SIMULAÇÃO</span><a href="diretor-financeiro.html"><span class="nav-enc__n" style="--tom:#5E7D52"><svg  class="lucide lucide-coins"  xmlns="http://www.w3.org/2000/svg"  width="16"  height="16"  viewBox="0 0 24 24"  fill="none"  stroke="#FFFFFF"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />  <path d="M15 6h1v4" />  <path d="m6.134 14.768.866-.5 2 3.464" />  <circle cx="16" cy="8" r="6" /></svg></span><span><b>Conversa com o diretor financeiro</b><i>Aula 5</i></span></a></div></details><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
@@ -1160,32 +1164,13 @@ function campo(k){return raiz.querySelector('[data-k="'+k+'"]')}
 function gravar(k,v){var el=campo(k);if(!el||el.value===v)return;el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}
 function $(s){return Array.prototype.slice.call(raiz.querySelectorAll(s))}
 
-// ---------- fórmulas: o grupo escolhe, o sistema calcula ----------
+
+// ---------- fórmula: o grupo escolhe, o sistema calcula ----------
 var F={
- vme:{t:"VME de cada iniciativa",q:"Como se calcula a perda esperada com os riscos que atingem a iniciativa?",
-  op:[["Soma dos impactos dos riscos que atingem a iniciativa",0,"Assim, todos os riscos aconteceriam ao mesmo tempo. Falta ponderar cada impacto pela chance de o risco acontecer."],
-      ["Soma de probabilidade × impacto de cada risco que atinge a iniciativa",1,""],
-      ["Maior impacto × maior probabilidade entre os riscos da iniciativa",0,"Assim, só um risco entra na conta. O VME soma todos os riscos, cada um ponderado pela própria probabilidade."]]},
- roi:{t:"ROI de cada iniciativa",q:"Quanto retorna cada real investido?",
-  op:[["Investimento ÷ VPL",0,"A divisão está invertida: o ROI mostra quanto volta para cada real que sai."],
-      ["(VPL − investimento) ÷ investimento",0,"O VPL já desconta o investimento. Subtrair de novo conta o investimento duas vezes."],
-      ["VPL ÷ investimento",1,""]]},
- perda:{t:"Perda esperada, em %",q:"Qual a perda esperada (VME) em relação ao que se investe?",
-  op:[["VME ÷ investimento, em valor absoluto",1,""],
-      ["VME ÷ VPL, em valor absoluto",0,"Com VPL negativo ou perto de zero, essa conta perde o sentido. A régua da Aula 4 compara a perda com o investimento."],
-      ["VME ÷ caixa do ciclo (R$ 25 milhões)",0,"Assim, toda iniciativa parece pequena. A régua da Aula 4 compara a perda com o investimento da própria iniciativa."]]},
- escore:{t:"Escore de cada iniciativa",q:"Como os pesos do comitê entram na pontuação?",
-  op:[["Média simples das quatro notas",0,"Assim, os pesos não entram, e a estratégia do comitê some da conta."],
-      ["Soma das quatro notas",0,"Assim, os pesos não entram, e a estratégia do comitê some da conta."],
-      ["Soma de nota × peso, dividida por 100",1,""]]},
- retorno:{t:"Retorno esperado do portfólio",q:"Quanto o portfólio deve gerar, já descontada a perda esperada com os riscos?",
-  op:[["Soma dos VPL + soma dos VME",1,""],
-      ["Soma dos VPL − soma dos investimentos",0,"O VPL já desconta o investimento. Falta descontar a perda esperada com os riscos (VME)."],
-      ["Soma dos VPL",0,"Assim, os riscos ficam de fora. O retorno esperado soma o VPL e o VME, que é negativo quando há ameaças."]]},
- risco:{t:"Risco do portfólio",q:"Como medir o quanto o retorno do portfólio pode variar com os riscos?",
-  op:[["Soma dos riscos de cada iniciativa",0,"Assim, a combinação não conta. Quando dois projetos dependem de riscos diferentes, um compensa o outro, e o risco do conjunto é menor que a soma."],
-      ["Desvio-padrão do retorno do portfólio nos 128 cenários de risco",1,""],
-      ["Soma dos VME do portfólio",0,"O VME é a perda média. O risco mede o quanto o retorno se afasta dessa média, para mais ou para menos."]]}
+ roi:{t:"ROI do portfólio",q:"Quanto retorna cada real investido no portfólio inteiro?",
+  op:[["Média dos ROI das iniciativas escolhidas",0,"Assim, uma iniciativa de R$ 2 milhões pesa o mesmo que uma de R$ 14 milhões. O ROI do portfólio pondera cada iniciativa pelo que ela custa."],
+      ["Soma dos VPL ÷ soma dos investimentos",1,""],
+      ["Soma dos VPL ÷ R$ 25 milhões do caixa",0,"Assim, o dinheiro que sobrou entra na conta como se tivesse sido investido. O ROI divide pelo que de fato se investe."]]}
 };
 var EST={};
 function lerEst(){try{EST=JSON.parse((campo("av.formulas")||{}).value||"{}")||{}}catch(e){EST={}}}
@@ -1195,7 +1180,7 @@ function cardFormula(id){
  return'<div class="av-f'+(feito?" av-f--ok":"")+'" data-f="'+id+'"><div class="av-f__cab"><span class="av-f__ic">'+(feito?"✓":"ƒ")+'</span><div><b>'+esc(f.t)+'</b><i>'+esc(f.q)+'</i></div></div>'+
   '<div class="av-f__ops">'+f.op.map(function(o,i){var marca=feito&&o[1]?" av-op--ok":((st.err||[]).indexOf(i)>=0?" av-op--err":"");
    return'<button type="button" class="av-op'+marca+'" data-op="'+i+'"'+(feito?" disabled":"")+'>'+esc(o[0])+'</button>'}).join("")+'</div>'+
-  '<p class="av-f__msg" aria-live="polite">'+(feito?"Fórmula certa. O workbook calculou para as 15 iniciativas.":(st.dica?esc(st.dica):""))+'</p></div>';
+  '<p class="av-f__msg" aria-live="polite">'+(feito?"Fórmula certa. O workbook calculou o ROI do portfólio.":(st.dica?esc(st.dica):""))+'</p></div>';
 }
 raiz.addEventListener("click",function(ev){
  var b=ev.target.closest(".av-op");if(!b||b.disabled)return;
@@ -1204,11 +1189,6 @@ raiz.addEventListener("click",function(ev){
  if(o[1]){st.ok=true;st.dica=""}else{if(st.err.indexOf(i)<0)st.err.push(i);st.dica="Ainda não. "+o[2]}
  EST[id]=st;gravar("av.formulas",JSON.stringify(EST));desenhar();
 });
-
-// ---------- pesos ----------
-function pesos(){return DIM.map(function(k){var v=parseFloat(String((campo("av.pesos."+k)||{}).value||"").replace(",","."));return isNaN(v)?null:v})}
-function pesosOk(){var w=pesos();return!w.some(function(x){return x===null})&&w.reduce(function(a,b){return a+b},0)===100}
-function escore(p){var w=pesos();return p.nt.reduce(function(a,n,i){return a+n*w[i]},0)/100}
 
 // ---------- portfólios: estatísticas exatas nos 128 cenários ----------
 var CEN=[];(function(){for(var m=0;m<128;m++){var pr=1,im={};R.forEach(function(r,j){var on=m>>j&1;pr*=on?r.p:1-r.p;if(on)Object.keys(r.im).forEach(function(c){im[c]=(im[c]||0)+r.im[c]})});CEN.push({p:pr,im:im})}})();
@@ -1244,7 +1224,7 @@ function txt(l){var s=stats(l);return l.length?rotulo(l)+" · investimento "+rs(
 var aviso={p1:"",p2:""};
 function construtor(k,ordem){
  var sel=ler(k),s=stats(sel),sobra=CAIXA-s.inv,cores=["#35608F","#4F7AA8","#2F6B6F","#5E7D52","#B5781E","#8E3B50","#7A4E6D","#6B93BE"];
- var lista=ordem?P.slice().sort(function(a,b){return escore(b)-escore(a)}):P;
+ var lista=P;
  return'<div class="sim-regua"><div class="sim-regua__t"><span>RÉGUA DO CAIXA</span><span>'+rs(s.inv,1)+' mi de R$ 25,0 mi</span></div><div class="sim-barra">'+
   sel.map(function(c,i){var p=ach(c);return'<span style="width:'+(p.inv/CAIXA*100)+'%;background:'+cores[i%cores.length]+'">'+(p.inv>=1500000?c:"")+'</span>'}).join("")+'</div></div>'+
   '<p class="sim-aviso" aria-live="polite">'+esc(aviso[k.slice(3)]||"")+'</p>'+
@@ -1253,8 +1233,7 @@ function construtor(k,ordem){
    return'<button type="button" class="sim-card'+(on?" on":"")+(m?" bloq":"")+'" data-c="'+p.c+'"'+(m?' aria-disabled="true"':"")+'>'+
     '<span class="sim-card__cab"><b class="sim-cod">'+p.c+'</b><span class="sim-inv">'+rs(p.inv,1)+' mi</span></span>'+
     '<span class="sim-card__n">'+esc(p.n)+'</span>'+
-    (ordem?'<span class="av-esc">Escore '+nf(escore(p),2)+'</span>':"")+
-    '<span class="sim-card__d">VPL '+rs(p.vpl)+' mi · VME '+rs(p.vme)+' mi</span>'+
+    '<span class="sim-card__d">VPL '+rs(p.vpl)+' mi · ROI '+nf(p.roi,1)+'%</span>'+
     (p.dep.length?'<span class="sim-card__dep">Depende de '+p.dep.join(", ")+'</span>':"")+(p.exc?'<span class="sim-card__dep">Excludente de '+p.exc+'</span>':"")+
     '<span class="sim-card__st">'+(on?"No portfólio · clique para retirar":(m?esc(m):"Clique para incluir"))+'</span></button>'}).join("")+'</div>'+
   '<button type="button" class="btn btn--sec" data-recomecar="'+k+'">Recomeçar este portfólio</button>';
@@ -1282,8 +1261,8 @@ function grafico(p1,p2){
  g+='<polyline points="'+FRONT.map(function(s){return X(s.sd)+","+Y(s.er)}).join(" ")+'" class="av-fr"/>';
  FRONT.forEach(function(s){g+='<circle cx="'+X(s.sd)+'" cy="'+Y(s.er)+'" r="6" class="av-ptf"><title>'+rotulo(s.l)+'</title></circle>'});
  function marca(s,cls,txt0){if(!s)return"";var x=X(s.sd),y=Y(s.er),dir=x>W-220?-1:1;return'<circle cx="'+x+'" cy="'+y+'" r="10" class="'+cls+'"/><text x="'+(x+16*dir)+'" y="'+(y-12)+'" text-anchor="'+(dir>0?"start":"end")+'" class="av-rot '+cls+'t">'+txt0+'</text>'}
- g+=marca(p1,"av-m1","Etapa 1")+marca(p2,"av-m2","Ajustado");
- return g+'</svg><p class="av-leg"><span class="av-leg__f"></span> Fronteira eficiente &nbsp; <span class="av-leg__p"></span> Outros portfólios que cabem no caixa &nbsp; <span class="av-leg__1"></span> Etapa 1 &nbsp; <span class="av-leg__2"></span> Ajustado</p>';
+ g+=marca(p1,"av-m1","Etapa 2")+marca(p2,"av-m2","Simulação");
+ return g+'</svg><p class="av-leg"><span class="av-leg__f"></span> Fronteira eficiente &nbsp; <span class="av-leg__p"></span> Outros portfólios que cabem no caixa &nbsp; <span class="av-leg__1"></span> Portfólio da Etapa 2 &nbsp; <span class="av-leg__2"></span> Simulação</p>';
 }
 function diagnostico(l){
  if(!l.length)return"";var s=stats(l);todos();
@@ -1296,60 +1275,52 @@ function diagnostico(l){
 
 // ---------- tela ----------
 function trava(t){return'<p class="av-trava">'+t+'</p>'}
+var TOPO=null;function topo(){todos();if(!TOPO)TOPO=FRONT.slice().sort(function(a,b){return b.er-a.er})[0];return TOPO}
+function lista(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1]}
+function linhaC(t,a,b){return'<tr><td>'+t+'</td><td>'+a+'</td><td>'+b+'</td></tr>'}
+function comparacao(l){
+ if(!l.length)return trava("Monte o portfólio da Etapa 2 para compará-lo com a fronteira.");
+ var s=stats(l),f=topo(),roi=function(x){return x.inv?nf(x.vpl/x.inv*100,1)+"%":"–"};
+ var entra=f.l.filter(function(c){return l.indexOf(c)<0}),sai=l.filter(function(c){return f.l.indexOf(c)<0});
+ return'<div class="av-tab av-comp"><table><thead><tr><th></th><th>Portfólio do grupo</th><th>Fronteira, maior retorno no caixa</th></tr></thead><tbody>'+
+  linhaC("Iniciativas","<b>"+esc(rotulo(l))+"</b>","<b>"+esc(rotulo(f.l))+"</b>")+
+  linhaC("Investimento",rs(s.inv,1)+" mi",rs(f.inv,1)+" mi")+linhaC("Soma dos VPL",rs(s.vpl)+" mi",rs(f.vpl)+" mi")+linhaC("ROI do portfólio",roi(s),roi(f))+
+  linhaC("Retorno esperado (VPL + VME)","<b>"+rs(s.er)+" mi</b>","<b>"+rs(f.er)+" mi</b>")+linhaC("Risco (desvio-padrão)","<b>"+rs(s.sd)+" mi</b>","<b>"+rs(f.sd)+" mi</b>")+
+  '</tbody></table></div><p class="av-mud">'+(entra.length||sai.length?'<b>O que muda:</b> '+(entra.length?'a fronteira inclui '+lista(entra):"")+(entra.length&&sai.length?" e ":"")+(sai.length?'deixa de fora '+lista(sai):"")+'.':'<b>O portfólio do grupo é o topo da fronteira.</b> Comparem com P2 + P6 + P9 + P15: quase o mesmo VPL, com 51% a mais de risco.')+'</p>';
+}
 function desenhar(){
  lerEst();
- var c3=ok("vme")&&ok("roi")&&ok("perda"),pw=pesosOk(),esOk=pw&&ok("escore"),p1=ler("av.p1"),aberta=(campo("av.etapa2")||{}).value==="aberta";
- // passo 2: tabela e fórmulas
- $("[data-av-f1]").forEach(function(el){el.innerHTML=cardFormula("vme")+cardFormula("roi")+cardFormula("perda")});
- $("[data-av-tab]").forEach(function(el){
-  el.innerHTML='<div class="av-tab"><table><thead><tr><th>Iniciativa</th><th>Investimento</th><th>VPL</th><th>Valor do cliente</th><th>VME</th><th>ROI</th><th>Perda esperada</th>'+(c3?'<th class="av-nt">Nota<br>cliente</th><th class="av-nt">Nota<br>VPL</th><th class="av-nt">Nota<br>ROI</th><th class="av-nt">Nota<br>risco</th>':'')+(esOk?'<th>Escore</th>':'')+'</tr></thead><tbody>'+
-   P.map(function(p){return'<tr><td><b>'+p.c+'</b> '+esc(p.n)+'</td><td>'+rs(p.inv,1)+' mi</td><td>'+rs(p.vpl)+' mi</td><td>'+nf(p.vc,2)+'</td>'+
-    '<td>'+(ok("vme")?rs(p.vme)+" mi":'<i class="av-q">?</i>')+'</td><td>'+(ok("roi")?nf(p.roi,1)+"%":'<i class="av-q">?</i>')+'</td><td>'+(ok("perda")?nf(Math.abs(p.perda)<0.05?0:p.perda,1)+"%":'<i class="av-q">?</i>')+'</td>'+
-    (c3?p.nt.map(function(n,i){return'<td class="av-nt" title="'+DIMN[i]+'"><i class="sim-n sim-n'+n+'">'+n+'</i></td>'}).join(""):"")+
-    (esOk?'<td><b>'+nf(escore(p),2)+'</b></td>':"")+'</tr>'}).join("")+'</tbody></table></div>';
- });
- $("[data-av-riscos]").forEach(function(el){if(el.innerHTML)return;
-  el.innerHTML='<div class="av-tab"><table><thead><tr><th>Risco</th><th>Probabilidade</th><th>Impacto por iniciativa</th></tr></thead><tbody>'+R.map(function(r){
-   return'<tr><td><b>'+r.c+'</b> '+esc(r.n)+'</td><td>'+nf(r.p*100,0)+'%</td><td style="white-space:normal">'+Object.keys(r.im).map(function(c){return c+": "+rs(r.im[c],1)+" mi"}).join(" · ")+'</td></tr>'}).join("")+'</tbody></table></div><p class="dica">Exemplo de leitura: a P6 é atingida pelo R3, com probabilidade de 45% e impacto de −R$ 1,2 mi, e pelo R5, com 20% e −R$ 0,5 mi.</p>'});
- $("[data-av-notas]").forEach(function(el){el.hidden=!c3});
- $("[data-av-notas-trava]").forEach(function(el){el.innerHTML=c3?"":trava("As notas aparecem quando as três fórmulas do passo 2 estiverem certas.")});
- $("[data-av-f2]").forEach(function(el){el.innerHTML=c3?cardFormula("escore"):trava("Termine o passo 2 para abrir este passo.");});
- $("[data-av-pesos]").forEach(function(el){el.hidden=!c3});
- // passo 4: portfólio
- var b4=raiz.querySelector("[data-av-cons1]");
- if(b4)b4.innerHTML=esOk?construtor("av.p1",true):trava("Com os pesos somando 100 e a fórmula do escore certa, as iniciativas aparecem aqui, da maior para a menor pontuação.");
- var s1=stats(p1);
+ var p1=ler("av.p1"),aberta=(campo("av.etapa2")||{}).value==="aberta",s1=stats(p1);
+ $("[data-av-tab]").forEach(function(el){if(el.innerHTML)return;
+  el.innerHTML='<div class="av-tab"><table><thead><tr><th>Iniciativa</th><th>Investimento</th><th>VPL</th><th>ROI</th><th>Depende de</th></tr></thead><tbody>'+
+   P.map(function(p){return'<tr><td><b>'+p.c+'</b> '+esc(p.n)+'</td><td>'+rs(p.inv,1)+' mi</td><td>'+rs(p.vpl)+' mi</td><td>'+nf(p.roi,1)+'%</td><td>'+(p.dep.join(", ")||(p.exc?"exclui "+p.exc:"–"))+(p.dep.length&&p.exc?" · exclui "+p.exc:"")+'</td></tr>'}).join("")+'</tbody></table></div>'});
+ var b4=raiz.querySelector("[data-av-cons1]");if(b4)b4.innerHTML=construtor("av.p1",true);
  $("[data-av-tot1]").forEach(function(el){
-  if(!esOk){el.innerHTML="";return}
-  el.innerHTML='<div class="sim-kpi av-kpi"><div><small>Investimento</small><b>'+rs(s1.inv,1)+' mi</b><span>sobram '+rs(Math.max(CAIXA-s1.inv,0),1)+' mi</span></div>'+
+  el.innerHTML='<div class="sim-kpi av-kpi av-kpi3"><div><small>Investimento</small><b>'+rs(s1.inv,1)+' mi</b><span>sobram '+rs(Math.max(CAIXA-s1.inv,0),1)+' mi</span></div>'+
    '<div><small>Soma dos VPL</small><b>'+rs(s1.vpl)+' mi</b><span>cinco anos, a 12% ao ano</span></div>'+
-   '<div><small>Soma dos VME</small><b>'+rs(s1.vme)+' mi</b><span>perda esperada com os riscos</span></div>'+
-   '<div><small>Retorno esperado</small><b>'+(ok("retorno")?rs(s1.er)+" mi":'<i class="av-q">?</i>')+'</b><span>'+(ok("retorno")?"VPL + VME":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("retorno");
+   '<div><small>ROI do portfólio</small><b>'+(ok("roi")?(s1.inv?nf(s1.vpl/s1.inv*100,1)+"%":"–"):'<i class="av-q">?</i>')+'</b><span>'+(ok("roi")?"soma dos VPL ÷ soma dos investimentos":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("roi");
  });
- // etapa 2
  $("[data-av-e2]").forEach(function(el){el.hidden=!aberta});
  $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta});
  if(aberta){
-  $("[data-av-f3]").forEach(function(el){el.innerHTML=cardFormula("risco")});
-  var rOk=ok("risco"),p2=ler("av.p2");if(!p2.length&&p1.length&&rOk){p2=p1.slice();gravar("av.p2",txt(p2))}
-  $("[data-av-graf]").forEach(function(el){el.innerHTML=rOk?(p1.length?'<div class="av-kpi2"><div><small>Etapa 1</small><b>'+esc(rotulo(p1))+'</b><span>retorno '+rs(s1.er)+' mi · risco '+rs(s1.sd)+' mi</span></div>'+
-    (p2.length?'<div class="av-kpi2__aj"><small>Ajustado</small><b>'+esc(rotulo(p2))+'</b><span>retorno '+rs(stats(p2).er)+' mi · risco '+rs(stats(p2).sd)+' mi</span></div>':"")+'</div>':trava("Monte o portfólio da Etapa 1 para vê-lo no gráfico."))+
-    grafico(p1.length?s1:null,p2.length&&rotulo(p2)!==rotulo(p1)?stats(p2):null)+diagnostico(p1):trava("Com a fórmula do risco certa, o gráfico da fronteira aparece aqui.")});
-  var b8=raiz.querySelector("[data-av-cons2]");if(b8)b8.innerHTML=rOk?construtor("av.p2",false)+diagnostico(p2).replace("O portfólio","O portfólio ajustado"):"";
+  var p2=ler("av.p2");if(!p2.length&&p1.length){p2=p1.slice();gravar("av.p2",txt(p2))}
+  $("[data-av-graf]").forEach(function(el){el.innerHTML=(p1.length?'<div class="av-kpi2"><div><small>Etapa 2</small><b>'+esc(rotulo(p1))+'</b><span>retorno '+rs(s1.er)+' mi · risco '+rs(s1.sd)+' mi</span></div>'+
+    (p2.length&&rotulo(p2)!==rotulo(p1)?'<div class="av-kpi2__aj"><small>Simulação</small><b>'+esc(rotulo(p2))+'</b><span>retorno '+rs(stats(p2).er)+' mi · risco '+rs(stats(p2).sd)+' mi</span></div>':"")+'</div>':trava("Monte o portfólio da Etapa 2 para vê-lo no gráfico."))+
+    grafico(p1.length?s1:null,p2.length&&rotulo(p2)!==rotulo(p1)?stats(p2):null)});
+  $("[data-av-comp]").forEach(function(el){el.innerHTML=comparacao(p1)+diagnostico(p1)});
+  var b8=raiz.querySelector("[data-av-cons2]");if(b8)b8.innerHTML=construtor("av.p2",false)+diagnostico(p2).replace("O portfólio","A simulação");
  }
  gravar("av.p1",p1.length?txt(p1):"");
 }
 raiz.addEventListener("click",function(ev){var b=ev.target.closest("[data-av-abrir2]");if(!b)return;gravar("av.etapa2","aberta");desenhar();var e2=raiz.querySelector("[data-av-e2]");if(e2)e2.scrollIntoView({behavior:"smooth"})});
-DIM.forEach(function(k){var el=campo("av.pesos."+k);if(el)el.addEventListener("input",desenhar)});
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar()};
 window.VMOWB_AV={P:P,R:R,stats:stats,todos:todos,front:function(){todos();return FRONT}};
-// visão do professor: aovivo.html?professor abre as duas etapas já resolvidas
+// visão do professor: aovivo.html?professor abre as três etapas, com um portfólio de exemplo
 if(/[?&]professor\b/.test(location.search)){
- lerEst();Object.keys(F).forEach(function(id){if(!ok(id))EST[id]={ok:true,tent:1,err:[]}});gravar("av.formulas",JSON.stringify(EST));
- DIM.forEach(function(k){var el=campo("av.pesos."+k);if(el&&!el.value)gravar("av.pesos."+k,"25")});
- if(!ler("av.p1").length)gravar("av.p1","P2 + P10 + P13 + P14 + P15");
+ lerEst();if(!ok("roi")){EST.roi={ok:true,tent:1,err:[]};gravar("av.formulas",JSON.stringify(EST))}
+ if(!ler("av.p1").length)gravar("av.p1","P2 + P6 + P9 + P15");
  gravar("av.etapa2","aberta");
- var fx=document.createElement("p");fx.className="av-prof";fx.textContent="Visão do professor: as duas etapas abertas, fórmulas certas, pesos iguais (25 cada) e, na Etapa 1, o portfólio de maior escore da Aula 4. Clique nas iniciativas para testar outras combinações.";raiz.insertBefore(fx,raiz.firstChild);
+ var fx=document.createElement("p");fx.className="av-prof";fx.textContent="Visão do professor: as três etapas abertas, a fórmula certa e, na Etapa 2, um portfólio de exemplo escolhido pelo VPL (P2 + P6 + P9 + P15). Clique nas iniciativas para testar outras combinações.";raiz.insertBefore(fx,raiz.firstChild);
 }
 desenhar();
 })();

@@ -68,3 +68,7 @@
 .av-tab td:first-child{min-width:200px}
 
 .av-prof{background:#2A211C;color:#F6F2EC;padding:14px 18px;border-radius:10px;font-weight:600;margin:0 0 18px}
+.av-vr{background:#FBEEE5;border-left:4px solid #E5662C;padding:14px 18px;border-radius:8px;margin:6px 0 18px;line-height:1.5}
+.av-kpi3{grid-template-columns:repeat(3,1fr)}
+.av-comp td:first-child{font-weight:600;color:#5A5045}
+.av-mud{margin:10px 0 14px}

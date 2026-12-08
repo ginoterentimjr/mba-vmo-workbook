@@ -427,36 +427,42 @@ def aovivo_html():
          '<p class="capa__l">O portfólio que vocês aprovariam é o melhor que R$ 25 milhões podem comprar?</p></section>')
     o += ('<section class="bloco bloco--abre"><h3>Como esta estação funciona</h3><ol class="como">'
           f'<li><span class="disco" style="--tom:#B04A1C">{icone("users", tam=22)}</span><span><b>Uma pessoa por sala</b>Uma pessoa do grupo entra no workbook e compartilha a tela na sala do Zoom. O registro fica gravado na página dela.</span></li>'
-          f'<li><span class="disco" style="--tom:#2F6B6F">{icone("calculator", tam=22)}</span><span><b>O grupo escolhe a fórmula</b>Em cada cálculo, o grupo escolhe entre três fórmulas. Com a certa, o workbook calcula para as 15 iniciativas.</span></li>'
-          f'<li><span class="disco" style="--tom:#35608F">{icone("chart-scatter", tam=22)}</span><span><b>Duas etapas</b>Na Etapa 1, o comitê decide o portfólio. Na Etapa 2, aberta quando o Gino Terentim pedir, o comitê o reavalia diante da fronteira eficiente.</span></li></ol>'
+          f'<li><span class="disco" style="--tom:#35608F">{icone("layout-grid", tam=22)}</span><span><b>O portfólio na tela</b>O grupo clica nas iniciativas e vê, na régua do caixa, quanto dos R$ 25 milhões já usou. O workbook bloqueia o que não cabe.</span></li>'
+          f'<li><span class="disco" style="--tom:#2F6B6F">{icone("chart-scatter", tam=22)}</span><span><b>Três etapas</b>O serviço do PMO, a seleção do portfólio e, aberta quando o Gino Terentim pedir, a comparação com a fronteira eficiente.</span></li></ol>'
           + barra() + '</section>')
-    o += f'<section class="bloco" style="--tom:{tom}" data-av><div class="av-etapa"><span>ETAPA 1 · O COMITÊ DECIDE</span><i></i></div>'
+    o += f'<section class="bloco" style="--tom:{tom}" data-av>'
     o += passo(1, "Identifiquem o grupo", "A sala do Zoom e os nomes de quem participa.")
     o += (f'<div class="av-grupo"><div class="campo"><label for="av.sala"><b>Sala</b></label><select id="av.sala" data-k="av.sala"><option></option>{salas}</select></div>'
           '<div class="campo"><label for="av.integrantes"><b>Integrantes</b></label><input type="text" id="av.integrantes" data-k="av.integrantes" placeholder="Nomes de quem está na sala"></div></div>')
-    o += passo(2, "Escolham as fórmulas dos três indicadores", "Com a fórmula certa, a coluna se preenche na tabela. A fórmula errada mostra uma pista; vocês tentam de novo.")
-    o += '<div class="av-fs" data-av-f1></div><div data-av-tab></div>'
-    o += ('<details class="pontos"><summary>Os sete riscos do portfólio, com probabilidade e impacto</summary><div data-av-riscos></div></details>')
-    o += passo(3, "Distribuam os 100 pontos de peso e escolham a fórmula do escore", "As notas saem das réguas da Aula 4. O peso é a estratégia do comitê.")
-    o += f'<div data-av-notas-trava></div><div data-av-notas hidden><div class="sim-regs">{regua}</div></div>'
-    o += f'<div data-av-pesos hidden><div class="notas pesos">{pes}</div><p class="dica" data-soma="av.pesos">Os pesos somam 100.</p></div>'
-    o += '<div class="av-fs"><div class="av-f--larga" data-av-f2></div></div>'
-    o += passo(4, "Montem o portfólio de até R$ 25 milhões", "As iniciativas aparecem da maior para a menor pontuação. O workbook bloqueia o que não cabe, o que depende de outra ainda fora e o que exclui uma já escolhida.")
-    o += '<div data-av-cons1></div><div data-av-tot1></div><input type="hidden" data-k="av.p1" aria-label="O Portfólio da Etapa 1"><input type="hidden" data-k="av.formulas" aria-label="As Fórmulas Escolhidas"><input type="hidden" data-k="av.etapa2" aria-label="Etapa 2">'
-    o += passo(5, "Escrevam a justificativa à Marta Siqueira", "O que entra, o que fica de fora e qual critério decidiu.")
-    o += '<div class="campo"><textarea id="av.just1" data-k="av.just1" rows="4" aria-label="A Justificativa da Etapa 1" placeholder="O portfólio aprovado, o que ficou de fora e o critério que decidiu."></textarea></div>'
-    o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 2 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 2</button></div>'
-    o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 2 · O COMITÊ REAVALIA</span><i></i></div>'
-    o += passo(6, "Escolham a fórmula do risco do portfólio", "Com a fórmula certa, o gráfico mostra os 148 portfólios que cabem no caixa e a fronteira eficiente.")
-    o += '<div class="av-fs"><div class="av-f--larga" data-av-f3></div></div>'
-    o += passo(7, "Localizem o portfólio da Etapa 1", "Ele está na fronteira? Se não estiver, o workbook mostra o portfólio que o domina.")
+    o += '<div class="av-etapa"><span>ETAPA 1 · O SERVIÇO DO PMO</span><i></i></div>'
+    o += ('<div class="av-vr"><b>A cliente do PMO: Marta Siqueira, presidente da Rota Azul.</b> Quinze pedidos somam R$ 129 milhões, e o caixa do ciclo é de R$ 25 milhões. '
+          'A principal dor dela: não ter dados que mostrem se a empresa está fazendo o melhor investimento, o melhor uso dos recursos.</div>')
+    for n, (k, t, x, ph) in enumerate((
+            ("av.job", "O trabalho a realizar (Jobs to Be Done)", "O que a Marta precisa conseguir fazer, com as palavras dela.", "A Marta precisa..."),
+            ("av.dores", "As dores", "O que hoje atrapalha, arrisca ou custa caro para ela nesse trabalho.", "Hoje, ..."),
+            ("av.ganhos", "Os ganhos", "O que ela ganharia, e como perceberia, se o trabalho fosse bem feito.", "Ela ganharia..."),
+            ("av.servico", "O serviço do PMO e a medida de sucesso", "O serviço que o PMO oferece à Marta e como ela vai saber que ele funcionou.", "O PMO oferece... e o sucesso se mede por...")), 2):
+        o += passo(n, t, x)
+        o += f'<div class="campo"><textarea id="{k}" data-k="{k}" rows="3" aria-label="{e(t)}" placeholder="{e(ph)}"></textarea></div>'
+    o += '<div class="av-etapa" style="margin-top:30px"><span>ETAPA 2 · O COMITÊ DECIDE</span><i></i></div>'
+    o += passo(6, "Leiam os números das 15 iniciativas", "Investimento, VPL em cinco anos a 12% ao ano, ROI e dependências, como no caso.")
+    o += '<div data-av-tab></div>'
+    o += passo(7, "Montem o portfólio de até R$ 25 milhões", "Cliquem nas iniciativas. A régua mostra quanto do caixa já foi usado. O workbook bloqueia o que não cabe, o que depende de outra ainda fora e o que exclui uma já escolhida.")
+    o += '<div data-av-cons1></div><div data-av-tot1></div><input type="hidden" data-k="av.p1" aria-label="O Portfólio da Etapa 2"><input type="hidden" data-k="av.formulas" aria-label="A Fórmula Escolhida"><input type="hidden" data-k="av.etapa2" aria-label="Etapa 3">'
+    o += passo(8, "Escrevam a justificativa à Marta Siqueira", "O que entra, o que fica de fora e qual critério decidiu.")
+    o += '<div class="campo"><textarea id="av.just1" data-k="av.just1" rows="4" aria-label="A Justificativa da Etapa 2" placeholder="O portfólio aprovado, o que ficou de fora e o critério que decidiu."></textarea></div>'
+    o += '<div class="av-abrir" data-av-e2-abrir><p>A Etapa 3 abre quando o Gino Terentim pedir.</p><button type="button" class="btn btn--grande" data-av-abrir2>Abrir a Etapa 3</button></div>'
+    o += '<div data-av-e2 hidden><div class="av-etapa" style="margin-top:30px"><span>ETAPA 3 · O COMITÊ REAVALIA</span><i></i></div>'
+    o += passo(9, "Localizem o portfólio do grupo diante da fronteira", "Cada ponto cinza é um portfólio que cabe no caixa. A linha verde é a fronteira eficiente: o maior retorno esperado para cada nível de risco.")
     o += '<div data-av-graf></div>'
-    o += passo(8, "Decidam: manter ou ajustar", "Para ajustar, mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
-    o += '<div data-av-cons2></div><input type="hidden" data-k="av.p2" aria-label="O Portfólio Ajustado">'
-    o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 1</option><option>Ajustar o portfólio</option></select></div>'
-    o += passo(9, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O retorno esperado, o risco e o motivo de manter ou de ajustar.")
-    o += '<div class="campo"><textarea id="av.just2" data-k="av.just2" rows="4" aria-label="A Justificativa da Etapa 2" placeholder="Retorno esperado, risco e o motivo da decisão."></textarea></div></div>'
-    o += '<p class="fonte">Dados do caso Rota Azul, fictício, idênticos aos do sistema de portfólio da disciplina. Critérios: PMI, The Standard for Portfolio Management, 2ª ed. (2008). Seleção sob risco: Markowitz, Portfolio Selection, Journal of Finance (1952).</p></section>'
+    o += passo(10, "Comparem com o portfólio da fronteira para R$ 25 milhões", "O que entra, o que sai, e quanto mudam o retorno esperado e o risco.")
+    o += '<div data-av-comp></div>'
+    o += passo(11, "Simulem e decidam: manter ou ajustar", "Mudem as iniciativas abaixo e acompanhem o ponto azul no gráfico.")
+    o += '<div data-av-cons2></div><input type="hidden" data-k="av.p2" aria-label="O Portfólio Simulado">'
+    o += '<div class="campo"><label for="av.decisao"><b>A Decisão do Comitê</b></label><select id="av.decisao" data-k="av.decisao"><option></option><option>Manter o portfólio da Etapa 2</option><option>Ajustar o portfólio</option></select></div>'
+    o += passo(12, "Reescrevam a justificativa à Marta Siqueira, agora com o risco", "O que mudou entre a primeira e a segunda seleção, e por quê.")
+    o += '<div class="campo"><textarea id="av.just2" data-k="av.just2" rows="4" aria-label="A Justificativa da Etapa 3" placeholder="O que mudou, retorno esperado, risco e o motivo da decisão."></textarea></div></div>'
+    o += '<p class="fonte">Dados do caso Rota Azul, fictício, idênticos aos do sistema de portfólio da disciplina. Serviço do PMO: PMI, Project Management Offices: A Practice Guide (2025), PMO Value Ring. Seleção sob risco: Markowitz, Portfolio Selection, Journal of Finance (1952).</p></section>'
     o += '<section class="bloco">' + barra() + '</section>'
     return o
 
