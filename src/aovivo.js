@@ -226,5 +226,13 @@ raiz.addEventListener("click",function(ev){var b=ev.target.closest("[data-av-abr
 DIM.forEach(function(k){var el=campo("av.pesos."+k);if(el)el.addEventListener("input",desenhar)});
 var antes=window.VMOWB_atualizar;window.VMOWB_atualizar=function(){if(antes)antes();desenhar()};
 window.VMOWB_AV={P:P,R:R,stats:stats,todos:todos,front:function(){todos();return FRONT}};
+// visão do professor: aovivo.html?professor abre as duas etapas já resolvidas
+if(/[?&]professor\b/.test(location.search)){
+ lerEst();Object.keys(F).forEach(function(id){if(!ok(id))EST[id]={ok:true,tent:1,err:[]}});gravar("av.formulas",JSON.stringify(EST));
+ DIM.forEach(function(k){var el=campo("av.pesos."+k);if(el&&!el.value)gravar("av.pesos."+k,"25")});
+ if(!ler("av.p1").length)gravar("av.p1","P2 + P10 + P13 + P14 + P15");
+ gravar("av.etapa2","aberta");
+ var fx=document.createElement("p");fx.className="av-prof";fx.textContent="Visão do professor: as duas etapas abertas, fórmulas certas, pesos iguais (25 cada) e, na Etapa 1, o portfólio de maior escore da Aula 4. Clique nas iniciativas para testar outras combinações.";raiz.insertBefore(fx,raiz.firstChild);
+}
 desenhar();
 })();

@@ -66,3 +66,5 @@
 
 .av-tab th.av-nt,.av-tab td.av-nt{text-align:center;padding-left:4px;padding-right:4px}
 .av-tab td:first-child{min-width:200px}
+
+.av-prof{background:#2A211C;color:#F6F2EC;padding:14px 18px;border-radius:10px;font-weight:600;margin:0 0 18px}
