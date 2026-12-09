@@ -180,7 +180,9 @@ function desenhar(){
    '<div><small>ROI do portfólio</small><b>'+(ok("roi")?(s1.inv?nf(s1.vpl/s1.inv*100,1)+"%":"–"):'<i class="av-q">?</i>')+'</b><span>'+(ok("roi")?"soma dos VPL ÷ soma dos investimentos":"escolha a fórmula abaixo")+'</span></div></div>'+cardFormula("roi");
  });
  var E=window.VMO_ESTADO||{};
- if(!aberta&&E.etapa3){gravar("av.etapa2","aberta");aberta=true}
+ var PROFV=/[?&]professor\b/.test(location.search);
+ // com o serviço do professor no ar, a Etapa 3 segue o painel: abre quando ele libera e recolhe quando ele fecha
+ if(E.lido&&!PROFV){aberta=!!E.etapa3;gravar("av.etapa2",aberta?"aberta":"")}
  $("[data-av-e2]").forEach(function(el){el.hidden=!aberta});
  $("[data-av-e2-abrir]").forEach(function(el){el.hidden=aberta;var b=el.querySelector("[data-av-abrir2]"),t=el.querySelector("p");
   var manual=!E.lido;// sem o serviço do professor, o grupo abre pelo botão
